@@ -770,7 +770,7 @@ function logosCover(name, { title, desc, tiles, lines, s = 240 }) {
 // Optional giant backdrop word (e.g. "404") in white behind everything, rising from the bottom edge and
 // feathering out towards the top through a gradient mask.
 function backdropWord({ text, size = 980, base = 1150 }) {
-  return `<defs><linearGradient id="bdFade" x1="0" y1="${base - size * 0.78}" x2="0" y2="${base - size * 0.1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/></linearGradient>` +
+  return `<defs><linearGradient id="bdFade" x1="0" y1="${base - size * 0.78}" x2="0" y2="${base - size * 0.1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="1"/></linearGradient>` +
     `<mask id="bdMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="url(#bdFade)"/></mask></defs>` +
     `<text x="960" y="${base}" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="${size}" letter-spacing="-0.04em" fill="#FFFFFF" mask="url(#bdMask)">${esc(text)}</text>`;
 }
