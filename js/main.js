@@ -232,66 +232,66 @@ window.__fwMainLoaded = true;
     var scenesBox = $("#journey.section--field .scenes");
     var stepsBox = scenesBox && $("#journey.section--field .steps");
     var introBox = scenesBox && $("#journey.section--field .journey__intro");
-    // Put the tab back at `top` on screen with one instant jump. Browsers with smooth-scroll support
-    // get { behavior: "instant" }, which overrides the page's smooth scrolling for that one call (no
-    // style to switch and restore, so GSAP's own save/restore of it can't leave it stuck). One that
-    // rejects "instant" throws and takes the fallback; older iOS Safari, which has no options
-    // object at all (it read it as the top of the page), never tries it. The fallback holds smooth
-    // scrolling off until the jumps are over, not just around the call: a phone can apply the
-    // scroll after the style is back and glide part way instead, so the tapped tab ran up the screen.
-    var htmlEl = doc.documentElement, smoothOff = 0, holds = [];
-    var instantOk = "scrollBehavior" in htmlEl.style;
-    var holdTab = function (tab, top) {
-      var shift = tab.getBoundingClientRect().top - top;
-      if (Math.abs(shift) < 1) return;
-      var y = window.pageYOffset + shift;
-      if (instantOk) {
-        try { window.scrollTo({ top: y, left: window.pageXOffset, behavior: "instant" }); return; }
-        catch (e) { instantOk = false; }
-      }
-      if (!smoothOff) htmlEl.style.scrollBehavior = "auto";
-      clearTimeout(smoothOff);
-      smoothOff = setTimeout(function () { smoothOff = 0; htmlEl.style.scrollBehavior = ""; }, 400);
+    var stacked = function () { return !!stepsBox && stackQuery.matches; };
+    // Phones behave like a plain accordion: tap a stage to open it under its tab, tap it again to
+    // close it. The page is never scrolled for the reader, with one exception: when the stage that
+    // closes sat above the tapped tab and the tab would land above the header, the page jumps once,
+    // instantly, so the tab sits just under the header. Nothing re-runs afterwards.
+    var htmlEl = doc.documentElement;
+    var showTab = function (tab) {
+      var top = tab.getBoundingClientRect().top - headH() - 8;
+      if (top >= 0) return;
+      var y = window.pageYOffset + top, prev = htmlEl.style.scrollBehavior;
+      htmlEl.style.scrollBehavior = "auto";
       window.scrollTo(window.pageXOffset, y);
+      htmlEl.style.scrollBehavior = prev;
     };
-    // Hold the tab right away, after the next frame and three more times while a phone settles its layout
-    // (address bar, late reflow). A touch or wheel cancels the rest, so it never fights the reader.
-    var keepTab = function (tab, top) {
-      holds.forEach(clearTimeout);
-      holdTab(tab, top);
-      requestAnimationFrame(function () { holdTab(tab, top); });
-      holds = [120, 320, 700].map(function (ms) { return setTimeout(function () { holdTab(tab, top); }, ms); });
-    };
-    var stopHolds = function () { holds.forEach(clearTimeout); holds = []; };
-    window.addEventListener("touchstart", stopHolds, { passive: true });
-    window.addEventListener("wheel", stopHolds, { passive: true });
-    // The browser's own scroll anchoring would move the page as the scene leaves its place, on top
-    // of the hold above: the journey opts out, so only the hold moves the page.
+    // The browser's own scroll anchoring would move the page as the scene leaves its place
     if (journey) journey.style.overflowAnchor = "none";
     var placeScenes = function (i) {
       if (!stepsBox || !introBox) return;
       if (stackQuery.matches) stepsBox.insertBefore(scenesBox, stepTabs[i].nextSibling);
       else if (scenesBox.parentNode === stepsBox) introBox.parentNode.insertBefore(scenesBox, introBox.nextSibling);
     };
+    // Close the open stage (phones only): the tab shows as unselected and its scene hides.
+    // Registered before the tablist's own click handler, so it sees the state before the tap.
+    var collapsed = false;
+    var setCollapsed = function (on) {
+      collapsed = on;
+      if (scenesBox) scenesBox.hidden = on;
+      stepTabs[current].setAttribute("aria-selected", String(!on));
+      stepTabs.forEach(function (t, n) { t.setAttribute("aria-expanded", String(!on && n === current)); });
+    };
+    stepTabs.forEach(function (t, i) {
+      t.addEventListener("click", function (e) {
+        if (stacked() && i === current && !collapsed) { e.stopImmediatePropagation(); setCollapsed(true); }
+      });
+    });
     var selectStep = tablist($(".steps"), stepTabs, function (i) {
       current = i;
-      // keep the tapped tab where it was on screen when the scene above it closes
-      var tabTop = stepTabs[i].getBoundingClientRect().top;
+      if (collapsed) setCollapsed(false);
       scenes.forEach(function (s, n) {
         var on = n === i;
         s.hidden = !on;
         s.classList.toggle("is-active", on);
       });
-      if (stepsBox && stackQuery.matches) {
+      if (stacked()) {
         placeScenes(i);
-        keepTab(stepTabs[i], tabTop);
+        stepTabs.forEach(function (t, n) { t.setAttribute("aria-expanded", String(n === i)); });
+        showTab(stepTabs[i]);
       }
       // A click or arrow key moves the page to that stage so scrolling carries on from there
       if (!fromScroll && pinned()) window.scrollTo({ top: stageTop(i), behavior: "smooth" });
     });
     if (stepsBox) {
       placeScenes(current);
-      var onStackChange = function () { placeScenes(current); };
+      var onStackChange = function () {
+        if (collapsed) setCollapsed(false);
+        placeScenes(current);
+        if (stackQuery.matches) stepTabs.forEach(function (t, n) { t.setAttribute("aria-expanded", String(n === current)); });
+        else stepTabs.forEach(function (t) { t.removeAttribute("aria-expanded"); });
+      };
+      if (stackQuery.matches) onStackChange();
       if (stackQuery.addEventListener) stackQuery.addEventListener("change", onStackChange);
       else if (stackQuery.addListener) stackQuery.addListener(onStackChange);
     }
