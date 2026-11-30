@@ -31,6 +31,18 @@ const SCENES = {
   automate: "no-code-ai-automation-beginners",
   research: "use-notebooklm-ai-research-assistant",
   billboard: "what-not-to-share-with-ai",
+  promptpack: "everyday-ai-prompts-for-work",
+  toolkit: "best-ai-tools-for-work-2026",
+  business: "ai-for-business-marketing-sales-operations",
+  deploy: "build-and-deploy-landing-page-with-grok-and-netlify",
+  roles: "goodbye-prompt-engineering-hello-role-engineering",
+  ghkit: "github-toolkit-ai-skills-tools-creative-workflows",
+  processes: "business-processes-to-automate-without-a-developer",
+  inbox: "chatwoot-review-free-intercom-alternative",
+  opensource: "free-open-source-alternatives-to-paid-tools",
+  leads: "5-minute-lead-response-system",
+  knowledge: "build-ai-business-knowledge-assistant",
+  errors: "ai-errors-and-hallucinations-in-business",
 };
 const only = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 for (const k of Object.keys(SCENES)) if (only.length && !only.includes(k)) delete SCENES[k];

@@ -14,13 +14,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Poppins:wght@600&display=block">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><text id="m" font-family="Inter"></text></svg>
 <script>
 const C = { pink: "#EFACBA", yellow: "#FBC522", white: "#FAF8F4", ink: "#1A1A1A" };
-const LOGOS = ["chatgpt", "claude-color", "gemini", "grok", "codex-color", "openclaw", "hermes-agent", "obsidian", "claude-code-color", "perplexity", "notebooklm", "gamma", "gmail", "google-calendar", "google-sheets", "google-drive", "google-docs", "github"];
+const LOGOS = ["chatgpt", "claude-color", "gemini", "grok", "codex-color", "openclaw", "hermes-agent", "obsidian", "claude-code-color", "perplexity", "notebooklm", "gamma", "gmail", "google-calendar", "google-sheets", "google-drive", "google-docs", "github", "microsoft-copilot", "canva", "zapier", "netlify", "shadcn", "magicui", "motion", "threejs", "remotion", "groq", "openai", "playwright", "chatwoot", "intercom", "zendesk", "whatsapp", "telegram", "slack", "notion", "loom", "elevenlabs", "appflowy", "openwhispr", "hubspot", "make", "calendly"];
+// Official marks that only exist as PNG app icons: embedded as data URIs inside a <symbol>
+const PNG_LOGOS = ["cap", "voicestudio", "wispr-flow", "higgsfield", "highlevel"];
 const FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=block";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -50,6 +52,10 @@ const ICONS = {
   person: `<circle ${N} cx="24" cy="15" r="9"/><path ${N} d="M7 43c1-10 8-16 17-16s16 6 17 16Z"/><circle ${K} cx="24" cy="15" r="3"/>`,
   key: `<circle ${N} cx="15" cy="24" r="10"/><circle ${K} cx="15" cy="24" r="3.5"/><path ${L} d="M25 24h18M37 24v7M43 24v5"/>`,
   card: `<rect ${N} x="4" y="10" width="40" height="28" rx="4"/><path ${L} d="M4 18h40"/><rect ${K} x="10" y="26" width="10" height="5" rx="1"/>`,
+  copy: `<rect ${N} x="14" y="4" width="26" height="30" rx="3"/><rect ${N} x="8" y="14" width="26" height="30" rx="3"/><path ${L} d="M14 24h14M14 32h10"/>`,
+  globe: `<circle ${N} cx="24" cy="24" r="19"/><path ${L} d="M5 24h38M24 5c-6 6-8 12-8 19s2 13 8 19M24 5c6 6 8 12 8 19s-2 13-8 19"/><circle ${K} cx="24" cy="24" r="3.5"/>`,
+  spark: `<path ${K} d="M22 5l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/><rect ${N} x="30" y="30" width="14" height="12" rx="2"/><path ${K} d="M35 33v6l4.5-3Z"/>`,
+  clock: `<circle ${N} cx="24" cy="26" r="17"/><path ${L} d="M24 15v11l7 5M19 5h10M24 5v4"/><circle ${K} cx="24" cy="26" r="3"/>`,
   id: `<rect ${N} x="4" y="8" width="40" height="32" rx="4"/><circle ${N} cx="16" cy="22" r="5"/><path ${L} d="M8 34c1-5 4-7 8-7s7 2 8 7M28 18h10M28 25h10"/><rect ${K} x="28" y="30" width="7" height="3"/>`,
 };
 
@@ -74,7 +80,7 @@ function chip(cx, cy, iconName, fill, title, sub) {
   const x = Math.round(cx - w / 2), y = Math.round(cy - h / 2), tx = x + pad + t + gap;
   const svg = `<g>${halo(x, y, w, h, 24)}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="24" fill="#FFFFFF" fill-opacity="0.94"/>${iconTile(x + pad, y + (h - t) / 2, t, iconName, fill)}` +
     `<text x="${tx}" y="${y + 52}" font-family="Inter" font-weight="600" font-size="29" fill="${C.ink}">${esc(title)}</text>` +
-    `<text x="${tx}" y="${y + 88}" font-family="Inter" font-weight="500" font-size="23" fill="${C.ink}" fill-opacity="0.55">${esc(sub)}</text></g>`;
+    `<text x="${tx}" y="${y + 88}" font-family="Inter" font-weight="500" font-size="23" fill="${C.ink}">${esc(sub)}</text></g>`;
   return { svg, w, left: x, right: x + w, top: y, bottom: y + h };
 }
 // Connectors: straight segments only
@@ -92,6 +98,12 @@ async function defs(bg, extra = "") {
     const inner = src.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/\sid="([^"]*)"/g, ` id="logo-${n}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#logo-${n}-$1)`).replace(/\s+/g, " ").trim(); // ids kept (gradients), made unique per logo
     return `<symbol id="logo-${n}" viewBox="${vb}"${paint}>${inner}</symbol>`;
   }));
+  const pngs = await Promise.all(PNG_LOGOS.map(async (n) => {
+    const b = await (await fetch(`/assets/icons/tools/${n}.png`)).blob();
+    const uri = await new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b); });
+    return `<symbol id="logo-${n}" viewBox="0 0 100 100"><clipPath id="logo-${n}-clip"><rect width="100" height="100" rx="22"/></clipPath><image href="${uri}" width="100" height="100" clip-path="url(#logo-${n}-clip)"/></symbol>`;
+  }));
+  symbols.push(...pngs);
   return `<defs>
 <style>@import url("${FONTS}");</style>
 ${bg}
@@ -298,8 +310,509 @@ async function billboard() {
   return doc("What Should You Never Give to AI?", "A billboard on two posts showing a key, a payment card and an ID card, joined by straight lines to Gemini, ChatGPT and Claude, with the advice: share less, redact before you paste.", await defs(bg), body);
 }
 
-const SCENES = { niche, agents, beginners, purpose, github, setup, modes, automate, research, billboard };
-window.compose = async (name) => { await Promise.all([document.fonts.load("600 29px Inter"), document.fonts.load("500 23px Inter")]); await document.fonts.ready; return SCENES[name](); };
+/* ---- 11. The Everyday AI Prompt Pack — radial gradient from the top-left corner: one prompt at the
+   centre, wired to ten everyday tasks (five above, five below), with copy and refine either side ---- */
+async function promptpack() {
+  const bg = `<radialGradient id="bg" cx="0" cy="0" r="2100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3BFCA"/><stop offset="0.5" stop-color="${C.white}"/><stop offset="1" stop-color="#FCE2A0"/></radialGradient>`;
+  const cs = 240, cx = 960 - cs / 2, cy = 540 - cs / 2; // the prompt, centre
+  const ts = 120, xs = [480, 720, 960, 1200, 1440], ty = 215, by = 865, busT = 330, busB = 750;
+  const top = ["mail", "search", "doc", "idea", "week"], bottom = ["book", "assist", "chat", "chart", "person"];
+  const L = chip(0, 0, "copy", "yellow", "Copy and fill in", "Ready-to-use prompts"), R = chip(0, 0, "done", "pink", "Refine", "Follow-ups that improve it");
+  const l = chip(cx - 90 - L.w / 2, 540, "copy", "yellow", "Copy and fill in", "Ready-to-use prompts"), r = chip(cx + cs + 90 + R.w / 2, 540, "done", "pink", "Refine", "Follow-ups that improve it");
+  const wires = [
+    [[xs[0], busT], [xs[4], busT]], ...xs.map((x) => [[x, ty + ts / 2], [x, busT]]), [[960, busT], [960, cy]],
+    [[xs[0], busB], [xs[4], busB]], ...xs.map((x) => [[x, by - ts / 2], [x, busB]]), [[960, cy + cs], [960, busB]],
+    [[l.right, 540], [cx, 540]], [[cx + cs, 540], [r.left, 540]],
+  ];
+  const tiles = top.map((n, i) => iconCard(xs[i] - ts / 2, ty - ts / 2, ts, n, i % 2 ? "yellow" : "pink")).join("") + bottom.map((n, i) => iconCard(xs[i] - ts / 2, by - ts / 2, ts, n, i % 2 ? "pink" : "yellow")).join("");
+  const nodes = xs.map((x) => node(x, ty + ts / 2) + node(x, by - ts / 2)).join("") + node(960, cy) + node(960, cy + cs) + node(l.right, 540) + node(cx, 540) + node(cx + cs, 540) + node(r.left, 540, C.yellow);
+  const body = layer("connectors", wires.map(wire).join("")) + layer("tasks", tiles) + layer("prompt", iconCard(cx, cy, cs, "chat", "pink")) + layer("copy-refine", l.svg + r.svg) + layer("nodes", nodes);
+  return doc("The Everyday AI Prompt Pack", "One prompt at the centre, joined by straight lines to ten everyday tasks (email, research, summaries, ideas, planning, learning, presentations, editing, data and personal tasks), with copy and fill in on one side and refine with follow-ups on the other.", await defs(bg), body);
+}
+
+/* ---- 12. The 10 AI tools worth knowing — radial gradient from the right edge: five jobs as chips
+   down the left, each wired to the tools that do it ---- */
+async function toolkit() {
+  const bg = `<radialGradient id="bg" cx="1920" cy="540" r="1900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCE19C"/><stop offset="0.5" stop-color="${C.white}"/><stop offset="1" stop-color="#F3C0CB"/></radialGradient>`;
+  const rows = [
+    [["chat", "pink", "Think and write", "AI assistants"], ["chatgpt", "claude-color", "gemini", "grok"]],
+    [["assist", "yellow", "Inside your apps", "Copilot"], ["microsoft-copilot"]],
+    [["search", "pink", "Research", "With sources"], ["perplexity", "notebooklm"]],
+    [["idea", "yellow", "Create", "Visuals and slides"], ["canva", "gamma"]],
+    [["process", "pink", "Automate", "Between apps"], ["zapier"]],
+  ];
+  const ys = [205, 372, 540, 708, 875], ls = 124, gap = 50;
+  const ws = rows.map(([c]) => chip(0, 0, ...c).w), cw = Math.max(...ws), right = Math.round((1920 - (cw + 150 + 4 * ls + 3 * gap)) / 2) + cw, lx = right + 150; // chips share a right edge; the whole block is centred
+  const chips = rows.map(([c], i) => chip(right - ws[i] / 2, ys[i], ...c));
+  const wires = [], nodes = [];
+  let logos = "";
+  rows.forEach(([, names], i) => {
+    const y = ys[i];
+    wires.push([[chips[i].right, y], [lx, y]]); nodes.push(node(chips[i].right, y), node(lx, y));
+    names.forEach((n, k) => {
+      const x = lx + k * (ls + gap);
+      logos += logo(x, y - ls / 2, ls, n);
+      if (k) { wires.push([[x - gap, y], [x, y]]); nodes.push(node(x - gap, y, C.yellow, 8), node(x, y, C.yellow, 8)); }
+    });
+  });
+  const body = layer("connectors", wires.map(wire).join("")) + layer("jobs", chips.map((c) => c.svg).join("")) + layer("tools", logos) + layer("nodes", nodes.join(""));
+  return doc("The 10 AI Tools Worth Knowing Right Now", "Five jobs down the left (think and write, inside your apps, research with sources, create visuals and slides, automate between apps), each joined by a straight line to its tools: ChatGPT, Claude, Gemini and Grok; Microsoft Copilot; Perplexity and Gemini Notebook; Canva and Gamma; Zapier.", await defs(bg), body);
+}
+
+/* ---- 13. AI for business — diagonal gradient (bottom right to top left): marketing, sales,
+   customer service and operations wired into one AI-assisted workflow, which runs on everyday apps ---- */
+async function business() {
+  const bg = `<linearGradient id="bg" x1="1920" y1="1080" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCE19C"/><stop offset="0.5" stop-color="${C.white}"/><stop offset="1" stop-color="#F3BFCA"/></linearGradient>`;
+  const hs = 250, hc = 440, hx = 960 - hs / 2, hy = hc - hs / 2; // the workflow hub
+  const tl = chip(470, 230, "megaphone", "pink", "Marketing", "Content and campaigns"), tr = chip(1450, 230, "growth", "yellow", "Sales", "Leads and follow-ups");
+  const bl = chip(470, 650, "chat", "yellow", "Customer service", "Answers and handover"), br = chip(1450, 650, "chart", "pink", "Operations", "Documents and reports");
+  const ls = 120, ly = 610, lxs = [960 - ls * 1.5 - 40, 960 - ls / 2, 960 + ls / 2 + 40]; // everyday apps under the hub
+  const p = chip(960, 880, "person", "pink", "Your team decides", "A person approves what goes out");
+  const wires = [
+    [[470, tl.bottom], [470, hc], [hx, hc]], [[470, bl.top], [470, hc]],
+    [[1450, tr.bottom], [1450, hc], [hx + hs, hc]], [[1450, br.top], [1450, hc]],
+    [[960, hy + hs], [960, ly]], [[960, ly + ls], [960, p.top]],
+    [[lxs[0] + ls, ly + ls / 2], [lxs[1], ly + ls / 2]], [[lxs[1] + ls, ly + ls / 2], [lxs[2], ly + ls / 2]],
+  ];
+  const apps = ["gmail", "google-sheets", "zapier"].map((n, i) => logo(lxs[i], ly, ls, n)).join("");
+  const nodes = [node(470, tl.bottom), node(470, bl.top), node(1450, tr.bottom), node(1450, br.top), node(hx, hc), node(hx + hs, hc), node(960, hy + hs), node(960, ly, C.yellow), node(960, ly + ls), node(960, p.top),
+    node(lxs[0] + ls, ly + ls / 2, C.yellow, 8), node(lxs[1], ly + ls / 2, C.yellow, 8), node(lxs[1] + ls, ly + ls / 2, C.yellow, 8), node(lxs[2], ly + ls / 2, C.yellow, 8)].join("");
+  const body = layer("connectors", wires.map(wire).join("")) + layer("teams", [tl, tr, bl, br].map((c) => c.svg).join("")) + layer("workflow", iconCard(hx, hy, hs, "process", "yellow")) +
+    layer("everyday-apps", apps) + layer("people", p.svg) + layer("nodes", nodes);
+  return doc("AI for Business: Marketing, Sales and Operations", "Marketing, sales, customer service and operations joined by straight lines to one AI-assisted workflow, which runs on everyday apps (Gmail, Google Sheets, Zapier), with the note that your team decides and a person approves what goes out.", await defs(bg), body);
+}
+
+/* ---- 14. Grok to Netlify — radial gradient from the bottom-left corner: a brief goes to Grok, Grok
+   deploys through the Netlify connector, and the page goes live, with you approving the deploy ---- */
+async function deploy() {
+  const bg = `<radialGradient id="bg" cx="0" cy="1080" r="2100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2BAC6"/><stop offset="0.5" stop-color="${C.white}"/><stop offset="1" stop-color="#FCE29E"/></radialGradient>`;
+  const brief = ["chat", "pink", "Describe your page", "Brief, sections, colours"], live = ["globe", "yellow", "Live website", "Your Netlify address"];
+  const bw = chip(0, 0, ...brief).w, lw = chip(0, 0, ...live).w, ts = 220, gap = 80, mid = 170, cy = 440;
+  const total = bw + gap + ts + mid + ts + gap + lw, x0 = Math.round(960 - total / 2);
+  const b = chip(x0 + bw / 2, cy, ...brief), gx = b.right + gap, nx = gx + ts + mid, l = chip(nx + ts + gap + lw / 2, cy, ...live);
+  const jx = Math.round(gx + ts + mid / 2), a = chip(jx, 800, "person", "pink", "You approve the deploy", "Check the project and the target first");
+  const wires = [[[b.right, cy], [gx, cy]], [[gx + ts, cy], [nx, cy]], [[nx + ts, cy], [l.left, cy]], [[jx, cy], [jx, a.top]]];
+  const nodes = [node(b.right, cy), node(gx, cy), node(gx + ts, cy), node(nx, cy), node(nx + ts, cy), node(l.left, cy, C.yellow), node(jx, cy, C.yellow, 12), node(jx, a.top)].join("");
+  const body = layer("connectors", wires.map(wire).join("")) + layer("brief", b.svg) + layer("grok", logo(gx, cy - ts / 2, ts, "grok")) + layer("netlify", logo(nx, cy - ts / 2, ts, "netlify")) +
+    layer("live", l.svg) + layer("approval", a.svg) + layer("nodes", nodes);
+  return doc("From Grok to Live Website", "A page brief joined by straight lines to the Grok logo, then the Netlify logo, then a live website, with a branch down to the note that you approve the deploy after checking the project and the target.", await defs(bg), body);
+}
+
+/* ---- 15. Role engineering with Grok Bots — radial gradient from the bottom-left corner: an illustrated chat
+   window (Faith Works styling, not a product screenshot) for a sample "AI Team" group chat. Your message
+   comes first, then the Bots (xAI Grok Bot avatars, cut from xAI’s Grok Bot for Marketing guide) reply and hand the work along; the sidebar lists each Bot
+   with its role ---- */
+async function roles() {
+  const bg = `<radialGradient id="bg" cx="0" cy="1080" r="2150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3BCC8"/><stop offset="0.48" stop-color="${C.white}"/><stop offset="1" stop-color="#FCE29E"/></radialGradient>`;
+  const team = [["maya", "Maya", "Marketing Strategist"], ["alex", "Alex", "Sales Assistant"], ["nova", "Nova", "Research Analyst"], ["sam", "Sam", "Operations Manager"], ["pixel", "Pixel", "Content Creator"]];
+  const who = Object.fromEntries(team.map(([id, n, r]) => [id, { n, r }]));
+  const dir = "/assets/images/resources/goodbye-prompt-engineering-hello-role-engineering";
+  const T = (x, y, s, size, weight = 500, extra = "") => `<text x="${x}" y="${y}" font-family="Inter" font-weight="${weight}" font-size="${size}" fill="${C.ink}"${extra}>${esc(s)}</text>`;
+  const bot = (id, x, y, s) => `<image href="${dir}/bot-${id}.png" x="${x}" y="${y}" width="${s}" height="${s}"/>`; // xAI Grok Bot avatars
+  const grok = (x, y, s) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${Math.round(s * 0.26)}" fill="#FFFFFF" stroke="${C.ink}" stroke-opacity="0.1"/><use href="#logo-grok" x="${x + s * 0.2}" y="${y + s * 0.2}" width="${s * 0.6}" height="${s * 0.6}" color="${C.ink}"/>`;
+
+  // Wrap words to a width; @mentions in 600, the rest in 500. Returns lines of [word, weight].
+  const FS = 21, LH = 30;
+  function wrap(text, max) {
+    const lines = [[]]; let w = 0;
+    for (const word of text.split(" ")) {
+      const wt = word.startsWith("@") ? 600 : 500, ww = width(word + " ", wt, FS);
+      if (w + ww > max && lines[lines.length - 1].length) { lines.push([]); w = 0; }
+      lines[lines.length - 1].push([word, wt]); w += ww;
+    }
+    return lines;
+  }
+  const lineSvg = (x, y, line) => `<text x="${x}" y="${y}" font-family="Inter" font-size="${FS}" fill="${C.ink}">${line.map(([w, wt]) => `<tspan font-weight="${wt}">${esc(w)} </tspan>`).join("")}</text>`;
+
+  // window
+  const X = 170, Y = 132, W = 1580, H = 816, SB = 420, TB = 54, MX = X + SB, MW = W - SB;
+  let out = `<g>${halo(X, Y, W, H, 34)}<rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="34" fill="#FFFFFF"/>`;
+  out += `<clipPath id="win"><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="34"/></clipPath><g clip-path="url(#win)">`;
+  out += `<rect x="${X}" y="${Y}" width="${SB}" height="${H}" fill="${C.white}"/><line x1="${X + SB}" y1="${Y}" x2="${X + SB}" y2="${Y + H}" stroke="${C.ink}" stroke-opacity="0.08" stroke-width="2"/>`;
+  out += [C.pink, C.yellow, "#E4E2DE"].map((f, i) => `<circle cx="${X + 34 + i * 26}" cy="${Y + 30}" r="8" fill="${f}"/>`).join("");
+  // sidebar: search, the group chat (selected), the Bots
+  let sy = Y + TB + 14;
+  out += `<rect x="${X + 22}" y="${sy}" width="${SB - 44}" height="46" rx="23" fill="#FFFFFF" stroke="${C.ink}" stroke-opacity="0.08"/>` +
+    `<circle cx="${X + 50}" cy="${sy + 22}" r="8" fill="none" stroke="${C.ink}" stroke-width="2.2"/><line x1="${X + 56}" y1="${sy + 28}" x2="${X + 62}" y2="${sy + 34}" stroke="${C.ink}" stroke-width="2.2" stroke-linecap="round"/>` + T(X + 74, sy + 30, "Search", 19);
+  sy += 74; out += T(X + 30, sy, "Group chats", 17, 600, ' letter-spacing="0.5"');
+  sy += 14; out += `<rect x="${X + 14}" y="${sy}" width="${SB - 28}" height="74" rx="18" fill="#F7E5E6"/>` + grok(X + 28, sy + 12, 50) + T(X + 92, sy + 33, "AI Team", 21, 600) + T(X + 92, sy + 60, "Pixel: Drafts are ready", 17);
+  sy += 112; out += T(X + 30, sy, "Bots", 17, 600, ' letter-spacing="0.5"');
+  sy += 12;
+  for (const [id, n, r] of team) { out += bot(id, X + 26, sy + 6, 54) + T(X + 94, sy + 32, n, 21, 600) + T(X + 94, sy + 57, r, 17); sy += 76; }
+
+  // chat header
+  out += grok(MX + 32, Y + 18, 58) + T(MX + 106, Y + 46, "AI Team", 27, 600) + T(MX + 106, Y + 72, "Sample team · 5 Bots and you", 18);
+  const fx = X + W - 36 - 44 - 4 * 50;
+  team.forEach(([id], i) => { out += bot(id, fx + i * 50, Y + 24, 44); });
+  out += `<line x1="${MX}" y1="${Y + 98}" x2="${X + W}" y2="${Y + 98}" stroke="${C.ink}" stroke-opacity="0.08" stroke-width="2"/>`;
+
+  // messages: you first, then the Bots hand the work along
+  const msgs = [
+    ["you", "Goal for this month: more coffee subscriptions. @Nova research first, @Maya plan it, @Pixel draft it. Nothing goes out without my OK."],
+    ["nova", "Done: 3 customer questions and 2 competitor offers, each with a link. @Maya over to you."],
+    ["maya", "Plan ready: 3 angles over 4 weeks, leading with “roasted the week you get it.” @Pixel your turn."],
+    ["pixel", "1 email and 8 posts drafted. Waiting for your approval before anything is posted."],
+  ];
+  let y = Y + 124; const AV = 50, BX = MX + 32 + AV + 16, MAXW = 640, PADX = 20, PADY = 14;
+  for (const [id, text] of msgs) {
+    const lines = wrap(text, MAXW), bw = Math.round(Math.max(...lines.map((l) => width(l.map(([w]) => w).join(" "), 500, FS))) + PADX * 2 + 6), bh = lines.length * LH + PADY * 2 - 6;
+    if (id === "you") {
+      const bx = X + W - 36 - bw;
+      out += T(X + W - 36, y + 18, "You", 18, 600, ' text-anchor="end"');
+      out += `<rect x="${bx}" y="${y + 28}" width="${bw}" height="${bh}" rx="20" fill="#FAEBC0"/>` + lines.map((l, i) => lineSvg(bx + PADX, y + 28 + PADY + 20 + i * LH, l)).join("");
+    } else {
+      out += bot(id, MX + 32, y + 2, AV) + `<text x="${BX}" y="${y + 18}" font-family="Inter" font-size="18" fill="${C.ink}"><tspan font-weight="600">${who[id].n}</tspan><tspan font-weight="500" dx="10">${who[id].r}</tspan></text>`;
+      out += `<rect x="${BX}" y="${y + 28}" width="${bw}" height="${bh}" rx="20" fill="#F1EFEB"/>` + lines.map((l, i) => lineSvg(BX + PADX, y + 28 + PADY + 20 + i * LH, l)).join("");
+    }
+    y += 28 + bh + 22;
+  }
+  // Sam is typing
+  out += bot("sam", MX + 32, y, 40) + `<rect x="${MX + 84}" y="${y + 4}" width="76" height="34" rx="17" fill="#F1EFEB"/>` + [0, 1, 2].map((i) => `<circle cx="${MX + 104 + i * 18}" cy="${y + 21}" r="5" fill="${C.ink}" fill-opacity="${0.35 + i * 0.25}"/>`).join("") + T(MX + 174, y + 28, "Sam is typing", 17);
+  const typingBottom = y + 44;
+
+  // composer
+  const cy = Y + H - 82;
+  out += `<rect x="${MX + 32}" y="${cy}" width="${MW - 64}" height="56" rx="28" fill="#FFFFFF" stroke="${C.ink}" stroke-opacity="0.12" stroke-width="1.5"/>` +
+    `<circle cx="${MX + 62}" cy="${cy + 28}" r="16" fill="${C.white}" stroke="${C.ink}" stroke-opacity="0.12"/><path d="M${MX + 62} ${cy + 20}v16M${MX + 54} ${cy + 28}h16" stroke="${C.ink}" stroke-width="2.2" stroke-linecap="round"/>` +
+    T(MX + 92, cy + 35, "Message AI Team", 19) +
+    `<circle cx="${X + W - 64}" cy="${cy + 28}" r="20" fill="${C.yellow}"/><path d="M${X + W - 64} ${cy + 37}v-17M${X + W - 71} ${cy + 26}l7-7 7 7" fill="none" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  out += `</g></g>`;
+  if (typingBottom > cy - 10) console.warn("messages overlap the composer by", typingBottom - (cy - 10), "px");
+  return doc("Role Engineering: AI Teammates with Grok Bots", "An illustrated group chat for a sample AI Team. You ask for a coffee subscription campaign; Nova, the research analyst, shares findings and hands over to Maya, the marketing strategist, who plans it and hands over to Pixel, the content creator, who drafts the email and posts and waits for your approval, while Sam, the operations manager, is typing. The sidebar lists all five pillow-shaped Bots, including Alex, the sales assistant.", await defs(bg), layer("chat-window", out));
+}
+
+/* ---- 16. The GitHub Toolkit — radial gradient from the top-right corner: GitHub feeds five kinds of
+   project (agent skills, component libraries, MCP servers, ready-to-use tools, APIs) into your AI
+   agent, framed by tilted, feathered logos of projects from the article ---- */
+async function ghkit() {
+  const bg = `<radialGradient id="bg" cx="1920" cy="0" r="2150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCE19C"/><stop offset="0.5" stop-color="${C.white}"/><stop offset="1" stop-color="#F3BECA"/></radialGradient>`;
+  const blurs = [3, 4, 5, 6];
+  const extra = blurs.map((b) => `<filter id="feather${b}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${b}"/></filter>`).join("");
+  const kinds = [["book", "pink", "Agent skills", "Know-how for your AI"], ["copy", "yellow", "Component libraries", "Ready-made interface parts"], ["process", "pink", "MCP servers", "New abilities for agents"], ["done", "yellow", "Ready-to-use tools", "Install, then run"], ["key", "pink", "APIs and SDKs", "Build your own workflow"]];
+  const ys = [190, 365, 540, 715, 890], gs = 280, as = 280, g1 = 110, g2 = 150;
+  const ws = kinds.map((k) => chip(0, 0, ...k).w), cw = Math.max(...ws);
+  const x0 = Math.round((1920 - (gs + g1 + cw + g2 + as)) / 2), lx = x0 + gs + g1, b1 = Math.round(x0 + gs + g1 / 2), b2 = Math.round(lx + cw + g2 / 2), ax = lx + cw + g2;
+  const chips = kinds.map((k, i) => chip(lx + ws[i] / 2, ys[i], ...k));
+  const wires = [[[x0 + gs, 540], [b1, 540]], [[b1, ys[0]], [b1, ys[4]]], ...ys.map((y) => [[b1, y], [lx, y]]),
+    ...chips.map((c, i) => [[c.right, ys[i]], [b2, ys[i]]]), [[b2, ys[0]], [b2, ys[4]]], [[b2, 540], [ax, 540]]];
+  const agent = `<g>${halo(ax, 540 - as / 2, as, as, 62)}<rect x="${ax}" y="${540 - as / 2}" width="${as}" height="${as}" rx="62" fill="#FFFFFF"/><rect x="${ax}" y="${540 - as / 2}" width="${as}" height="${as}" rx="62" fill="url(#light)"/>${iconTile(ax + 56, 540 - as / 2 + 56, as - 112, "idea", "yellow")}</g>`;
+  const nodes = [node(x0 + gs, 540), ...ys.map((y) => node(lx, y)), ...chips.map((c, i) => node(c.right, ys[i], C.yellow, 8)), node(ax, 540, C.yellow)].join("");
+  // [centre x, centre y, size, logo, tilt, blur, opacity]
+  const soft = [[140, 190, 170, "shadcn", -14, 4, 0.8], [170, 640, 150, "threejs", 12, 3, 0.8], [250, 985, 180, "remotion", -10, 5, 0.8], [1010, 52, 120, "motion", 8, 3, 0.75],
+    [1790, 170, 170, "groq", 14, 4, 0.85], [1770, 600, 150, "openai", -12, 3, 0.8], [1800, 965, 180, "playwright", 16, 5, 0.8], [1190, 1035, 130, "magicui", -16, 4, 0.75]];
+  const body = layer("drifting-logos", soft.map((e) => drift(...e)).join("")) + layer("connectors", wires.map(wire).join("")) +
+    layer("github", logo(x0, 540 - gs / 2, gs, "github")) + layer("kinds-of-project", chips.map((c) => c.svg).join("")) + layer("your-ai-agent", agent) + layer("nodes", nodes);
+  return doc("The GitHub Toolkit", "The GitHub mark joined by straight lines to five kinds of project (agent skills, component libraries, MCP servers, ready-to-use tools, APIs and SDKs), which all lead to your AI agent. Around the edges, tilted, softly blurred logos: shadcn/ui, Three.js, Remotion, Motion, Groq, OpenAI, Playwright and Magic UI.", await defs(bg, extra), body);
+}
+
+/* ---- 17. 7 business processes you can automate — radial gradient from the left edge: four everyday
+   processes (a calm sample of the seven) feed one workflow, which runs on everyday apps ---- */
+async function processes() {
+  const bg = `<radialGradient id="bg" cx="0" cy="540" r="2050" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3BFCA"/><stop offset="0.5" stop-color="${C.white}"/><stop offset="1" stop-color="#FCE19C"/></radialGradient>`;
+  const blurs = [3, 4, 5];
+  const extra = blurs.map((b) => `<filter id="feather${b}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${b}"/></filter>`).join("");
+  const leftK = [["chat", "pink", "Customer inquiries", "Logged and routed"], ["week", "yellow", "Appointments", "Booked and reminded"]];
+  const rightK = [["mail", "pink", "Follow-ups", "Sent on time"], ["chart", "yellow", "Reports", "Ready every week"]];
+  const hs = 230, hc = 440, hx = 960 - hs / 2, hy = hc - hs / 2, ys = [hc - 100, hc + 100];
+  const lr = 640, rl = 1280; // left column's right edge, right column's left edge
+  const L = leftK.map((k) => chip(0, 0, ...k).w).map((w, i) => chip(lr - w / 2, ys[i], ...leftK[i]));
+  const R = rightK.map((k) => chip(0, 0, ...k).w).map((w, i) => chip(rl + w / 2, ys[i], ...rightK[i]));
+  const bl = 740, br = 1180, ls = 100, gap = 36, gy = 700, lxs = [960 - ls * 1.5 - gap, 960 - ls / 2, 960 + ls / 2 + gap];
+  const wires = [
+    ...L.map((c, i) => [[c.right, ys[i]], [bl, ys[i]]]), [[bl, ys[0]], [bl, ys[1]]], [[bl, hc], [hx, hc]],
+    ...R.map((c, i) => [[c.left, ys[i]], [br, ys[i]]]), [[br, ys[0]], [br, ys[1]]], [[br, hc], [hx + hs, hc]],
+    [[960, hy + hs], [960, gy]],
+  ];
+  const apps = ["google-calendar", "gmail", "google-sheets"].map((n, i) => logo(lxs[i], gy, ls, n)).join("");
+  const nodes = [...L.map((c, i) => node(c.right, ys[i])), ...R.map((c, i) => node(c.left, ys[i])), node(hx, hc, C.yellow), node(hx + hs, hc, C.yellow), node(960, gy, C.yellow)].join("");
+  // [centre x, centre y, size, logo, tilt, blur, opacity]
+  const soft = [[120, 110, 150, "zapier", -14, 4, 0.8], [110, 990, 160, "canva", 12, 4, 0.8], [700, 70, 120, "chatgpt", 10, 3, 0.75], [1260, 75, 120, "claude-color", -10, 3, 0.75],
+    [1800, 120, 160, "microsoft-copilot", 14, 4, 0.85], [1810, 960, 170, "google-drive", -14, 5, 0.8], [1450, 1010, 120, "gemini", 9, 3, 0.75], [470, 1020, 120, "google-docs", -9, 3, 0.75]];
+  const body = layer("drifting-logos", soft.map((e) => drift(...e)).join("")) + layer("connectors", wires.map(wire).join("")) +
+    layer("processes", [...L, ...R].map((c) => c.svg).join("")) + layer("workflow", iconCard(hx, hy, hs, "process", "yellow")) + layer("everyday-apps", apps) + layer("nodes", nodes);
+  return doc("7 Business Processes You Can Automate Without Hiring a Developer", "Four everyday business processes (customer inquiries, appointments, follow-ups and reports) joined by straight lines to one workflow, which runs on Google Calendar, Gmail and Google Sheets.", await defs(bg, extra), body);
+}
+
+/* ---- Chatwoot review — radial from the bottom-left corner: four channels → one Chatwoot inbox → the team ---- */
+async function inbox() {
+  const bg = `<radialGradient id="bg" cx="0" cy="1080" r="2200" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3BFCA"/><stop offset="0.5" stop-color="${C.white}"/><stop offset="1" stop-color="#FCE19C"/></radialGradient>`;
+  const blurs = [3, 4, 5];
+  const extra = blurs.map((b) => `<filter id="feather${b}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${b}"/></filter>`).join("");
+  const ts = 124, tx = 330, ys = [300, 460, 620, 780], busL = 560, hs = 280, hx = 700, hy = 540 - hs / 2, busR = hx + hs + 110;
+  const channels = iconCard(tx, ys[0] - ts / 2, ts, "globe", "yellow") + ["whatsapp", "telegram", "gmail"].map((n, i) => logo(tx, ys[i + 1] - ts / 2, ts, n)).join("");
+  const cys = [420, 660], cl = busR + 90;
+  const K = [["chat", "pink", "One shared inbox", "Every chat in one place"], ["people", "yellow", "Your team replies", "Notes stay private"]];
+  const R = K.map((k) => chip(0, 0, ...k).w).map((w, i) => chip(cl + w / 2, cys[i], ...K[i]));
+  const wires = [
+    ...ys.map((y) => [[tx + ts, y], [busL, y]]), [[busL, ys[0]], [busL, ys[3]]], [[busL, 540], [hx, 540]],
+    [[hx + hs, 540], [busR, 540]], [[busR, cys[0]], [busR, cys[1]]], ...R.map((c, i) => [[busR, cys[i]], [c.left, cys[i]]]),
+  ];
+  const nodes = [...ys.map((y) => node(tx + ts, y)), node(hx, 540, C.yellow), node(hx + hs, 540, C.yellow), ...R.map((c, i) => node(c.left, cys[i]))].join("");
+  // [centre x, centre y, size, logo, tilt, blur, opacity]
+  const soft = [[1790, 130, 170, "intercom", 14, 4, 0.8], [1800, 960, 170, "zendesk", -12, 4, 0.8], [120, 110, 140, "slack", -12, 4, 0.75],
+    [760, 70, 120, "chatgpt", 10, 3, 0.75], [1330, 1015, 120, "claude-color", -9, 3, 0.75], [120, 1000, 130, "gemini", 11, 4, 0.75]];
+  const body = layer("drifting-logos", soft.map((e) => drift(...e)).join("")) + layer("connectors", wires.map(wire).join("")) +
+    layer("channels", channels) + layer("chatwoot", logo(hx, hy, hs, "chatwoot")) + layer("team", R.map((c) => c.svg).join("")) + layer("nodes", nodes);
+  return doc("Chatwoot Review: Is This Free Intercom Alternative Right for Your Business?", "Website chat, WhatsApp, Telegram and email joined by straight lines to one Chatwoot inbox, which leads to one shared inbox and your team, with Intercom and Zendesk drifting at the edges.", await defs(bg, extra), body);
+}
+/* ---- Open-source alternatives roundup — radial from the top centre: six open-source tools → one "open source" chip; the paid tools drift at the edges ---- */
+async function opensource() {
+  const bg = `<radialGradient id="bg" cx="960" cy="0" r="1500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3BFCA"/><stop offset="0.55" stop-color="${C.white}"/><stop offset="1" stop-color="#FCE19C"/></radialGradient>`;
+  const blurs = [3, 4, 5];
+  const extra = blurs.map((b) => `<filter id="feather${b}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${b}"/></filter>`).join("");
+  const ts = 150, ys = [330, 540, 750], lx = 400, rx = 1520 - ts, busL = 660, busR = 1260;
+  const hub = chip(960, 540, "idea", "yellow", "Free and open source", "Six swaps, tested");
+  const left = ["cap", "appflowy", "chatwoot"].map((n, i) => logo(lx, ys[i] - ts / 2, ts, n)).join("");
+  const right = logo(rx, ys[0] - ts / 2, ts, "openwhispr") + logo(rx, ys[1] - ts / 2, ts, "voicestudio") + iconCard(rx, ys[2] - ts / 2, ts, "spark", "pink");
+  const wires = [...ys.map((y) => [[lx + ts, y], [busL, y]]), [[busL, ys[0]], [busL, ys[2]]], [[busL, 540], [hub.left, 540]],
+    ...ys.map((y) => [[busR, y], [rx, y]]), [[busR, ys[0]], [busR, ys[2]]], [[hub.right, 540], [busR, 540]]];
+  const nodes = [...ys.map((y) => node(lx + ts, y)), ...ys.map((y) => node(rx, y)), node(hub.left, 540, C.yellow), node(hub.right, 540, C.yellow)].join("");
+  // [centre x, centre y, size, logo, tilt, blur, opacity]: the paid tools, feathered at the edges
+  const soft = [[130, 130, 150, "notion", -13, 4, 0.8], [1790, 130, 150, "loom", 12, 4, 0.8], [120, 960, 150, "elevenlabs", 11, 4, 0.8],
+    [1800, 950, 160, "intercom", -12, 4, 0.8], [700, 990, 120, "wispr-flow", -9, 3, 0.75], [1230, 1000, 120, "higgsfield", 9, 3, 0.75]];
+  const body = layer("drifting-logos", soft.map((e) => drift(...e)).join("")) + layer("connectors", wires.map(wire).join("")) +
+    layer("open-source-tools", left + right) + layer("hub", hub.svg) + layer("nodes", nodes);
+  return doc("6 Free Open-Source Alternatives to Paid Tools, Tested", "Cap, AppFlowy, Chatwoot, OpenWhispr, VoiceStudio and an AI image and video studio joined to one free and open-source chip, with Notion, Loom, ElevenLabs, Intercom, Wispr Flow and Higgsfield drifting at the edges.", await defs(bg, extra), body);
+}
+/* ---- The 5-Minute Lead Response System — radial from the bottom-right corner, no drifting logos: the tools
+   sit in the flow. New inquiry → your CRM (a contact card, any CRM; with a five-minute clock badge) → Grok → a qualified
+   lead (Slack, Google Calendar) or one quick question (Gmail, WhatsApp) ---- */
+async function leads() {
+  const bg = `<radialGradient id="bg" cx="1920" cy="1080" r="2200" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FCE19C"/><stop offset="0.5" stop-color="${C.white}"/><stop offset="1" stop-color="#F3BFCA"/></radialGradient>`;
+  const cy = 540, cs = 160, gs = 220, ts = 100, gap = 62, tgap = 22;
+  const inK = ["form", "pink", "New inquiry", "Website form"];
+  const outK = [["target", "yellow", "Qualified lead", "Sales notified"], ["chat", "pink", "Needs more info", "One quick question"]];
+  const apps = [["slack", "google-calendar"], ["gmail", "whatsapp"]];
+  const inW = chip(0, 0, ...inK).w, outW = Math.max(...outK.map((k) => chip(0, 0, ...k).w));
+  const total = inW + gap + cs + gap + gs + gap + gap + outW + 48 + ts * 2 + tgap, x0 = Math.round(960 - total / 2);
+  const inC = chip(x0 + inW / 2, cy, ...inK);
+  const cx = inC.right + gap, gx = cx + cs + gap, bus = gx + gs + gap, ox = bus + gap, ys = [cy - 160, cy + 160], ax = ox + outW + 48;
+  const outC = outK.map((k, i) => chip(ox + chip(0, 0, ...k).w / 2, ys[i], ...k));
+  const wires = [[[inC.right, cy], [cx, cy]], [[cx + cs, cy], [gx, cy]], [[gx + gs, cy], [bus, cy]], [[bus, ys[0]], [bus, ys[1]]],
+    ...outC.map((c, i) => [[bus, ys[i]], [c.left, ys[i]]]), ...outC.map((c, i) => [[c.right, ys[i]], [ax, ys[i]]])];
+  const nodes = [node(inC.right, cy), node(cx, cy), node(cx + cs, cy), node(gx, cy), node(gx + gs, cy),
+    ...outC.map((c, i) => node(c.left, ys[i])), ...outC.map((c, i) => node(c.right, ys[i])), ...ys.map((y) => node(ax, y))].join("");
+  // the five-minute trigger: a yellow clock badge on the CRM tile's top-right corner
+  const bx = cx + cs - 8, by = cy - cs / 2 + 8, br = 38;
+  const badge = `<circle cx="${bx}" cy="${by}" r="${br}" fill="${C.yellow}" stroke="#FFFFFF" stroke-width="7"/><circle cx="${bx}" cy="${by}" r="${br}" fill="url(#light)"/><svg x="${bx - 24}" y="${by - 24}" width="48" height="48" viewBox="0 0 48 48" overflow="visible">${ICONS.clock}</svg>`;
+  const tiles = apps.map((pair, i) => pair.map((n, j) => logo(ax + j * (ts + tgap), ys[i] - ts / 2, ts, n)).join("")).join("");
+  const body = layer("connectors", wires.map(wire).join("")) + layer("inquiry", inC.svg) + layer("crm", iconCard(cx, cy - cs / 2, cs, "id", "pink") + badge) +
+    layer("grok", logo(gx, cy - gs / 2, gs, "grok")) + layer("routes", outC.map((c) => c.svg).join("")) + layer("apps", tiles) + layer("nodes", nodes);
+  return doc("The 5-Minute Lead Response System", "A new website inquiry joined by straight lines to a CRM contact card, marked with a five-minute clock, then to Grok, which routes it to a qualified lead (Slack and Google Calendar) or one quick question (Gmail and WhatsApp).", await defs(bg), body);
+}
+/* ---- Build Your Own AI Business Knowledge Assistant — horizontal gradient from the right edge, no drifting logos:
+   Google Drive and Google Docs → one "Approved for AI" folder chip → ChatGPT, Claude, Gemini Notebook, Copilot →
+   an answer with its source ---- */
+async function knowledge() {
+  const bg = `<linearGradient id="bg" x1="1920" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3BFCA"/><stop offset="0.5" stop-color="${C.white}"/><stop offset="1" stop-color="#FCE19C"/></linearGradient>`;
+  const cy = 540, ss = 150, ts = 116, tg = 26, g = 80;
+  const aK = ["doc", "pink", "Approved for AI", "One current version"], bK = ["chat", "yellow", "Answer + source", "Or “not in our docs”"];
+  const wA = chip(0, 0, ...aK).w, wB = chip(0, 0, ...bK).w;
+  const total = ss + g + wA + g * 2 + ts + g * 2 + wB, sx = Math.round(960 - total / 2);
+  const sys = [cy - 150, cy + 150], srcBus = sx + ss + g / 2;
+  const aC = chip(sx + ss + g + wA / 2, cy, ...aK);
+  const tx = aC.right + g * 2, top0 = cy - (4 * ts + 3 * tg) / 2, tcs = [0, 1, 2, 3].map((i) => top0 + i * (ts + tg) + ts / 2);
+  const busL = aC.right + g, busR = tx + ts + g;
+  const bC = chip(busR + g + wB / 2, cy, ...bK);
+  const wires = [...sys.map((y) => [[sx + ss, y], [srcBus, y]]), [[srcBus, sys[0]], [srcBus, sys[1]]], [[srcBus, cy], [aC.left, cy]],
+    [[aC.right, cy], [busL, cy]], [[busL, tcs[0]], [busL, tcs[3]]], ...tcs.map((c) => [[busL, c], [tx, c]]),
+    ...tcs.map((c) => [[tx + ts, c], [busR, c]]), [[busR, tcs[0]], [busR, tcs[3]]], [[busR, cy], [bC.left, cy]]];
+  const nodes = [...sys.map((y) => node(sx + ss, y)), node(aC.left, cy), node(aC.right, cy, C.yellow), ...tcs.map((c) => node(tx, c)),
+    ...tcs.map((c) => node(tx + ts, c)), node(bC.left, cy, C.yellow)].join("");
+  const sources = logo(sx, sys[0] - ss / 2, ss, "google-drive") + logo(sx, sys[1] - ss / 2, ss, "google-docs");
+  const tools = ["chatgpt", "claude-color", "notebooklm", "microsoft-copilot"].map((n, i) => logo(tx, tcs[i] - ts / 2, ts, n)).join("");
+  const body = layer("connectors", wires.map(wire).join("")) + layer("sources", sources) + layer("approved", aC.svg) + layer("ai-tools", tools) + layer("answer", bC.svg) + layer("nodes", nodes);
+  return doc("Build Your Own AI Business Knowledge Assistant", "Google Drive and Google Docs joined by straight lines to one Approved for AI folder, then to ChatGPT, Claude, Gemini Notebook and Microsoft Copilot, which return an answer with its source.", await defs(bg), body);
+}
+/* ---- AI Errors and Hallucinations in Business: one logo, a diagonal gradient with a fine dot texture that fades toward the corners ---- */
+async function errors() {
+  const bg = `<linearGradient id="bg" x1="0" y1="1080" x2="1920" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3BFCA"/><stop offset="0.38" stop-color="${C.white}"/><stop offset="0.62" stop-color="${C.white}"/><stop offset="1" stop-color="#FCE19C"/></linearGradient>`;
+  const extra = `<style>@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=block");</style>
+<pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="2.4" fill="${C.ink}" fill-opacity="0.2"/></pattern>
+<radialGradient id="fade" cx="960" cy="540" r="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="dotmask"><rect width="1920" height="1080" fill="url(#fade)"/></mask>`;
+  const ts = 360, tx0 = 310, ty0 = Math.round(540 - ts / 2), tx = tx0 + ts + 90;
+  const title = `<rect x="${tx}" y="402" width="96" height="10" rx="5" fill="${C.yellow}"/>` +
+    `<text x="${tx}" y="528" font-family="Poppins" font-weight="600" font-size="84" fill="${C.ink}">AI sounds sure.</text>` +
+    `<text x="${tx}" y="630" font-family="Poppins" font-weight="600" font-size="84" fill="${C.ink}">It can still be wrong.</text>`;
+  const body = layer("texture", `<rect width="1920" height="1080" fill="url(#dots)" mask="url(#dotmask)"/>`) + layer("logo", logo(tx0, ty0, ts, "chatgpt")) + layer("title", title);
+  return doc("AI Errors and Hallucinations in Business", "The ChatGPT logo on a white tile beside the title AI sounds sure. It can still be wrong., over a diagonal pink-to-yellow gradient with a fine dot texture.", await defs(bg, extra), body);
+}
+/* ---- The simple covers (2026-11-30, user: "the simplicity of the AI sounds sure one, without the
+   texture, in all the featured images"). One layout for every card so the Resources grid reads
+   calmly: a large hero tile (a logo, a concept icon or a photo) beside a yellow rule and a two-line
+   Poppins line, with up to five small tiles of the article's own tools under it. No texture, no
+   connectors, no drifting logos; each cover keeps its own gradient direction. The flow scenes
+   above stay as the earlier versions (ghkit still uses its own). ---- */
+const POPPINS = `<style>@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=block");</style>`;
+const pwidth = (str, size) => { const m = document.getElementById("m"); m.setAttribute("font-family", "Poppins"); const w = width(str, 600, size); m.setAttribute("font-family", "Inter"); return w; };
+const GRAD = { // [x1, y1, x2, y2] of a linear gradient, or ["r", cx, cy, r] for a radial one; pink end first
+  niche: ["c"], agents: [0, 0, 1920, 0], beginners: [0, 0, 0, 1080], purpose: [0, 1080, 1920, 0], github: [0, 1080, 1920, 0],
+  setup: [0, 0, 1920, 1080], modes: ["r", 960, 1080, 1350, false], automate: [1920, 0, 0, 0], research: ["r", 960, 0, 1300], billboard: [0, 1080, 0, 0],
+  promptpack: ["r", 0, 0, 2100], toolkit: ["r", 1920, 540, 1900, false], business: [0, 0, 1920, 1080], deploy: ["r", 0, 1080, 2100],
+  roles: ["r", 0, 1080, 2150], processes: ["r", 0, 540, 2050], opensource: ["r", 960, 0, 1500], leads: ["r", 1920, 1080, 2200, false],
+  knowledge: [1920, 0, 0, 0], errors: [0, 1080, 1920, 0], ghkit: ["r", 1920, 0, 2150, false],
+};
+function simpleBg(name) {
+  const g = GRAD[name], pink = "#F3BFCA", yellow = "#FCE19C";
+  const stops = (a, b) => `<stop offset="0" stop-color="${a}"/><stop offset="0.4" stop-color="${C.white}"/><stop offset="0.6" stop-color="${C.white}"/><stop offset="1" stop-color="${b}"/>`;
+  if (g[0] === "c") return `<radialGradient id="bg" cx="960" cy="540" r="1150" gradientUnits="userSpaceOnUse"><stop offset="0.35" stop-color="${C.white}"/><stop offset="0.75" stop-color="${pink}"/><stop offset="1" stop-color="${yellow}"/></radialGradient>`; // light centre, colour at the edges
+  if (g[0] === "r") { const pinkIn = g[4] !== false; return `<radialGradient id="bg" cx="${g[1]}" cy="${g[2]}" r="${g[3]}" gradientUnits="userSpaceOnUse">${pinkIn ? stops(pink, yellow) : stops(yellow, pink)}</radialGradient>`; }
+  return `<linearGradient id="bg" x1="${g[0]}" y1="${g[1]}" x2="${g[2]}" y2="${g[3]}" gradientUnits="userSpaceOnUse">${stops(pink, yellow)}</linearGradient>`;
+}
+// hero: { logo } | { icon, fill } | { photo }; strip: logo names, or "bot:<id>" for a Grok Bot avatar
+function simpleCover(name, { title, desc, hero, lines, strip = [] }) {
+  return async () => {
+    const hs = 360, gap = 96, st = 104, sg = 22;
+    let fs = 84; const maxW = 1090;
+    while (Math.max(...lines.map((l) => pwidth(l, fs))) > maxW) fs -= 2;
+    const tw = Math.max(...lines.map((l) => pwidth(l, fs)), strip.length * (st + sg) - sg);
+    const hx = Math.round(960 - (hs + gap + tw) / 2), hy = 540 - hs / 2, tx = hx + hs + gap;
+    const lh = Math.round(fs * 1.21), bh = Math.round(fs * 1.5) + lh + (strip.length ? 64 + st : 22), top = Math.round(540 - bh / 2);
+    const b1 = top + Math.round(fs * 1.5), b2 = b1 + lh;
+    let heroSvg;
+    if (hero.logo) heroSvg = logo(hx, hy, hs, hero.logo);
+    else if (hero.icon) heroSvg = iconCard(hx, hy, hs, hero.icon, hero.fill);
+    else heroSvg = `<clipPath id="heroClip"><rect x="${hx}" y="${hy}" width="${hs}" height="${hs}" rx="${Math.round(hs * 0.22)}"/></clipPath>${halo(hx, hy, hs, hs, Math.round(hs * 0.22))}<image href="${hero.photo}" x="${hx}" y="${hy}" width="${hs}" height="${hs}" preserveAspectRatio="xMidYMid slice" clip-path="url(#heroClip)"/>`;
+    const text = `<rect x="${tx}" y="${top}" width="96" height="10" rx="5" fill="${C.yellow}"/>` +
+      lines.map((l, i) => `<text x="${tx}" y="${i ? b2 : b1}" font-family="Poppins" font-weight="600" font-size="${fs}" fill="${C.ink}">${esc(l)}</text>`).join("");
+    const sy = b2 + 64;
+    const tiles = strip.map((n, i) => {
+      const x = tx + i * (st + sg);
+      if (!n.startsWith("bot:")) return logo(x, sy, st, n);
+      const rx = Math.round(st * 0.22);
+      return `<g>${halo(x, sy, st, st, rx)}<rect x="${x}" y="${sy}" width="${st}" height="${st}" rx="${rx}" fill="#FFFFFF"/><image href="/assets/images/resources/goodbye-prompt-engineering-hello-role-engineering/bot-${n.slice(4)}.png" x="${x + 10}" y="${sy + 10}" width="${st - 20}" height="${st - 20}"/></g>`;
+    }).join("");
+    return doc(title, desc, await defs(simpleBg(name), POPPINS), layer("hero", heroSvg) + layer("title", text) + (strip.length ? layer("tools", tiles) : ""));
+  };
+}
+const SIMPLE = {
+  niche: { title: "AI Is Not Another Niche Skill", hero: { icon: "growth", fill: "yellow" }, lines: ["Not a niche skill.", "A foundational one."], strip: ["chatgpt", "claude-color", "gemini"],
+    desc: "A growth icon on a white tile beside the line Not a niche skill. A foundational one., with ChatGPT, Claude and Gemini below." },
+  agents: { title: "AI Agents Explained", hero: { icon: "process", fill: "pink" }, lines: ["From chatting", "to getting it done."], strip: ["claude-color", "google-calendar", "google-sheets", "gmail"],
+    desc: "A workflow icon on a white tile beside the line From chatting to getting it done., with Claude, Google Calendar, Google Sheets and Gmail below." },
+  beginners: { title: "AI for Beginners", hero: { icon: "idea", fill: "yellow" }, lines: ["What AI can do.", "And what it can't."], strip: ["chatgpt", "claude-color", "gemini"],
+    desc: "A spark icon on a white tile beside the line What AI can do. And what it can't., with ChatGPT, Claude and Gemini below." },
+  purpose: { title: "Purpose Before Productivity", hero: { photo: "../../../assets/images/web/roundtable-1920.webp" }, lines: ["Purpose first.", "Then productivity."],
+    desc: "A Faith Works roundtable photo on a rounded tile beside the line Purpose first. Then productivity." },
+  github: { title: "GitHub for Non-Developers", hero: { logo: "github" }, lines: ["Every change saved.", "Nothing lost."], strip: ["claude-color"],
+    desc: "The GitHub mark on a white tile beside the line Every change saved. Nothing lost., with Claude below." },
+  setup: { title: "How to Set Up Your AI Agent", hero: { icon: "shield", fill: "pink" }, lines: ["Set up your agent.", "You stay in charge."], strip: ["google-drive", "google-docs", "gmail"],
+    desc: "A shield icon on a white tile beside the line Set up your agent. You stay in charge., with Google Drive, Google Docs and Gmail below." },
+  modes: { title: "Chatbot, Copilot, or AI Agent", hero: { icon: "assist", fill: "yellow" }, lines: ["Chatbot, copilot", "or AI agent?"], strip: ["chatgpt", "microsoft-copilot", "claude-code-color"],
+    desc: "A document-with-spark icon on a white tile beside the line Chatbot, copilot or AI agent?, with ChatGPT, Microsoft Copilot and Claude Code below." },
+  automate: { title: "Automate a Repetitive Task Without Coding", hero: { icon: "form", fill: "yellow" }, lines: ["Automate one task.", "No code needed."], strip: ["google-sheets", "claude-color", "gmail"],
+    desc: "A form icon on a white tile beside the line Automate one task. No code needed., with Google Sheets, Claude and Gmail below." },
+  research: { title: "Build Your Own AI Research Assistant", hero: { logo: "notebooklm" }, lines: ["Ask your sources.", "Check every answer."], strip: ["google-docs", "google-drive"],
+    desc: "The Gemini Notebook (NotebookLM) mark on a white tile beside the line Ask your sources. Check every answer., with Google Docs and Google Drive below." },
+  billboard: { title: "What Should You Never Give to AI?", hero: { icon: "key", fill: "pink" }, lines: ["Share less.", "Redact before you paste."], strip: ["chatgpt", "gemini", "claude-color"],
+    desc: "A key icon on a white tile beside the line Share less. Redact before you paste., with ChatGPT, Gemini and Claude below." },
+  promptpack: { title: "The Everyday AI Prompt Pack", hero: { icon: "chat", fill: "pink" }, lines: ["Copy. Fill in.", "Get a better answer."],
+    desc: "A chat icon on a white tile beside the line Copy. Fill in. Get a better answer." },
+  toolkit: { title: "The 10 AI Tools Worth Knowing Right Now", hero: { icon: "done", fill: "yellow" }, lines: ["10 AI tools.", "Each does one job well."], strip: ["chatgpt", "perplexity", "canva", "gamma", "zapier"],
+    desc: "A checkmark icon on a white tile beside the line 10 AI tools. Each does one job well., with ChatGPT, Perplexity, Canva, Gamma and Zapier below." },
+  business: { title: "AI for Business", hero: { icon: "chart", fill: "pink" }, lines: ["Marketing, sales", "and operations."], strip: ["gmail", "google-sheets", "zapier"],
+    desc: "A chart icon on a white tile beside the line Marketing, sales and operations., with Gmail, Google Sheets and Zapier below." },
+  deploy: { title: "From Grok to Live Website", hero: { logo: "grok" }, lines: ["From a chat", "to a live website."], strip: ["netlify"],
+    desc: "The Grok mark on a white tile beside the line From a chat to a live website., with Netlify below." },
+  roles: { title: "Role Engineering", hero: { logo: "grok" }, lines: ["Don't just prompt.", "Give it a role."], strip: ["bot:maya", "bot:alex", "bot:nova", "bot:pixel"],
+    desc: "The Grok mark on a white tile beside the line Don't just prompt. Give it a role., with four Grok Bot avatars below." },
+  processes: { title: "7 Business Processes You Can Automate", hero: { icon: "week", fill: "yellow" }, lines: ["7 processes", "you can hand off."], strip: ["google-calendar", "gmail", "google-sheets"],
+    desc: "A calendar icon on a white tile beside the line 7 processes you can hand off., with Google Calendar, Gmail and Google Sheets below." },
+  opensource: { title: "6 Free Open-Source Alternatives to Paid Tools", hero: { icon: "globe", fill: "pink" }, lines: ["Free and open source.", "Six swaps, tested."], strip: ["cap", "appflowy", "chatwoot", "openwhispr", "voicestudio"],
+    desc: "A globe icon on a white tile beside the line Free and open source. Six swaps, tested., with Cap, AppFlowy, Chatwoot, OpenWhispr and VoiceStudio below." },
+  leads: { title: "The 5-Minute Lead Response System", hero: { icon: "clock", fill: "yellow" }, lines: ["Reply in five minutes.", "Every time."], strip: ["grok", "slack", "gmail", "whatsapp"],
+    desc: "A clock icon on a white tile beside the line Reply in five minutes. Every time., with Grok, Slack, Gmail and WhatsApp below." },
+  knowledge: { title: "Build Your Own AI Business Knowledge Assistant", hero: { icon: "book", fill: "pink" }, lines: ["Answers from", "your own documents."], strip: ["google-drive", "google-docs", "chatgpt", "claude-color"],
+    desc: "A book icon on a white tile beside the line Answers from your own documents., with Google Drive, Google Docs, ChatGPT and Claude below." },
+  ghkit: { title: "The GitHub Toolkit", hero: { logo: "github" }, lines: ["Skills and tools", "that level up your AI."], strip: ["shadcn", "threejs", "remotion", "playwright"],
+    desc: "The GitHub mark on a white tile beside the line Skills and tools that level up your AI., with shadcn/ui, Three.js, Remotion and Playwright below." },
+  errors: { title: "AI Errors and Hallucinations in Business", hero: { logo: "chatgpt" }, lines: ["AI sounds sure.", "It can still be wrong."],
+    desc: "The ChatGPT logo on a white tile beside the line AI sounds sure. It can still be wrong., over a diagonal pink-to-yellow gradient." },
+};
+/* ---- Layout variety (2026-11-30, user: "have variety", "I still like the connected web thing, just
+   execute it better", then "a text would still benefit those, the web ones look messy, make the logos
+   bigger on some"). Every cover carries the yellow rule and a two-line Poppins line; only the visual
+   changes. No small chips, no buses, no drifting logos:
+     tile  – hero tile left, text right, small tool strip (simpleCover above)
+     split – text left, one very large tile right
+     logos – a row of big logo tiles, text centred under them
+     chain – text centred on top, 3 big tiles joined by straight lines with pink dots (the "web") ---- */
+const tileOf = (t, x, y, s) => (t.logo ? logo(x, y, s, t.logo) : iconCard(x, y, s, t.icon, t.fill));
+// Two-line headline; align "start" (x = left edge) or "middle" (x = centre). Returns svg, height and width.
+function headline(lines, x, top, align, maxW = 1300, fs0 = 84) {
+  let fs = fs0; while (Math.max(...lines.map((l) => pwidth(l, fs))) > maxW) fs -= 2;
+  const lh = Math.round(fs * 1.21), b1 = top + Math.round(fs * 1.5), rx = align === "middle" ? x - 48 : x;
+  const svg = `<rect x="${rx}" y="${top}" width="96" height="10" rx="5" fill="${C.yellow}"/>` +
+    lines.map((l, i) => `<text x="${x}" y="${b1 + i * lh}" text-anchor="${align}" font-family="Poppins" font-weight="600" font-size="${fs}" fill="${C.ink}">${esc(l)}</text>`).join("");
+  return { svg, h: Math.round(fs * 1.5) + lh + Math.round(fs * 0.3), w: Math.max(...lines.map((l) => pwidth(l, fs))) };
+}
+function splitCover(name, { title, desc, hero, lines }) {
+  return async () => {
+    const hs = 440, gap = 120, probe = headline(lines, 0, 0, "start", 960);
+    const x0 = Math.round(960 - (probe.w + gap + hs) / 2), hx = x0 + probe.w + gap;
+    const t = headline(lines, x0, Math.round(540 - probe.h / 2), "start", 960);
+    return doc(title, desc, await defs(simpleBg(name), POPPINS), layer("title", t.svg) + layer("hero", tileOf(hero, hx, 540 - hs / 2, hs)));
+  };
+}
+function logosCover(name, { title, desc, tiles, lines, s = 240 }) {
+  return async () => {
+    const gap = 44, rw = tiles.length * (s + gap) - gap, probe = headline(lines, 960, 0, "middle");
+    const top = Math.round(540 - (s + 110 + probe.h) / 2), x0 = Math.round(960 - rw / 2);
+    const row = tiles.map((t, i) => tileOf(t, x0 + i * (s + gap), top, s)).join("");
+    const text = headline(lines, 960, top + s + 110, "middle");
+    return doc(title, desc, await defs(simpleBg(name), POPPINS), layer("logos", row) + layer("title", text.svg));
+  };
+}
+function chainCover(name, { title, desc, tiles, lines }) {
+  return async () => {
+    const big = 340, small = 260, gap = 130, sizes = tiles.map((t, i) => (i === 1 ? big : small));
+    const rw = sizes.reduce((a, b) => a + b, 0) + gap * (tiles.length - 1), probe = headline(lines, 960, 0, "middle");
+    const top = Math.round(540 - (probe.h + 90 + big) / 2), cy = top + probe.h + 90 + big / 2;
+    let x = Math.round(960 - rw / 2); const placed = sizes.map((s) => { const p = { x, s }; x += s + gap; return p; });
+    const wires = placed.slice(1).map((p, i) => [[placed[i].x + placed[i].s, cy], [p.x, cy]]);
+    const body = layer("title", headline(lines, 960, top, "middle").svg) + layer("connectors", wires.map(wire).join("").replace(/stroke-width="3"/g, 'stroke-width="4"')) +
+      layer("tiles", placed.map((p, i) => tileOf(tiles[i], p.x, cy - p.s / 2, p.s)).join("")) + layer("nodes", wires.flatMap((w) => [node(...w[0], C.pink, 12), node(...w[1], C.pink, 12)]).join(""));
+    return doc(title, desc, await defs(simpleBg(name), POPPINS), body);
+  };
+}
+// Which layout each cover uses; covers not listed here use the SIMPLE "tile" layout
+const LAYOUT = {
+  niche: ["logos", { tiles: [{ logo: "chatgpt" }, { logo: "claude-color" }, { logo: "gemini" }], s: 260,
+    desc: "ChatGPT, Claude and Gemini on large white tiles above the line Not a niche skill. A foundational one." }],
+  opensource: ["logos", { tiles: [{ logo: "appflowy" }, { logo: "chatwoot" }, { logo: "openwhispr" }, { logo: "voicestudio" }], s: 230,
+    desc: "AppFlowy, Chatwoot, OpenWhispr and VoiceStudio on large white tiles above the line Free and open source. Six swaps, tested." }],
+  processes: ["logos", { tiles: [{ logo: "google-calendar" }, { logo: "gmail" }, { logo: "google-sheets" }], s: 250,
+    desc: "Google Calendar, Gmail and Google Sheets on large white tiles above the line 7 processes you can hand off." }],
+  toolkit: ["logos", { tiles: [{ logo: "chatgpt" }, { logo: "perplexity" }, { logo: "canva" }, { logo: "gamma" }, { logo: "zapier" }], s: 210,
+    desc: "ChatGPT, Perplexity, Canva, Gamma and Zapier on large white tiles above the line 10 AI tools. Each does one job well." }],
+  beginners: ["split", { hero: { icon: "idea", fill: "yellow" }, desc: "The line What AI can do. And what it can't. beside a large spark icon tile." }],
+  business: ["split", { hero: { icon: "chart", fill: "pink" }, desc: "The line Marketing, sales and operations. beside a large chart icon tile." }],
+  research: ["split", { hero: { logo: "notebooklm" }, desc: "The line Ask your sources. Check every answer. beside the Gemini Notebook (NotebookLM) mark on a large white tile." }],
+  setup: ["split", { hero: { icon: "shield", fill: "pink" }, desc: "The line Set up your agent. You stay in charge. beside a large shield icon tile." }],
+  agents: ["chain", { tiles: [{ icon: "chat", fill: "pink" }, { logo: "claude-color" }, { logo: "gmail" }],
+    desc: "The line From chatting to getting it done. above a chat icon, Claude and Gmail joined by straight lines." }],
+  knowledge: ["chain", { tiles: [{ logo: "google-drive" }, { icon: "book", fill: "yellow" }, { logo: "chatgpt" }],
+    desc: "The line Answers from your own documents. above Google Drive, a book icon and ChatGPT joined by straight lines." }],
+  modes: ["chain", { tiles: [{ icon: "chat", fill: "pink" }, { icon: "assist", fill: "yellow" }, { icon: "process", fill: "pink" }],
+    desc: "The line Chatbot, copilot or AI agent? above three icon tiles (chat, assist, workflow) joined by straight lines." }],
+  deploy: ["chain", { tiles: [{ icon: "chat", fill: "pink" }, { logo: "grok" }, { logo: "netlify" }],
+    desc: "The line From a chat to a live website. above a chat icon, Grok and Netlify joined by straight lines." }],
+  github: ["chain", { tiles: [{ logo: "github" }, { icon: "branch", fill: "yellow" }, { logo: "claude-color" }],
+    desc: "The line Every change saved. Nothing lost. above GitHub, a branch icon and Claude joined by straight lines." }],
+  automate: ["chain", { tiles: [{ logo: "google-sheets" }, { logo: "claude-color" }, { logo: "gmail" }],
+    desc: "The line Automate one task. No code needed. above Google Sheets, Claude and Gmail joined by straight lines." }],
+  leads: ["chain", { tiles: [{ icon: "form", fill: "pink" }, { logo: "grok" }, { icon: "clock", fill: "yellow" }],
+    desc: "The line Reply in five minutes. Every time. above a form icon, Grok and a clock icon joined by straight lines." }],
+};
+LAYOUT.ghkit = ["logos", { tiles: [{ logo: "github" }, { logo: "shadcn" }, { logo: "threejs" }, { logo: "remotion" }, { logo: "playwright" }], s: 210,
+  desc: "GitHub, shadcn/ui, Three.js, Remotion and Playwright on large white tiles above the line Skills and tools that level up your AI." }];
+const BUILD = { split: splitCover, logos: logosCover, chain: chainCover };
+const SCENES = { ghkit, inbox, ...Object.fromEntries(Object.entries(SIMPLE).map(([k, v]) => {
+  const l = LAYOUT[k];
+  return [k, l ? BUILD[l[0]](k, { title: v.title, lines: v.lines, ...l[1] }) : simpleCover(k, v)];
+})) };
+window.compose = async (name) => { await Promise.all([document.fonts.load("600 29px Inter"), document.fonts.load("500 23px Inter"), document.fonts.load("600 84px Poppins")]); await document.fonts.ready; return SCENES[name](); };
 </script>
 </body>
 </html>
