@@ -2754,42 +2754,29 @@ p.event__date b { font-size: clamp(36px, 3vw, 46px); letter-spacing: -0.03em; }
 .article__layout > .article__body { max-width: none; margin: 0; padding-inline: 0; }
 .article__aside { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; max-height: calc(100vh - var(--header-h) - 48px); overflow-y: auto; padding-top: clamp(32px, 4vw, 56px); scrollbar-width: thin; }
 .article__body h2[id] { scroll-margin-top: calc(var(--header-h) + 24px); }
-/* Contents as a thread (2026-11-30): one hairline down the list with a node per section. Sections
-   already read fill Faith Pink, so the thread fills as you scroll (li:has(~ li .is-active), no extra
-   script); the section in view gets a larger pink node with a soft halo and semibold text. No card
-   or scrollbar on wide screens; on phones and tablets it stays the folding card. Selectors carry an
-   extra .toc so they outrank the older rules baked into the GHL article embed. */
-.toc .toc__label { display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 0; margin-bottom: 18px; padding: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); pointer-events: none; }
-.toc .toc__label::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
+.toc .toc__label { display: block; min-height: 0; margin-bottom: 14px; padding: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); pointer-events: none; }
 .toc .toc__label::after { content: none; }
 .toc, .toc:first-child { border: 0; }
-.toc { padding: 0 0 8px 12px; border-radius: 0; background: transparent; box-shadow: none; } /* left room for the current node's halo */
-.toc .toc__list { list-style: none; display: grid; gap: 0; margin: 0; padding: 0; border-left: 0; }
-.toc .toc__list > li { position: relative; }
-.toc .toc__list > li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 18px; bottom: -18px; width: 2px; background: var(--line); transition: background-color var(--dur) var(--ease-out); }
-.toc .toc__list > li:has(~ li .is-active)::after { background: var(--pink); }
-.toc .toc__link { position: relative; z-index: 1; display: block; margin: 0; padding: 8px 0 8px 32px; border: 0; border-radius: 0; background: none; font-size: 14px; line-height: 1.4; color: var(--ink); transition: color var(--dur-fast), transform var(--dur) var(--ease-out); }
-.toc .toc__link::before { content: ""; position: absolute; left: 2px; top: 12px; width: 12px; height: 12px; box-sizing: border-box; border: 2px solid #C9C6C2; border-radius: 50%; background: var(--white); transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
-.toc .toc__link:hover { background: none; transform: translateX(3px); }
-.toc .toc__link:hover::before { border-color: var(--ink); }
-.toc .toc__list > li:has(~ li .is-active) .toc__link::before { border-color: var(--pink); background: var(--pink); }
-.toc .toc__link.is-active { background: none; font-weight: 600; }
-.toc .toc__link.is-active::before { border: 3px solid var(--white); background: var(--pink); box-shadow: 0 0 0 1px var(--pink), 0 0 0 7px var(--pink-tint); transform: scale(1.35); }
-.toc .toc__link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.toc .toc__progress { display: none; }
+.toc { padding: 24px 24px 26px; border-radius: var(--r-lg); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.toc__list { list-style: none; display: grid; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.toc__link { display: block; margin-left: -2px; padding: 8px 0 8px 16px; border-left: 2px solid transparent; font-size: 14px; line-height: 1.4; color: var(--muted); transition: color var(--dur-fast), border-color var(--dur) var(--ease-out); }
+.toc__link:hover { color: var(--ink); }
+.toc__link.is-active { border-left-color: var(--ink); color: var(--ink); font-weight: 600; }
+.toc__link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.toc__progress { height: 3px; margin-top: 20px; overflow: hidden; border-radius: 3px; background: var(--line); }
+.toc__progress span { display: block; width: 100%; height: 100%; background: var(--pink); transform: scaleX(var(--read, 0)); transform-origin: left; }
+/* The sticky sidebar still scrolls when the list is taller than the window, without a visible scrollbar */
 .article__aside { scrollbar-width: none; }
 .article__aside::-webkit-scrollbar { display: none; }
-@media (prefers-reduced-motion: reduce) { .toc .toc__link, .toc .toc__link::before { transition: none; } .toc .toc__link:hover { transform: none; } }
 @media (max-width: 1024px) {
   .article__layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .article__aside { position: static; max-height: none; overflow: visible; padding-top: clamp(24px, 4vw, 40px); }
   .toc { padding: 4px 18px; border-radius: var(--r); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
   /* folds like the FAQ: the shared summary +/× control */
   .toc .toc__label { display: flex; min-height: 52px; margin: 0; pointer-events: auto; }
-  .toc .toc__label { justify-content: space-between; }
-  .toc .toc__label::before { content: none; }
   .toc .toc__label::after { content: "+"; letter-spacing: 0; }
-  .toc .toc__list { margin-bottom: 14px; }
+  .toc__list { margin-bottom: 14px; }
+  .toc__progress { display: none; }
 }
 
 /* For Professionals: learning path cards and program links */

@@ -118,7 +118,11 @@ export const EXTRA_CSS = `.fw-main [id]{scroll-margin-top:calc(var(--header-h) +
 .rcards__step:first-child:hover:not(:disabled) .rcards__arrow{transform:translateX(-2px)}
 .rcards__gap{min-width:20px;text-align:center;color:var(--ink)}
 @media (max-width:640px){.rcards__pager{margin-top:32px}.rcards__step{padding:0 14px}}
-/* Article contents: styled by css/style.css (the thread with section nodes) */
+/* Article contents: no rail or bar; the heading in view sits on a filled Faith Pink tint */
+.toc__list{gap:2px;border-left:0}
+.toc__link{margin-left:0;padding:8px 12px;border-left:0;border-radius:var(--r-sm);transition:color var(--dur-fast),background-color var(--dur) var(--ease-out)}
+.toc__link:hover{background:rgb(247 229 230/.6)}
+.toc__link.is-active{background:var(--pink-tint)}
 @keyframes fw-skel{0%{background-position:100% 0}100%{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.fw-skel .fw-skel__bar,.fw-skel .fw-skel__img{animation:none}}
 /* Page hero: heading and lead rise in, as on the site (main.js .motion + .is-in → fw-rise). Scoped to the
