@@ -1,0 +1,30 @@
+{
+  "slug": "troubleshoot-tech-problems-like-a-developer",
+  "title": "Something Broke? How to Troubleshoot Tech Problems Like a Developer",
+  "summary": "Developers don’t know every answer. They have a routine. Here it is in plain language: a five-minute check that finds most problems, what common error messages mean, and how to report an issue or ask AI so it gets fixed fast.",
+  "seo_title": "How to Troubleshoot Tech Problems Like a Developer",
+  "meta_description": "A five-minute routine developers use to find tech problems, what common error messages mean, and how to report an issue or ask AI so it gets fixed fast.",
+  "category": "Tutorials",
+  "resource_type": "guide",
+  "tags": [
+    "ai"
+  ],
+  "byline": "Faith Works",
+  "read_time": "12 min read",
+  "publish_date": "2026-11-30",
+  "featured": false,
+  "cover_image_url": "/assets/images/resources/troubleshoot-tech-problems-like-a-developer.png",
+  "cover_image_alt": "The line Find where it broke. Then fix it. above a globe, a magnifying glass and a checkmark tile joined by straight lines.",
+  "doc_version": 2,
+  "page_layout": "site",
+  "body_html_file": "body.html",
+  "body_css_file": "body.css",
+  "primary_keyword": "how to troubleshoot tech problems",
+  "secondary_keywords": [
+    "what does error 404 mean",
+    "how to clear cache for one site",
+    "how to report a bug",
+    "basic troubleshooting steps",
+    "500 internal server error meaning"
+  ]
+}

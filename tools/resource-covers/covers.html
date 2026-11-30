@@ -652,6 +652,7 @@ const GRAD = { // [x1, y1, x2, y2] of a linear gradient, or ["r", cx, cy, r] for
   promptpack: ["r", 0, 0, 2100], toolkit: ["r", 1920, 540, 1900, false], business: [0, 0, 1920, 1080], deploy: ["r", 0, 1080, 2100],
   roles: ["r", 0, 1080, 2150], processes: ["r", 0, 540, 2050], opensource: ["r", 960, 0, 1500], leads: ["r", 1920, 1080, 2200, false],
   knowledge: [1920, 0, 0, 0], errors: [0, 1080, 1920, 0], ghkit: ["r", 1920, 0, 2150, false],
+  fixit: [0, 1080, 0, 0],
 };
 function simpleBg(name) {
   const g = GRAD[name], pink = "#F3BFCA", yellow = "#FCE19C";
@@ -729,6 +730,8 @@ const SIMPLE = {
     desc: "The GitHub mark on a white tile beside the line Skills and tools that level up your AI., with shadcn/ui, Three.js, Remotion and Playwright below." },
   errors: { title: "AI Errors and Hallucinations in Business", hero: { logo: "chatgpt" }, lines: ["AI sounds sure.", "It can still be wrong."],
     desc: "The ChatGPT logo on a white tile beside the line AI sounds sure. It can still be wrong., over a diagonal pink-to-yellow gradient." },
+  fixit: { title: "Troubleshoot Tech Problems Like a Developer", hero: { icon: "search", fill: "yellow" }, lines: ["Find where it broke.", "Then fix it."],
+    desc: "The line Find where it broke. Then fix it. above a globe, a magnifying glass and a checkmark tile joined by straight lines." },
 };
 /* ---- Layout variety (2026-11-30, user: "have variety", "I still like the connected web thing, just
    execute it better", then "a text would still benefit those, the web ones look messy, make the logos
@@ -764,14 +767,21 @@ function logosCover(name, { title, desc, tiles, lines, s = 240 }) {
     return doc(title, desc, await defs(simpleBg(name), POPPINS), layer("logos", row) + layer("title", text.svg));
   };
 }
-function chainCover(name, { title, desc, tiles, lines }) {
+// Optional giant backdrop word (e.g. "404") in white behind everything, rising from the bottom edge and
+// feathering out towards the top through a gradient mask.
+function backdropWord({ text, size = 980, base = 1150 }) {
+  return `<defs><linearGradient id="bdFade" x1="0" y1="${base - size * 0.78}" x2="0" y2="${base - size * 0.1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/></linearGradient>` +
+    `<mask id="bdMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="url(#bdFade)"/></mask></defs>` +
+    `<text x="960" y="${base}" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="${size}" letter-spacing="-0.04em" fill="#FFFFFF" mask="url(#bdMask)">${esc(text)}</text>`;
+}
+function chainCover(name, { title, desc, tiles, lines, backdrop }) {
   return async () => {
     const big = 340, small = 260, gap = 130, sizes = tiles.map((t, i) => (i === 1 ? big : small));
     const rw = sizes.reduce((a, b) => a + b, 0) + gap * (tiles.length - 1), probe = headline(lines, 960, 0, "middle");
     const top = Math.round(540 - (probe.h + 90 + big) / 2), cy = top + probe.h + 90 + big / 2;
     let x = Math.round(960 - rw / 2); const placed = sizes.map((s) => { const p = { x, s }; x += s + gap; return p; });
     const wires = placed.slice(1).map((p, i) => [[placed[i].x + placed[i].s, cy], [p.x, cy]]);
-    const body = layer("title", headline(lines, 960, top, "middle").svg) + layer("connectors", wires.map(wire).join("").replace(/stroke-width="3"/g, 'stroke-width="4"')) +
+    const body = (backdrop ? layer("backdrop", backdropWord(backdrop)) : "") + layer("title", headline(lines, 960, top, "middle").svg) + layer("connectors", wires.map(wire).join("").replace(/stroke-width="3"/g, 'stroke-width="4"')) +
       layer("tiles", placed.map((p, i) => tileOf(tiles[i], p.x, cy - p.s / 2, p.s)).join("")) + layer("nodes", wires.flatMap((w) => [node(...w[0], C.pink, 12), node(...w[1], C.pink, 12)]).join(""));
     return doc(title, desc, await defs(simpleBg(name), POPPINS), body);
   };
@@ -805,6 +815,8 @@ const LAYOUT = {
   leads: ["chain", { tiles: [{ icon: "form", fill: "pink" }, { logo: "grok" }, { icon: "clock", fill: "yellow" }],
     desc: "The line Reply in five minutes. Every time. above a form icon, Grok and a clock icon joined by straight lines." }],
 };
+LAYOUT.fixit = ["chain", { tiles: [{ icon: "globe", fill: "pink" }, { icon: "search", fill: "yellow" }, { icon: "done", fill: "pink" }], backdrop: { text: "404" },
+  desc: "A giant white 404 fading up from the bottom behind the line Find where it broke. Then fix it. and a globe, magnifying glass and checkmark tile joined by lines." }];
 LAYOUT.ghkit = ["logos", { tiles: [{ logo: "github" }, { logo: "shadcn" }, { logo: "threejs" }, { logo: "remotion" }, { logo: "playwright" }], s: 210,
   desc: "GitHub, shadcn/ui, Three.js, Remotion and Playwright on large white tiles above the line Skills and tools that level up your AI." }];
 const BUILD = { split: splitCover, logos: logosCover, chain: chainCover };

@@ -1,0 +1,137 @@
+<article class="article">
+  <header class="article__head wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">Resources</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
+    <h1 data-cms-bind="title">Something Broke? How to Troubleshoot Tech Problems Like a Developer</h1>
+    <p class="article__lead" data-cms-bind="summary">Developers don’t know every answer. They have a routine. Here it is in plain language: a five-minute check that finds most problems, what common error messages mean, and how to report an issue or ask AI so it gets fixed fast.</p>
+    <p class="article__meta" data-cms-component="article-meta"></p>
+  </header>
+  <div class="article__cover wrap" data-cms-component="featured-image"></div>
+  <div class="article__body">
+<p>It’s an hour before your launch and the booking page won’t load. You message your web person: “The site is broken.” They reply: “Broken how?” You send a blurry photo of your screen. They ask which browser. By the time you’ve answered, the afternoon is gone.</p>
+<p>Here’s something most developers won’t tell you: we don’t know the answer to most problems either. We just have a habit. Before we try to fix anything, we work out <em>where</em> the problem is. Is it this page, this browser, this device, this account, or everyone? Once you know that, the fix is usually obvious, or at least the right person can find it in minutes instead of days.</p>
+<p>You don’t need to code to work this way. You need a few checks, in the right order.</p>
+
+<h2 id="routine">The five-minute routine</h2>
+<p>Do these in order. Each one rules something out, and most problems are solved before you reach the end.</p>
+<ol class="routine">
+<li><strong>Read the message. All of it.</strong> It sounds obvious, but most people close an error the moment it appears. The words on that screen are the single most useful clue you’ll get. Take a screenshot before you do anything else.</li>
+<li><strong>Do a hard refresh.</strong> A normal reload can show you an old, saved copy of the page. A hard refresh asks for a fresh one: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> on Windows, <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> on a Mac.</li>
+<li><strong>Open a private window.</strong> <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> in Chrome and Edge (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> on a Mac). A private window starts clean, with no saved files, no extensions and no signed-in accounts. If the page works there, the problem lives in your browser, not the website.</li>
+<li><strong>Try another device or network.</strong> Open it on your phone with Wi-Fi turned off. Works on mobile data but not at the office? It’s the network, not you and not the site.</li>
+<li><strong>Check whether it’s just you.</strong> Most big services have a status page that says when they’re down, like <a href="https://status.openai.com/" target="_blank" rel="noopener">OpenAI’s</a> or <a href="https://www.google.com/appsstatus/dashboard/" target="_blank" rel="noopener">Google Workspace’s</a>. For any other site, paste the address into <a href="https://downforeveryoneorjustme.com/" target="_blank" rel="noopener">Down for Everyone or Just Me</a>.</li>
+<li><strong>Ask what changed.</strong> This is a developer’s favourite question. A new plugin, a password change, an update last night, a new team member, a renewed card? Things rarely break on their own. Something moved first.</li>
+<li><strong>Restart it, properly.</strong> Close the app completely (not just the window) or restart the computer. It works more often than anyone likes to admit, because it clears out whatever got stuck in memory.</li>
+</ol>
+
+<figure class="narrow" aria-labelledby="narrow-cap">
+<ol class="narrow__list">
+<li><span class="narrow__q">Works after a hard refresh?</span><span class="narrow__a">An old saved copy of the page. Done.</span></li>
+<li><span class="narrow__q">Works in a private window?</span><span class="narrow__a">Your browser: cache, cookies, an extension or the wrong account.</span></li>
+<li><span class="narrow__q">Works on your phone on mobile data?</span><span class="narrow__a">Your network or this device.</span></li>
+<li><span class="narrow__q">Down for everyone?</span><span class="narrow__a">Their side. Wait, watch the status page, tell your team.</span></li>
+<li class="narrow__end"><span class="narrow__q">Still broken, only for you, everywhere?</span><span class="narrow__a">Your account or a recent change. Time to report it.</span></li>
+</ol>
+<figcaption id="narrow-cap" class="small">Each check answers one question: where does the problem live? Stop at the first “yes.”</figcaption>
+</figure>
+
+<h2 id="errors">What common error messages actually mean</h2>
+<p>Error messages look like gibberish because they were written for developers. Most of them are just telling you whose side the problem is on. Codes starting with 4 usually mean something about <em>your request</em>: the address, the account, the permission. Codes starting with 5 mean the problem is on <em>their server</em>, and there’s little you can do except wait and report it.</p>
+<div class="table-scroll">
+<table class="errs">
+<thead><tr><th scope="col">What you see</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><th scope="row">404 Not Found</th><td>There’s no page at that address. It was moved, deleted or the link has a typo.</td><td>Check the link letter by letter. Go to the site’s homepage and look for it from there.</td></tr>
+<tr><th scope="row">401 Unauthorized</th><td>You need to sign in first.</td><td>Sign in, then open the link again.</td></tr>
+<tr><th scope="row">403 Forbidden or “You need access”</th><td>You’re signed in, but this account isn’t allowed to see it.</td><td>Check which account you’re using. With several Google accounts in one browser, this is the usual cause. Ask the owner to share it with the right email.</td></tr>
+<tr><th scope="row">429 Too Many Requests or “You’ve reached your limit”</th><td>You’ve hit a usage limit, common in AI tools.</td><td>Wait for the time it gives you, or check your plan’s limits.</td></tr>
+<tr><th scope="row">500 Internal Server Error</th><td>Something failed on their server.</td><td>Wait a few minutes and try again. If it keeps happening, report it.</td></tr>
+<tr><th scope="row">502, 503 or 504</th><td>Their server is down, overloaded or too slow to answer.</td><td>Check the status page. Usually temporary.</td></tr>
+<tr><th scope="row">“This site can’t be reached”</th><td>Your browser can’t find the address at all. A typo, a network problem or a domain that has expired.</td><td>Check the spelling and your connection. If it’s <em>your</em> website, check that the domain was renewed.</td></tr>
+<tr><th scope="row">“Your connection is not private”</th><td>The site’s security certificate is missing, expired or doesn’t match.</td><td>Don’t type passwords or card details there. If it’s your own site, tell your web person today.</td></tr>
+<tr><th scope="row">“Too many redirects”</th><td>The site keeps sending you in a loop, often because of an old cookie.</td><td>Clear cookies for that one site (see below) and try again.</td></tr>
+</tbody>
+</table>
+</div>
+<p>You’ll find the full list of codes in <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" target="_blank" rel="noopener">MDN’s reference</a>, which is the one developers use too. You won’t need most of them.</p>
+
+<h2 id="cache">Clear your cache without losing everything</h2>
+<p>“Clear your cache” is the advice everyone gives and nobody explains. Your browser saves copies of pages, images and sign-ins so sites load faster. When a site changes, those copies can go stale and cause odd problems: a button that does nothing, an old version of a page, a sign-in that loops.</p>
+<ul>
+<li><strong>For one site only.</strong> Click the icon just left of the web address, open the site settings and delete the data for that site. You’ll be signed out of that one site, nothing else.</li>
+<li><strong>For everything recent.</strong> Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Delete</kbd> (<kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>Delete</kbd> on a Mac), pick “Last hour” or “Last 24 hours,” and tick cached images and cookies.</li>
+</ul>
+<p>Leave “Passwords” unticked and your saved passwords stay put. Clearing cookies signs you out of sites, so keep your login details handy.</p>
+
+<h2 id="console">One developer trick worth stealing</h2>
+<p>When a button does nothing or a form won’t send, the page itself usually knows why. It just doesn’t tell you. Developers look at a hidden panel called the console, and you can too:</p>
+<ol>
+<li>On the broken page, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd> in Chrome or Edge (<kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>J</kbd> on a Mac).</li>
+<li>A panel opens. Look for lines in red.</li>
+<li>Try the broken thing again, then take a screenshot of the panel.</li>
+</ol>
+<p>You don’t need to understand a word of it. Send that screenshot to your web person and you’ve just saved them the hardest part of the job: reproducing the problem. Close the panel with the same keys when you’re done. Nothing you look at there can break anything.</p>
+
+<h2 id="report">Report it so it gets fixed fast</h2>
+<p>Most of the time a fix takes is spent getting the full story. A good report skips all of that. Compare:</p>
+<div class="ba">
+<div class="ba__card"><p class="ba__label">Slow to fix</p><p>“The booking page is broken, can you check?”</p></div>
+<div class="ba__card ba__card--good"><p class="ba__label">Fixed in minutes</p><p>“On the booking page, clicking <em>Confirm</em> does nothing since this morning. I’m on Chrome on my laptop. Same in a private window, but it works on my phone. Screenshot of the error panel attached. We updated the calendar plugin last night.”</p></div>
+</div>
+<p>The second message answers every question a developer would ask. Use this template:</p>
+<div class="prompt">
+<p><strong>What I was trying to do:</strong> …</p>
+<p><strong>What I expected:</strong> …</p>
+<p><strong>What happened instead:</strong> the exact error message, plus a screenshot</p>
+<p><strong>How to make it happen again:</strong> step 1, step 2, step 3</p>
+<p><strong>Where:</strong> device, browser, which account</p>
+<p><strong>Since when, and what changed:</strong> …</p>
+<p><strong>What I already tried:</strong> hard refresh, private window, other device</p>
+</div>
+<p>For a quick screenshot, press <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> on Windows or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd> on a Mac. If the problem is hard to describe, record it instead: open the Snipping Tool on Windows and switch it to video, or press <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>5</kbd> on a Mac. A 20-second video beats three paragraphs.</p>
+
+<h2 id="ai">Use AI as your on-call developer</h2>
+<p>ChatGPT, Claude and Gemini are surprisingly good at explaining errors, as long as you give them what a developer would need. The same report works. Paste it with a screenshot and add:</p>
+<div class="prompt">
+<p>I’m not technical. Explain what this error means in plain words. Give me the most likely cause first, then one step to try at a time. Wait for me to tell you the result before giving the next step. Tell me before suggesting anything that deletes data, changes settings for my whole team or costs money.</p>
+</div>
+<p>Asking for one step at a time matters. Otherwise you get twelve possible fixes and no idea which one worked.</p>
+<p>Three rules keep this safe:</p>
+<ul>
+<li><strong>Clean your screenshots.</strong> Error panels and settings pages can show passwords, API keys, customer emails or card details. Crop or blur them first. More on that in <a href="/resources/what-not-to-share-with-ai/">What Should You Never Give to AI?</a></li>
+<li><strong>Don’t run what you don’t understand.</strong> If the answer asks you to paste a command, change your domain settings or delete files, ask it what that step does and how to undo it. If there’s no undo, check with a person first.</li>
+<li><strong>Expect confident mistakes.</strong> AI can describe a menu that doesn’t exist in your version of the app. If a step doesn’t match your screen, say so and send a screenshot. Here’s <a href="/resources/ai-errors-and-hallucinations-in-business/">how to catch those errors</a>.</li>
+</ul>
+
+<h2 id="stop">When to stop and call someone</h2>
+<p>Some problems get worse the more you click. Stop, write down what you saw and get help when:</p>
+<ul>
+<li>Payments are failing or customers say they were charged twice.</li>
+<li>Your site sends visitors to a page you don’t recognise, or you get password reset emails you didn’t request. That can mean someone else is in your account.</li>
+<li>Files, emails or records are missing.</li>
+<li>The fix involves your domain or email settings (DNS). One wrong value there can take your website and email offline.</li>
+</ul>
+<p>In these cases, don’t keep trying fixes. Change your passwords if you suspect a break-in, then call the person who set it up.</p>
+
+<h2 id="faq">Quick answers</h2>
+<h3>Why does it work on my phone but not my laptop?</h3>
+<p>Usually your laptop’s browser: an old saved copy, a stuck sign-in or an extension. Try a private window on the laptop. If that works, clear that site’s data.</p>
+<h3>Will clearing my cache delete my saved passwords?</h3>
+<p>Not unless you tick “Passwords.” Clearing cookies does sign you out of sites, so have your logins ready.</p>
+<h3>Which browser extensions cause problems?</h3>
+<p>Ad blockers, privacy tools and coupon finders most often. They can block forms, buttons and payment pages. A private window turns most of them off, which is why it’s such a good test.</p>
+<h3>Is “Not secure” always dangerous?</h3>
+<p>It means the connection isn’t protected, so anything you type could be read on the way. Fine for reading a page; never for passwords or payments.</p>
+<h3>It fixed itself. Should I still report it?</h3>
+<p>Yes, briefly. Problems that come and go are the hardest to fix, and the time it happened helps someone find the cause before it comes back.</p>
+
+<p>The real difference between a developer and everyone else isn’t knowing the answer. It’s the calm, step-by-step habit of narrowing things down. Try the five-minute routine the next time something breaks. You’ll fix more on your own, and the problems you pass on will get fixed faster. If you’d like to keep building that confidence, read <a href="/resources/github-for-beginners/">GitHub for Non-Developers</a> next.</p>
+
+<p class="sources"><strong>Sources:</strong> MDN Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" target="_blank" rel="noopener">HTTP response status codes</a>. Google Chrome Help, <a href="https://support.google.com/chrome/answer/2392709" target="_blank" rel="noopener">Delete browsing data in Chrome</a>. Chrome for Developers, <a href="https://developer.chrome.com/docs/devtools/console" target="_blank" rel="noopener">Console overview</a>.</p>
+
+<aside class="article__cta"><h2>Want your team to feel at home with tech and AI?</h2><p>Explore Faith Works’ AI learning programs and business solutions.</p><div class="cta__row"><a class="btn" href="/learn/#programs">Explore programs <span class="btn__arrow" aria-hidden="true">↗</span></a><a class="btn btn--light" href="/business/">Business solutions</a></div></aside>
+  </div>
+</article>
+<section class="section wrap" aria-labelledby="related-title">
+  <h2 id="related-title" class="h3">Keep reading</h2>
+  <ul class="more" data-cms-component="related-articles"></ul>
+</section>

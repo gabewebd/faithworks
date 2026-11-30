@@ -43,6 +43,7 @@ const SCENES = {
   leads: "5-minute-lead-response-system",
   knowledge: "build-ai-business-knowledge-assistant",
   errors: "ai-errors-and-hallucinations-in-business",
+  fixit: "troubleshoot-tech-problems-like-a-developer",
 };
 const only = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 for (const k of Object.keys(SCENES)) if (only.length && !only.includes(k)) delete SCENES[k];
