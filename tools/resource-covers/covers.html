@@ -849,22 +849,30 @@ const DRAWINGS = (() => {
     bell: `<path ${Y} d="M34 82C34 56 42 36 60 36C78 36 86 56 86 82Z"/><circle ${W} cx="60" cy="30" r="6"/><path ${N} d="M26 82H94M22 46L13 40M98 46L107 40M18 64H8M102 64H112"/><circle ${P} cx="60" cy="92" r="7"/>`,
   };
 })();
-function drawingTile(x, y, s, { draw, label }) {
+function drawingTileUnused(x, y, s, { draw, label }) {
   const rx = Math.round(s * 0.22), d = Math.round(s * 0.6), dx = x + Math.round((s - d) / 2), dy = y + Math.round(s * 0.1);
   return `<g>${halo(x, y, s, s, rx)}<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${rx}" fill="#FFFFFF"/>` +
     `<svg x="${dx}" y="${dy}" width="${d}" height="${d}" viewBox="0 0 120 120" overflow="visible">${DRAWINGS[draw]}</svg>` +
     `<text x="${x + s / 2}" y="${y + s - Math.round(s * 0.11)}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="${Math.round(s * 0.12)}" fill="${C.ink}">${esc(label)}</text></g>`;
 }
-function drawingsCover(name, { title, desc, lines, items, s = 184 }) {
+function drawingsCover(name, { title, desc, lines, items }) {
   return async () => {
-    const g = 26, off = Math.round((s + g) / 2), gap = 120, row1 = items.slice(0, 4), row2 = items.slice(4);
+    // One white panel, drawings on an even grid (4 on top, the rest centred below), no per-item tiles
+    const cw = 196, ch = 206, pad = 44, gap = 110, cols = 4, rows = Math.ceil(items.length / cols);
+    const pw = cols * cw + 2 * pad, ph = rows * ch + 2 * pad, prx = 40;
     const probe = headline(lines, 0, 0, "start", 700);
-    const clusterW = Math.max(row1.length * (s + g) - g, off + row2.length * (s + g) - g), clusterH = 2 * s + g;
-    const x0 = Math.round(960 - (probe.w + gap + clusterW) / 2), cx = x0 + probe.w + gap, cy = Math.round(540 - clusterH / 2);
+    const x0 = Math.round(960 - (probe.w + gap + pw) / 2), px = x0 + probe.w + gap, py = Math.round(540 - ph / 2);
     const t = headline(lines, x0, Math.round(540 - probe.h / 2), "start", 700);
-    const tiles = row1.map((it, i) => drawingTile(cx + i * (s + g), cy, s, it)).join("") +
-      row2.map((it, i) => drawingTile(cx + off + i * (s + g), cy + s + g, s, it)).join("");
-    return doc(title, desc, await defs(simpleBg(name), POPPINS), layer("title", t.svg) + layer("drawings", tiles));
+    const d = 108;
+    const cells = items.map((it, i) => {
+      const r = Math.floor(i / cols), inRow = Math.min(cols, items.length - r * cols), c = i % cols;
+      const rowX = px + pad + Math.round(((cols - inRow) * cw) / 2);
+      const cx = rowX + c * cw + cw / 2, top = py + pad + r * ch;
+      return `<svg x="${Math.round(cx - d / 2)}" y="${top + 22}" width="${d}" height="${d}" viewBox="0 0 120 120" overflow="visible">${DRAWINGS[it.draw]}</svg>` +
+        `<text x="${cx}" y="${top + ch - 34}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="25" fill="${C.ink}">${esc(it.label)}</text>`;
+    }).join("");
+    const panel = halo(px, py, pw, ph, prx) + `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="${prx}" fill="#FFFFFF"/>`;
+    return doc(title, desc, await defs(simpleBg(name), POPPINS), layer("title", t.svg) + layer("panel", panel) + layer("drawings", cells));
   };
 }
 const BUILD = { split: splitCover, logos: logosCover, chain: chainCover, drawings: drawingsCover };
