@@ -652,7 +652,7 @@ const GRAD = { // [x1, y1, x2, y2] of a linear gradient, or ["r", cx, cy, r] for
   promptpack: ["r", 0, 0, 2100], toolkit: ["r", 1920, 540, 1900, false], business: [0, 0, 1920, 1080], deploy: ["r", 0, 1080, 2100],
   roles: ["r", 0, 1080, 2150], processes: ["r", 0, 540, 2050], opensource: ["r", 960, 0, 1500], leads: ["r", 1920, 1080, 2200, false],
   knowledge: [1920, 0, 0, 0], errors: [0, 1080, 1920, 0], ghkit: ["r", 1920, 0, 2150, false],
-  fixit: [0, 1080, 0, 0], webterms: [1920, 1080, 0, 0],
+  fixit: [0, 1080, 0, 0], webterms: ["r", 0, 540, 2100],
   sheets: ["r", 1920, 0, 2150], vibe: ["r", 0, 0, 2100, false],
 };
 function simpleBg(name) {
@@ -733,7 +733,7 @@ const SIMPLE = {
     desc: "The ChatGPT logo on a white tile beside the line AI sounds sure. It can still be wrong., over a diagonal pink-to-yellow gradient." },
   fixit: { title: "Troubleshoot Tech Problems Like a Developer", hero: { icon: "search", fill: "yellow" }, lines: ["Find where it broke.", "Then fix it."],
     desc: "The line Find where it broke. Then fix it. above a globe, a magnifying glass and a checkmark tile joined by straight lines." },
-  webterms: { title: "What Is an API? The Tech Words Behind Your Website", hero: { icon: "globe", fill: "pink" }, lines: ["Domains, DNS and APIs,", "drawn out simply."],
+  webterms: { title: "What Is an API? The Tech Words Behind Your Website", hero: { icon: "globe", fill: "pink" }, lines: ["Seven tech words,", "drawn simply."],
     desc: "The line Domains, DNS and APIs, drawn out simply. above a globe, a key and a workflow tile joined by straight lines." },
   sheets: { title: "Google Sheets Automation Recipes", hero: { logo: "google-sheets" }, lines: ["Paste it. Run it.", "Your sheet does the rest."],
     desc: "The line Paste it. Run it. Your sheet does the rest. above Google Sheets, a workflow tile and Google Calendar joined by straight lines." },
@@ -826,13 +826,48 @@ LAYOUT.fixit = ["chain", { tiles: [{ icon: "globe", fill: "pink" }, { icon: "sea
   desc: "A giant white 404 fading up from the bottom behind the line Find where it broke. Then fix it. and a globe, magnifying glass and checkmark tile joined by lines." }];
 LAYOUT.ghkit = ["logos", { tiles: [{ logo: "github" }, { logo: "shadcn" }, { logo: "threejs" }, { logo: "remotion" }, { logo: "playwright" }], s: 210,
   desc: "GitHub, shadcn/ui, Three.js, Remotion and Playwright on large white tiles above the line Skills and tools that level up your AI." }];
-LAYOUT.webterms = ["chain", { tiles: [{ icon: "globe", fill: "pink" }, { icon: "key", fill: "yellow" }, { icon: "process", fill: "pink" }],
-  desc: "The line Domains, DNS and APIs, drawn out simply. above a globe, a key and a workflow tile joined by straight lines." }];
+LAYOUT.webterms = ["drawings", { items: [{ draw: "domain", label: "Domain" }, { draw: "hosting", label: "Hosting" }, { draw: "dns", label: "DNS" }, { draw: "api", label: "API" }, { draw: "key", label: "API key" }, { draw: "drawer", label: "Env variable" }, { draw: "bell", label: "Webhook" }],
+  desc: "The line Seven tech words, drawn simply. beside seven line drawings on white tiles: a shop sign, a building, a signpost, an order counter, a key card, a locked drawer and a doorbell." }];
 LAYOUT.sheets = ["chain", { tiles: [{ logo: "google-sheets" }, { icon: "process", fill: "yellow" }, { logo: "google-calendar" }],
   desc: "The line Paste it. Run it. Your sheet does the rest. above Google Sheets, a workflow tile and Google Calendar joined by straight lines." }];
 LAYOUT.vibe = ["chain", { tiles: [{ icon: "chat", fill: "pink" }, { logo: "claude-color" }, { icon: "globe", fill: "yellow" }],
   desc: "The line Describe it. Build it. Fix it with AI. above a chat icon, Claude and a globe joined by straight lines." }];
-const BUILD = { split: splitCover, logos: logosCover, chain: chainCover };
+
+/* ---- Drawings layout (2026-12-01, user: the web-terms cover looked like the previous one) --------
+   Tagline left; the article's own line drawings on white tiles in a staggered 4 + 3 cluster right,
+   each with a small label. Drawings use the article's 120-unit grid and line weight. */
+const DRAWINGS = (() => {
+  const a = (f) => `fill="${f}" stroke="${C.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"`;
+  const P = a(C.pink), Y = a(C.yellow), W = a("#FFFFFF"), N = a("none");
+  return {
+    domain: `<path ${N} d="M20 22H100M36 22V40M84 22V40"/><rect ${P} x="16" y="40" width="88" height="44" rx="10"/><text x="60" y="70" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="22" fill="${C.ink}">.com</text>`,
+    hosting: `<rect ${Y} x="22" y="46" width="76" height="56" rx="4"/><path ${W} d="M14 46L60 18L106 46Z"/><rect ${W} x="50" y="72" width="20" height="30"/><rect ${W} x="30" y="58" width="14" height="12"/><rect ${W} x="76" y="58" width="14" height="12"/><path ${N} d="M10 102H110"/>`,
+    dns: `<path ${N} d="M60 20V104M44 104H76"/><path ${P} d="M60 28H96L106 38L96 48H60Z"/><path ${Y} d="M60 60H24L14 70L24 80H60Z"/>`,
+    api: `<rect ${W} x="14" y="16" width="92" height="62" rx="8"/><rect ${P} x="28" y="28" width="64" height="38" rx="4"/><rect ${Y} x="8" y="78" width="104" height="12" rx="3"/><rect ${W} x="48" y="56" width="24" height="30" rx="2"/><path ${N} d="M53 64H67M53 70H67M53 76H62M20 90V106M100 90V106"/>`,
+    key: `<path ${N} d="M46 8L60 26L74 8"/><rect ${Y} x="30" y="26" width="60" height="84" rx="10"/><rect ${W} x="50" y="34" width="20" height="6" rx="3"/><circle ${W} cx="60" cy="62" r="11"/><path ${N} d="M60 73V98M60 86H68M60 94H66"/>`,
+    drawer: `<rect ${W} x="22" y="16" width="76" height="92" rx="8"/><rect ${P} x="30" y="26" width="60" height="34" rx="4"/><rect ${W} x="30" y="68" width="60" height="30" rx="4"/><path ${N} d="M55 39V35A5 5 0 0 1 65 35V39M52 83H68"/><rect ${W} x="52" y="39" width="16" height="13" rx="2"/>`,
+    bell: `<path ${Y} d="M34 82C34 56 42 36 60 36C78 36 86 56 86 82Z"/><circle ${W} cx="60" cy="30" r="6"/><path ${N} d="M26 82H94M22 46L13 40M98 46L107 40M18 64H8M102 64H112"/><circle ${P} cx="60" cy="92" r="7"/>`,
+  };
+})();
+function drawingTile(x, y, s, { draw, label }) {
+  const rx = Math.round(s * 0.22), d = Math.round(s * 0.6), dx = x + Math.round((s - d) / 2), dy = y + Math.round(s * 0.1);
+  return `<g>${halo(x, y, s, s, rx)}<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${rx}" fill="#FFFFFF"/>` +
+    `<svg x="${dx}" y="${dy}" width="${d}" height="${d}" viewBox="0 0 120 120" overflow="visible">${DRAWINGS[draw]}</svg>` +
+    `<text x="${x + s / 2}" y="${y + s - Math.round(s * 0.11)}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="${Math.round(s * 0.12)}" fill="${C.ink}">${esc(label)}</text></g>`;
+}
+function drawingsCover(name, { title, desc, lines, items, s = 184 }) {
+  return async () => {
+    const g = 26, off = Math.round((s + g) / 2), gap = 120, row1 = items.slice(0, 4), row2 = items.slice(4);
+    const probe = headline(lines, 0, 0, "start", 700);
+    const clusterW = Math.max(row1.length * (s + g) - g, off + row2.length * (s + g) - g), clusterH = 2 * s + g;
+    const x0 = Math.round(960 - (probe.w + gap + clusterW) / 2), cx = x0 + probe.w + gap, cy = Math.round(540 - clusterH / 2);
+    const t = headline(lines, x0, Math.round(540 - probe.h / 2), "start", 700);
+    const tiles = row1.map((it, i) => drawingTile(cx + i * (s + g), cy, s, it)).join("") +
+      row2.map((it, i) => drawingTile(cx + off + i * (s + g), cy + s + g, s, it)).join("");
+    return doc(title, desc, await defs(simpleBg(name), POPPINS), layer("title", t.svg) + layer("drawings", tiles));
+  };
+}
+const BUILD = { split: splitCover, logos: logosCover, chain: chainCover, drawings: drawingsCover };
 const SCENES = { ghkit, inbox, ...Object.fromEntries(Object.entries(SIMPLE).map(([k, v]) => {
   const l = LAYOUT[k];
   return [k, l ? BUILD[l[0]](k, { title: v.title, lines: v.lines, ...l[1] }) : simpleCover(k, v)];
