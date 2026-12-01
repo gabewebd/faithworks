@@ -1,0 +1,297 @@
+<article class="article">
+  <header class="article__head wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">Resources</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
+    <h1 data-cms-bind="title">What Is an API? The Tech Words Behind Your Website, Explained</h1>
+    <p class="article__lead" data-cms-bind="summary">The words web people use, drawn as things you already know: a shop sign, a building, a directory, an order counter, a key card, a locked drawer and a doorbell. Plus how to add an API key as an environment variable without breaking anything.</p>
+    <p class="article__meta" data-cms-component="article-meta"></p>
+  </header>
+  <div class="article__cover wrap" data-cms-component="featured-image"></div>
+  <div class="article__body">
+<p>Your web person sends a message: “Can you give me access to your DNS? I need to point the domain to the new host, then I’ll need the Stripe API key as an environment variable, and I’ll set up a webhook to your CRM.”</p>
+<p>You understood “Can you” and “your CRM.”</p>
+<p>That’s normal. Each word is a simple idea with a technical name, and once you can picture them, you can follow along and keep control of your business online.</p>
+<p>We’ll use one example the whole way through: a small café called Little Kettle, with a website at <strong>littlekettlecafe.com</strong>. It’s made up, but its setup is the same as most small businesses’.</p>
+
+<h2 id="big-picture">The big picture in one drawing</h2>
+<p>When someone types littlekettlecafe.com into a browser, three things work together in about a second:</p>
+<figure class="wx-trip" aria-labelledby="trip-cap">
+<ol class="wx-trip__list">
+<li class="wx-trip__step">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="n" d="M20 22H100M36 22V40M84 22V40"/><rect class="p" x="16" y="40" width="88" height="44" rx="10"/><text class="t" x="60" y="70" text-anchor="middle" font-size="22">.com</text></svg>
+<p class="wx-trip__name">Domain</p>
+<p class="wx-trip__what">The name people type: littlekettlecafe.com</p>
+</li>
+<li class="wx-trip__step">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="n" d="M60 20V104M44 104H76"/><path class="p" d="M60 28H96L106 38L96 48H60Z"/><path class="y" d="M60 60H24L14 70L24 80H60Z"/></svg>
+<p class="wx-trip__name">DNS</p>
+<p class="wx-trip__what">The directory that says where that name lives</p>
+</li>
+<li class="wx-trip__step">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="y" x="22" y="46" width="76" height="56" rx="4"/><path class="w" d="M14 46L60 18L106 46Z"/><rect class="w" x="50" y="72" width="20" height="30"/><rect class="w" x="30" y="58" width="14" height="12"/><rect class="w" x="76" y="58" width="14" height="12"/><path class="n" d="M10 102H110"/></svg>
+<p class="wx-trip__name">Hosting</p>
+<p class="wx-trip__what">The building where the website’s files live</p>
+</li>
+<li class="wx-trip__step wx-trip__step--end">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="w" x="14" y="22" width="92" height="70" rx="8"/><path class="n" d="M14 38H106"/><circle class="p" cx="26" cy="30" r="3"/><circle class="y" cx="36" cy="30" r="3"/><rect class="p" x="26" y="48" width="40" height="8" rx="4"/><path class="n" d="M26 66H92M26 76H76M44 106H76M60 92V106"/></svg>
+<p class="wx-trip__name">The page appears</p>
+<p class="wx-trip__what">Usually in under a second</p>
+</li>
+</ol>
+<figcaption id="trip-cap" class="small">The domain is the name, DNS connects the name to a place, and hosting is the place. Three separate things, often bought from three different companies.</figcaption>
+</figure>
+<p>You might buy the domain from GoDaddy, keep the DNS at Cloudflare, host the site on Netlify and run email on Google Workspace. When something breaks, the first question is always “which of these is it?”</p>
+
+<h2 id="domain">Domain: your shop sign</h2>
+<div class="wx-term">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="n" d="M20 22H100M36 22V40M84 22V40"/><rect class="p" x="16" y="40" width="88" height="44" rx="10"/><text class="t" x="60" y="70" text-anchor="middle" font-size="22">.com</text></svg>
+<div><p class="wx-term__like">Think of it as</p><p class="wx-term__line">The name on your shop sign. It tells people what to ask for, not where the shop is.</p></div>
+</div>
+<p>A domain is the address people type, like littlekettlecafe.com. You don’t own it forever. You rent it, usually a year at a time, from a company called a <strong>registrar</strong>: GoDaddy, Namecheap, Cloudflare, Squarespace, Hostinger and many others.</p>
+<p>Two things matter more than anything else here:</p>
+<ul>
+<li><strong>It must be in your name.</strong> Register it under your business’s account and email, not your web person’s, so you can always log in without them.</li>
+<li><strong>It must renew.</strong> When a domain expires, your website <em>and</em> email stop working, and later someone else can buy it. Turn on auto-renew.</li>
+</ul>
+
+<h2 id="hosting">Hosting: the building</h2>
+<div class="wx-term">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="y" x="22" y="46" width="76" height="56" rx="4"/><path class="w" d="M14 46L60 18L106 46Z"/><rect class="w" x="50" y="72" width="20" height="30"/><rect class="w" x="30" y="58" width="14" height="12"/><rect class="w" x="76" y="58" width="14" height="12"/><path class="n" d="M10 102H110"/></svg>
+<div><p class="wx-term__like">Think of it as</p><p class="wx-term__line">The building your shop is in. It holds everything and opens the door when someone visits.</p></div>
+</div>
+<p>Hosting is an always-on computer in a data centre that stores your website’s files and sends them to every visitor. Netlify, Vercel, Squarespace, Wix, Shopify and WordPress hosts all do this. Some bundle the website builder and the hosting together, which is why the two get mixed up.</p>
+<p>“Moving to a new host” means same name, new building. DNS is what connects the name to the new place.</p>
+
+<h2 id="dns">DNS: the directory</h2>
+<div class="wx-term">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="n" d="M60 20V104M44 104H76"/><path class="p" d="M60 28H96L106 38L96 48H60Z"/><path class="y" d="M60 60H24L14 70L24 80H60Z"/></svg>
+<div><p class="wx-term__like">Think of it as</p><p class="wx-term__line">The building directory. It says which room the café is in, and where its mail goes.</p></div>
+</div>
+<p>Computers find each other by numbers, called IP addresses. DNS (Domain Name System) is the directory that turns littlekettlecafe.com into the right number. It also says where email for @littlekettlecafe.com should be delivered, which is why a DNS mistake can take down your email as well as your website.</p>
+<p>Each line in the directory is called a <strong>record</strong>. You’ll mostly hear about four:</p>
+<div class="table-scroll">
+<table class="wx-records">
+<thead><tr><th scope="col">Record</th><th scope="col">What it does</th><th scope="col">Little Kettle example</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>Points the name to the server’s number.</td><td>littlekettlecafe.com → 192.0.2.10 (an example number)</td></tr>
+<tr><th scope="row">CNAME</th><td>Points a name to another name: “same place as that one.”</td><td>www.littlekettlecafe.com → littlekettlecafe.netlify.app</td></tr>
+<tr><th scope="row">MX</th><td>Says where email goes.</td><td>@littlekettlecafe.com mail → smtp.google.com (Google Workspace)</td></tr>
+<tr><th scope="row">TXT</th><td>Notes that prove you own the domain or protect your email from being faked.</td><td>google-site-verification=…, v=spf1 include:_spf.google.com ~all</td></tr>
+</tbody>
+</table>
+</div>
+<p>You’ll also hear <strong>nameservers</strong>: they say which company keeps your directory. A domain bought at Namecheap with nameservers at Cloudflare is edited at Cloudflare. If a change does nothing, check you’re editing in the right place.</p>
+<p>And <strong>propagation</strong>: computers around the world remember the old answer for a while, so a change can take from minutes up to 48 hours to reach everyone. Don’t keep changing things while you wait.</p>
+
+<h2 id="api">API: the order counter</h2>
+<div class="wx-term">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="w" x="14" y="16" width="92" height="62" rx="8"/><rect class="p" x="28" y="28" width="64" height="38" rx="4"/><rect class="y" x="8" y="78" width="104" height="12" rx="3"/><rect class="w" x="48" y="56" width="24" height="30" rx="2"/><path class="n" d="M53 64H67M53 70H67M53 76H62M20 90V106M100 90V106"/></svg>
+<div><p class="wx-term__like">Think of it as</p><p class="wx-term__line">The order counter at a kitchen. You don’t walk in and cook. You order from the menu, and the kitchen sends back what you asked for.</p></div>
+</div>
+<p><strong>An API, in simple terms, is a way for one app to ask another app for something, using a fixed set of rules.</strong> (It stands for Application Programming Interface, which you can forget.) The API’s documentation is the menu. Each order is a <strong>request</strong>, and what comes back is the <strong>response</strong>. Neither side needs to know how the other works inside.</p>
+<figure class="wx-talk" aria-labelledby="talk-cap">
+<div class="wx-talk__app">Little Kettle’s booking page</div>
+<div class="wx-talk__msgs">
+<p class="wx-talk__msg wx-talk__msg--out"><span class="wx-talk__tag">Request</span>Is Saturday at 3pm free for the latte art class? Here’s my key.</p>
+<p class="wx-talk__msg wx-talk__msg--back"><span class="wx-talk__tag">Response</span>Yes. Booked for 3pm, 6 seats left.</p>
+</div>
+<div class="wx-talk__app">Google Calendar’s API</div>
+<figcaption id="talk-cap" class="small">The booking page never opens the calendar. It asks through the API and gets an answer back.</figcaption>
+</figure>
+
+<h2 id="api-key">API key: your key card</h2>
+<div class="wx-term">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="n" d="M46 8L60 26L74 8"/><rect class="y" x="30" y="26" width="60" height="84" rx="10"/><rect class="w" x="50" y="34" width="20" height="6" rx="3"/><circle class="w" cx="60" cy="62" r="11"/><path class="n" d="M60 73V98M60 86H68M60 94H66"/></svg>
+<div><p class="wx-term__like">Think of it as</p><p class="wx-term__line">The key card that gets you to the counter. It says who you are, what you’re allowed to order and whose account pays.</p></div>
+</div>
+<p>Most APIs won’t answer just anyone. Each request carries an <strong>API key</strong>: a long string of letters and numbers, like <code>sk_live_51H…</code>, that identifies your account. The service uses it to decide what you can do and who gets the bill.</p>
+<p>That makes an API key like a password, only worse: anyone who has it can use your account <em>without</em> logging in, often billed per use. A leaked AI key can run up a large bill overnight.</p>
+<p>Some services give you two kinds of key. Stripe, for example, has a <strong>publishable key</strong> (starts with <code>pk_</code>), which is meant to be seen in the browser, and a <strong>secret key</strong> (starts with <code>sk_</code>), which must never leave the server. Most also have separate <strong>test</strong> and <strong>live</strong> keys, so you can try things without real money.</p>
+<h3 id="key-rules">Treat API keys like cash</h3>
+<ul>
+<li><strong>Never paste one into email, chat, a shared doc, a screenshot or an AI chat.</strong> Share through a password manager instead. More on that in <a href="/resources/what-not-to-share-with-ai/">What Should You Never Give to AI?</a></li>
+<li><strong>Never put one in your website’s code.</strong> Bots scan public code on GitHub for keys around the clock. Found a key or a <code>.env</code> file in a repository? Treat it as leaked.</li>
+<li><strong>One key per project, with a clear name</strong> and a spending limit where the service offers one.</li>
+<li><strong>Leaked, or someone left the project? Rotate it.</strong> Delete the old key, create a new one, update it where it’s used, and redeploy. It takes five minutes and closes the door completely.</li>
+</ul>
+
+<h2 id="env-vars">Environment variables: the locked drawer</h2>
+<div class="wx-term">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="w" x="22" y="16" width="76" height="92" rx="8"/><rect class="p" x="30" y="26" width="60" height="34" rx="4"/><rect class="w" x="30" y="68" width="60" height="30" rx="4"/><path class="n" d="M55 39V35A5 5 0 0 1 65 35V39M52 83H68"/><rect class="w" x="52" y="39" width="16" height="13" rx="2"/></svg>
+<div><p class="wx-term__like">Think of it as</p><p class="wx-term__line">A locked drawer in the building. The recipe book just says “use the key in drawer 3,” so the book can be shared and the key stays put.</p></div>
+</div>
+<p>Your website’s code is the recipe book. It gets copied, saved to GitHub and pasted into AI tools, so it should never contain the key itself. It refers to the key by a <strong>name</strong>, and the real value sits in your hosting’s settings, where only people with access can see it.</p>
+<figure class="wx-env" aria-labelledby="env-cap">
+<div class="wx-env__side">
+<p class="wx-env__label">In the code (safe to share)</p>
+<p class="wx-env__code">stripe = connect( <mark>STRIPE_SECRET_KEY</mark> )</p>
+</div>
+<div class="wx-env__link" aria-hidden="true"><span>same name</span></div>
+<div class="wx-env__side wx-env__side--locked">
+<p class="wx-env__label">In the hosting settings (locked)</p>
+<p class="wx-env__row"><span>Name</span><mark>STRIPE_SECRET_KEY</mark></p>
+<p class="wx-env__row"><span>Value</span>sk_live_••••••••••••</p>
+</div>
+<figcaption id="env-cap" class="small">The code only knows the name. When the site runs, the host hands it the value from the locked settings.</figcaption>
+</figure>
+<p>That pair, a name and a hidden value, is an <strong>environment variable</strong>. The “environment” is where the site runs: a laptop, a test version or the live site. Each can have its own value, so the test site uses Stripe’s test key and the live site the live one.</p>
+
+<h2 id="add-env-var">How to add an environment variable</h2>
+<p>Your web person will tell you the exact <strong>name</strong>. The <strong>value</strong> is the key you copy from the service (Stripe, OpenAI, Google and so on). Here’s where it goes on the two hosts small businesses use most.</p>
+<div class="wx-hosts">
+<section class="wx-host">
+<h3 class="wx-host__title">On Vercel</h3>
+<ol>
+<li>Open your project in the Vercel dashboard.</li>
+<li>Go to <strong>Settings</strong>, then <strong>Environment Variables</strong>.</li>
+<li>Type the <strong>Name</strong> exactly as given, then paste the <strong>Value</strong>.</li>
+<li>Choose where it applies: Production (the live site), Preview, Development.</li>
+<li>Click <strong>Save</strong>.</li>
+<li><strong>Redeploy.</strong> Vercel only gives new values to new deployments.</li>
+</ol>
+</section>
+<section class="wx-host">
+<h3 class="wx-host__title">On Netlify</h3>
+<ol>
+<li>Open your project in the Netlify dashboard.</li>
+<li>Go to <strong>Project configuration</strong>, then <strong>Environment variables</strong>.</li>
+<li>Click <strong>Add a variable</strong> and add a single variable.</li>
+<li>Type the <strong>Key</strong> exactly as given and paste the <strong>Value</strong>.</li>
+<li>For an API key, tick <strong>Contains secret values</strong>, then create the variable.</li>
+<li><strong>Deploy again</strong> (Deploys, then Trigger deploy). Changes only take effect after a new deploy.</li>
+</ol>
+</section>
+</div>
+
+<h3 id="netlify-look">What it looks like in Netlify</h3>
+<p>Each variable is one row: the name in capitals, where it can be used and how many values it has. Values stay hidden until you open a row.</p>
+<figure class="wx-shot">
+<img src="/assets/images/resources/what-is-an-api-web-terms-explained/netlify-environment-variables-list.png" alt="Netlify's Environment variables page with an Add a variable button and three variables: API_KEY scoped to Functions with 2 values in 2 deploy contexts, GITHUB_TOKEN scoped to Builds, and NODE_ENV in all scopes." width="1875" height="897" loading="lazy" decoding="async">
+<figcaption class="small">The variable list. “2 values in 2 deploy contexts” means the live site and the previews each get their own value. Screenshot: Netlify Docs.</figcaption>
+</figure>
+<p>One name can hold <strong>different values for different versions of the site</strong>. Netlify calls these deploy contexts: Production is the live site, Deploy Previews and Branch deploys are test copies, and Local development is your web person’s laptop. That’s how the live site charges real cards with Stripe’s live key while every test copy uses the test key.</p>
+<figure class="wx-shot">
+<img src="/assets/images/resources/what-is-an-api-web-terms-explained/netlify-deploy-contexts.png" alt="Netlify's context filter open, listing Any context, Production, Deploy Previews, Branch deploys and Local development (Netlify CLI)." width="1678" height="567" loading="lazy" decoding="async">
+<figcaption class="small">The deploy contexts a variable can have its own value in. Screenshot: Netlify Docs.</figcaption>
+</figure>
+<p>For anything secret, tick <strong>Contains secret values</strong> when you add it. From then on, only code running on Netlify can read the live value. Nobody can copy it back out of the dashboard, including you, so keep the original in your password manager.</p>
+<figure class="wx-shot wx-shot--narrow">
+<img src="/assets/images/resources/what-is-an-api-web-terms-explained/netlify-contains-secret-values.png" alt="Netlify's add-variable form with Key MY_SECRET_KEY and the Contains secret values checkbox ticked. The note says secret values are only readable by code running on Netlify's systems." width="985" height="152" loading="lazy" decoding="async">
+<figcaption class="small">The secret option on the add-variable form. Screenshot: Netlify Docs.</figcaption>
+</figure>
+
+<h2 id="env-local">Local environment variables: the .env.local file</h2>
+<p>Before a site goes live, it’s built and tested on a laptop. The laptop needs the keys too, but it doesn’t have Netlify’s settings page. Instead, the keys sit in a plain text file in the project folder, usually called <code>.env.local</code>, one variable per line.</p>
+<figure class="wx-where" aria-labelledby="where-cap">
+<div class="wx-where__col">
+<p class="wx-where__label">On the laptop, while building</p>
+<div class="wx-file"><p class="wx-file__name">.env.local</p><p class="wx-file__body">STRIPE_SECRET_KEY=sk_test_51H…<br>OPENAI_API_KEY=sk-proj-…</p></div>
+<div class="wx-file wx-file--small"><p class="wx-file__name">.gitignore</p><p class="wx-file__body">.env*.local</p></div>
+<p class="wx-where__note">Test keys. The .gitignore line means this file is never uploaded to GitHub.</p>
+</div>
+<div class="wx-where__col wx-where__col--live">
+<p class="wx-where__label">On Netlify, for the live site</p>
+<div class="wx-file"><p class="wx-file__name">Environment variables</p><p class="wx-file__body">STRIPE_SECRET_KEY · Production<br>sk_live_•••••••••• (secret)</p></div>
+<p class="wx-where__note">Live keys. Only Netlify’s servers can read them.</p>
+</div>
+<div class="wx-where__code"><p class="wx-where__label">The code, the same everywhere</p><p class="wx-file__body">process.env.<mark>STRIPE_SECRET_KEY</mark></p></div>
+<figcaption id="where-cap" class="small">The code only ever asks for the name. On the laptop, the answer comes from .env.local. On the live site, it comes from Netlify.</figcaption>
+</figure>
+<p>You’ll see a few of these files in a project. Here’s what each one is for:</p>
+<div class="table-scroll">
+<table class="wx-records wx-files">
+<thead><tr><th scope="col">File</th><th scope="col">What goes in it</th><th scope="col">Uploaded to GitHub?</th></tr></thead>
+<tbody>
+<tr><th scope="row">.env.local</th><td>Your own keys for building on this laptop. Test keys, ideally.</td><td>Never. It must be in .gitignore.</td></tr>
+<tr><th scope="row">.env</th><td>Settings that aren’t secret, like the site’s name or a feature switch.</td><td>Sometimes, so keep secrets out of it.</td></tr>
+<tr><th scope="row">.env.example</th><td>The same names with the values left blank, so the next person knows what to fill in.</td><td>Yes, that’s its job.</td></tr>
+<tr><th scope="row">Netlify or Vercel settings</th><td>The values the live site uses.</td><td>No. They never leave the host.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Three things worth knowing:</p>
+<ul>
+<li><strong>The host’s settings win.</strong> In frameworks like Next.js, a value set by the host comes before anything in a file, so a stray <code>.env.local</code> can’t override the live site’s keys.</li>
+<li><strong>Netlify can feed the laptop too.</strong> Run with the Netlify CLI (<code>netlify dev</code>), the site uses the Local development values, so nobody emails keys around.</li>
+<li><strong>Moving keys up is one step.</strong> Netlify’s <strong>Add a variable</strong> menu has <strong>Import from a .env file</strong>. Just make sure live keys, not test ones, end up on Production.</li>
+</ul>
+
+<h3 id="env-mistakes">Why “I added it and it still doesn’t work”</h3>
+<p>It’s almost always one of these five:</p>
+<ol>
+<li><strong>The name is slightly off.</strong> Names are case-sensitive and exact. <code>STRIPE_SECRET_KEY</code> and <code>Stripe_Secret_Key</code> are two different drawers.</li>
+<li><strong>No redeploy.</strong> The live site is still running the old build. Deploy again.</li>
+<li><strong>Wrong environment.</strong> It was added to Preview only, so the live site never got it.</li>
+<li><strong>Something extra got pasted.</strong> A space at the end, quotation marks or a line break. Paste into a plain text editor first if you’re unsure.</li>
+<li><strong>A secret went into a public variable.</strong> In some frameworks, names starting with <code>NEXT_PUBLIC_</code> (Next.js) or <code>VITE_</code> (Vite) are deliberately sent to the browser, where anyone can read them. They’re fine for publishable keys, never for secret ones.</li>
+</ol>
+
+<h2 id="webhook">Webhook: the doorbell</h2>
+<div class="wx-term">
+<svg class="wx-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path class="y" d="M34 82C34 56 42 36 60 36C78 36 86 56 86 82Z"/><circle class="w" cx="60" cy="30" r="6"/><path class="n" d="M26 82H94M22 46L13 40M98 46L107 40M18 64H8M102 64H112"/><circle class="p" cx="60" cy="92" r="7"/></svg>
+<div><p class="wx-term__like">Think of it as</p><p class="wx-term__line">A doorbell. Instead of checking the door every five minutes, you wait for it to ring.</p></div>
+</div>
+<p>With an API, your app does the asking. A <strong>webhook</strong> flips it around: the other app tells <em>you</em> the moment something happens. You give it a web address (the <strong>webhook URL</strong>) and choose which events should ring the bell, like “payment succeeded” or “form submitted.” When that happens, it sends a short message with the details to that address.</p>
+<figure class="wx-ring" aria-labelledby="ring-cap">
+<div class="wx-ring__side">
+<p class="wx-ring__label">Without a webhook: keep asking</p>
+<ul class="wx-ring__poll">
+<li>Any new payments? <span>No.</span></li>
+<li>Any new payments? <span>No.</span></li>
+<li>Any new payments? <span>No.</span></li>
+<li>Any new payments? <span>Yes, 12 minutes ago.</span></li>
+</ul>
+</div>
+<div class="wx-ring__side wx-ring__side--bell">
+<p class="wx-ring__label">With a webhook: it rings once</p>
+<p class="wx-ring__msg"><strong>Stripe → your CRM</strong>Payment received for the Saturday latte art class.</p>
+<p class="wx-ring__then">The CRM adds the customer, tags them and sends the class details. Instantly.</p>
+</div>
+<figcaption id="ring-cap" class="small">Asking on a timer is slow and wasteful. A webhook arrives the second something happens.</figcaption>
+</figure>
+<p>Webhooks are the glue behind most automations, and Zapier, Make and GoHighLevel all have a webhook trigger. New to automations? Start with <a href="/resources/no-code-ai-automation-beginners/">our beginner’s guide</a>.</p>
+<p>Treat a webhook URL like a private letterbox: anyone who knows it can post fake messages, so don’t share it publicly. Good services also sign each message with a secret, which goes in, you guessed it, an environment variable.</p>
+
+<h2 id="translate">What your web person says, and what to do</h2>
+<p>The opening message, and a few others, in plain words.</p>
+<div class="table-scroll">
+<table class="wx-say">
+<thead><tr><th scope="col">They say</th><th scope="col">They mean</th><th scope="col">You do</th></tr></thead>
+<tbody>
+<tr><th scope="row">“Who’s your registrar?”</th><td>Where you bought and renew the domain.</td><td>Search your email for the domain name and a receipt. That company is your registrar.</td></tr>
+<tr><th scope="row">“Can you give me access to your DNS?”</th><td>They need to add or change records.</td><td>Invite them as a user instead of sharing your password. GoDaddy calls this Delegate Access; Cloudflare calls it Members.</td></tr>
+<tr><th scope="row">“I’ll point the domain to the new host.”</th><td>Change the A or CNAME records so the name leads to the new building.</td><td>Screenshot the current records first so it can be undone. Ask: “Will this touch the MX records? Our email must keep working.”</td></tr>
+<tr><th scope="row">“I need the API key for…”</th><td>Your site needs to use that service on your account.</td><td>Create a new key just for this project and share it through a password manager, or add it to the hosting yourself.</td></tr>
+<tr><th scope="row">“I’ll set up a webhook.”</th><td>One app will notify another automatically.</td><td>Ask which event triggers it and where it lands, so you know what to check if it stops.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="map">Keep a one-page map of your setup</h2>
+<p>Most “we’re locked out” stories start when the only person who knew where everything lived has gone. Copy this into your notes (one click selects it) and fill in where things are and whose login controls them. Never the passwords or keys.</p>
+<div class="wx-copy" aria-label="Website setup map template">
+<p><strong>Domain:</strong> littlekettlecafe.com · registrar: … · account owner email: … · renews on: … · auto-renew on? …</p>
+<p><strong>DNS is managed at:</strong> … (check the nameservers)</p>
+<p><strong>Website is hosted at:</strong> … · account owner: … · who else has access: …</p>
+<p><strong>Email runs on:</strong> … (Google Workspace, Microsoft 365 …)</p>
+<p><strong>API keys in use:</strong> service · what it’s for · created by · stored in (hosting settings / password manager) · last rotated</p>
+<p><strong>Webhooks:</strong> from … → to … · triggered by …</p>
+<p><strong>Two-step sign-in on all of the above?</strong> …</p>
+</div>
+
+<h2 id="faq">Quick answers</h2>
+<h3>What is an API in simple terms?</h3>
+<p>A way for one app to ask another app for something, using agreed rules. Like ordering at a counter: you ask from the menu, the kitchen sends back what you ordered, and you never go into the kitchen.</p>
+<h3>Do I need an API key to use ChatGPT?</h3>
+<p>Not to chat in the app. You need one when another tool or your website connects to OpenAI’s API, which is billed separately from a ChatGPT subscription, by how much you use it.</p>
+
+<p>You don’t need to set any of this up yourself. With the sign, directory, building, counter, key card, drawer and doorbell in mind, you can follow along and keep the keys to your business. When something does break, our <a href="/resources/troubleshoot-tech-problems-like-a-developer/">step-by-step troubleshooting guide</a> picks up from here. And if you’d like to see a domain connected to a live site from start to finish, read <a href="/resources/build-and-deploy-landing-page-with-grok-and-netlify/">Build and Deploy a Landing Page with Grok and Netlify</a>.</p>
+
+<p class="sources"><strong>Sources:</strong> MDN Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name" target="_blank" rel="noopener">What is a domain name?</a> Cloudflare Learning, <a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener">What is DNS?</a> Stripe Docs, <a href="https://docs.stripe.com/keys" target="_blank" rel="noopener">API keys</a>. Vercel Docs, <a href="https://vercel.com/docs/environment-variables/managing-environment-variables" target="_blank" rel="noopener">Managing environment variables</a>. Netlify Docs, <a href="https://docs.netlify.com/build/environment-variables/get-started/" target="_blank" rel="noopener">Get started with environment variables</a>. Next.js Docs, <a href="https://nextjs.org/docs/app/guides/environment-variables" target="_blank" rel="noopener">Environment variables</a>. Vite, <a href="https://vite.dev/guide/env-and-mode" target="_blank" rel="noopener">Env variables and modes</a>.</p>
+
+<aside class="article__cta"><h2>Want your team to feel at home with tech and AI?</h2><p>Explore Faith Works’ AI learning programs and business solutions.</p><div class="cta__row"><a class="btn" href="/learn/#programs">Explore programs <span class="btn__arrow" aria-hidden="true">↗</span></a><a class="btn btn--light" href="/business/">Business solutions</a></div></aside>
+  </div>
+</article>
+<section class="section wrap" aria-labelledby="related-title">
+  <h2 id="related-title" class="h3">Keep reading</h2>
+  <ul class="more" data-cms-component="related-articles"></ul>
+</section>

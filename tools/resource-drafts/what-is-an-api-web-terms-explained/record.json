@@ -1,0 +1,30 @@
+{
+  "slug": "what-is-an-api-web-terms-explained",
+  "title": "What Is an API? The Tech Words Behind Your Website, Explained",
+  "summary": "The words web people use, drawn as things you already know: a shop sign, a building, a directory, an order counter, a key card, a locked drawer and a doorbell. Plus how to add an API key as an environment variable without breaking anything.",
+  "seo_title": "What Is an API? Domains, DNS and Hosting, Explained Simply",
+  "meta_description": "Domains, hosting, DNS, APIs, API keys, environment variables and webhooks in plain words and simple drawings, so you can follow what your web person says.",
+  "category": "Tutorials",
+  "resource_type": "guide",
+  "tags": [
+    "ai"
+  ],
+  "byline": "Faith Works",
+  "read_time": "15 min read",
+  "publish_date": "2026-12-01",
+  "featured": false,
+  "cover_image_url": "/assets/images/resources/what-is-an-api-web-terms-explained.png",
+  "cover_image_alt": "The line Domains, DNS and APIs, drawn out simply. above a globe, a key and a workflow tile joined by straight lines.",
+  "doc_version": 2,
+  "page_layout": "site",
+  "body_html_file": "body.html",
+  "body_css_file": "body.css",
+  "primary_keyword": "what is an api in simple terms",
+  "secondary_keywords": [
+    "what is dns",
+    "domain vs hosting",
+    "how to add environment variables",
+    "what is an api key",
+    "what is a webhook"
+  ]
+}

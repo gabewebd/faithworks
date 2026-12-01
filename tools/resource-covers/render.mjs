@@ -8,16 +8,19 @@
 // Protocol, no dependencies), then recompressed losslessly with Pillow when Python has it. Full
 // colour on purpose: a 256-colour palette greys out small brand colours (the Google and GitHub
 // marks, pink and yellow accents) next to the wide gradients.
-// Options: BASE=http://localhost:8775  CHROME=<path to chrome>  --only=setup,modes (scene names; the
+// Options: --offline (no server needed), BASE=http://localhost:8775  CHROME=<path to chrome>  --only=setup,modes (scene names; the
 // other images are left exactly as they are)
 import { spawn, execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync, statSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, "../..");
-const BASE = (process.env.BASE || "http://localhost:8775").replace(/\/$/, "");
+// --offline: no local server. Chrome asks for http://fw.local/... and the requests are answered from
+// the repository on disk through the DevTools Fetch domain (handy when a local server can't be started).
+const OFFLINE = process.argv.includes("--offline");
+const BASE = OFFLINE ? "http://fw.local" : (process.env.BASE || "http://localhost:8775").replace(/\/$/, "");
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 // scene in covers.html → the article's slug (the file names)
 const SCENES = {
@@ -44,6 +47,9 @@ const SCENES = {
   knowledge: "build-ai-business-knowledge-assistant",
   errors: "ai-errors-and-hallucinations-in-business",
   fixit: "troubleshoot-tech-problems-like-a-developer",
+  webterms: "what-is-an-api-web-terms-explained",
+  sheets: "google-sheets-automation-apps-script-recipes",
+  vibe: "vibe-coding-for-beginners-debug-with-ai",
 };
 const only = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 for (const k of Object.keys(SCENES)) if (only.length && !only.includes(k)) delete SCENES[k];
@@ -61,7 +67,22 @@ if (!target) throw new Error("Chrome did not start");
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => (ws.onopen = r));
 let seq = 0; const waiting = new Map();
-ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); } };
+const TYPES = { html: "text/html", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", css: "text/css", js: "text/javascript", json: "application/json", woff2: "font/woff2" };
+ws.onmessage = (m) => {
+  const d = JSON.parse(m.data);
+  if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); return; }
+  if (d.method === "Fetch.requestPaused") {
+    const { requestId, request } = d.params;
+    const rel = decodeURIComponent(new URL(request.url).pathname).replace(/^\/+/, "");
+    const file = join(ROOT, rel);
+    let body = null;
+    try { if (file.startsWith(ROOT)) body = readFileSync(file); } catch {}
+    const type = TYPES[rel.split(".").pop().toLowerCase()] || "application/octet-stream";
+    ws.send(JSON.stringify({ id: ++seq, method: "Fetch.fulfillRequest", params: body
+      ? { requestId, responseCode: 200, responseHeaders: [{ name: "Content-Type", value: type }], body: body.toString("base64") }
+      : { requestId, responseCode: 404, body: "" } }));
+  }
+};
 const send = (method, params = {}) => new Promise((r) => { const n = ++seq; waiting.set(n, r); ws.send(JSON.stringify({ id: n, method, params })); });
 const evaluate = async (expression) => {
   const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
@@ -70,6 +91,7 @@ const evaluate = async (expression) => {
 };
 const open = async (url) => { await send("Page.navigate", { url }); for (let i = 0; i < 80; i++) { await sleep(250); if ((await evaluate("document.readyState")) === "complete") return; } };
 await send("Page.enable");
+if (OFFLINE) await send("Fetch.enable", { patterns: [{ urlPattern: "http://fw.local/*" }] });
 await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
 
 try {

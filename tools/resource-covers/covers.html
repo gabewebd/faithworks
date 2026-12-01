@@ -652,7 +652,8 @@ const GRAD = { // [x1, y1, x2, y2] of a linear gradient, or ["r", cx, cy, r] for
   promptpack: ["r", 0, 0, 2100], toolkit: ["r", 1920, 540, 1900, false], business: [0, 0, 1920, 1080], deploy: ["r", 0, 1080, 2100],
   roles: ["r", 0, 1080, 2150], processes: ["r", 0, 540, 2050], opensource: ["r", 960, 0, 1500], leads: ["r", 1920, 1080, 2200, false],
   knowledge: [1920, 0, 0, 0], errors: [0, 1080, 1920, 0], ghkit: ["r", 1920, 0, 2150, false],
-  fixit: [0, 1080, 0, 0],
+  fixit: [0, 1080, 0, 0], webterms: [1920, 1080, 0, 0],
+  sheets: ["r", 1920, 0, 2150], vibe: ["r", 0, 0, 2100, false],
 };
 function simpleBg(name) {
   const g = GRAD[name], pink = "#F3BFCA", yellow = "#FCE19C";
@@ -732,6 +733,12 @@ const SIMPLE = {
     desc: "The ChatGPT logo on a white tile beside the line AI sounds sure. It can still be wrong., over a diagonal pink-to-yellow gradient." },
   fixit: { title: "Troubleshoot Tech Problems Like a Developer", hero: { icon: "search", fill: "yellow" }, lines: ["Find where it broke.", "Then fix it."],
     desc: "The line Find where it broke. Then fix it. above a globe, a magnifying glass and a checkmark tile joined by straight lines." },
+  webterms: { title: "What Is an API? The Tech Words Behind Your Website", hero: { icon: "globe", fill: "pink" }, lines: ["Domains, DNS and APIs,", "drawn out simply."],
+    desc: "The line Domains, DNS and APIs, drawn out simply. above a globe, a key and a workflow tile joined by straight lines." },
+  sheets: { title: "Google Sheets Automation Recipes", hero: { logo: "google-sheets" }, lines: ["Paste it. Run it.", "Your sheet does the rest."],
+    desc: "The line Paste it. Run it. Your sheet does the rest. above Google Sheets, a workflow tile and Google Calendar joined by straight lines." },
+  vibe: { title: "Vibe Coding for Beginners", hero: { icon: "chat", fill: "pink" }, lines: ["Describe it. Build it.", "Fix it with AI."],
+    desc: "The line Describe it. Build it. Fix it with AI. above a chat icon, Claude and a globe joined by straight lines." },
 };
 /* ---- Layout variety (2026-11-30, user: "have variety", "I still like the connected web thing, just
    execute it better", then "a text would still benefit those, the web ones look messy, make the logos
@@ -819,6 +826,12 @@ LAYOUT.fixit = ["chain", { tiles: [{ icon: "globe", fill: "pink" }, { icon: "sea
   desc: "A giant white 404 fading up from the bottom behind the line Find where it broke. Then fix it. and a globe, magnifying glass and checkmark tile joined by lines." }];
 LAYOUT.ghkit = ["logos", { tiles: [{ logo: "github" }, { logo: "shadcn" }, { logo: "threejs" }, { logo: "remotion" }, { logo: "playwright" }], s: 210,
   desc: "GitHub, shadcn/ui, Three.js, Remotion and Playwright on large white tiles above the line Skills and tools that level up your AI." }];
+LAYOUT.webterms = ["chain", { tiles: [{ icon: "globe", fill: "pink" }, { icon: "key", fill: "yellow" }, { icon: "process", fill: "pink" }],
+  desc: "The line Domains, DNS and APIs, drawn out simply. above a globe, a key and a workflow tile joined by straight lines." }];
+LAYOUT.sheets = ["chain", { tiles: [{ logo: "google-sheets" }, { icon: "process", fill: "yellow" }, { logo: "google-calendar" }],
+  desc: "The line Paste it. Run it. Your sheet does the rest. above Google Sheets, a workflow tile and Google Calendar joined by straight lines." }];
+LAYOUT.vibe = ["chain", { tiles: [{ icon: "chat", fill: "pink" }, { logo: "claude-color" }, { icon: "globe", fill: "yellow" }],
+  desc: "The line Describe it. Build it. Fix it with AI. above a chat icon, Claude and a globe joined by straight lines." }];
 const BUILD = { split: splitCover, logos: logosCover, chain: chainCover };
 const SCENES = { ghkit, inbox, ...Object.fromEntries(Object.entries(SIMPLE).map(([k, v]) => {
   const l = LAYOUT[k];
