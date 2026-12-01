@@ -826,8 +826,8 @@ LAYOUT.fixit = ["chain", { tiles: [{ icon: "globe", fill: "pink" }, { icon: "sea
   desc: "A giant white 404 fading up from the bottom behind the line Find where it broke. Then fix it. and a globe, magnifying glass and checkmark tile joined by lines." }];
 LAYOUT.ghkit = ["logos", { tiles: [{ logo: "github" }, { logo: "shadcn" }, { logo: "threejs" }, { logo: "remotion" }, { logo: "playwright" }], s: 210,
   desc: "GitHub, shadcn/ui, Three.js, Remotion and Playwright on large white tiles above the line Skills and tools that level up your AI." }];
-LAYOUT.webterms = ["drawings", { items: [{ draw: "domain", label: "Domain" }, { draw: "hosting", label: "Hosting" }, { draw: "dns", label: "DNS" }, { draw: "api", label: "API" }, { draw: "key", label: "API key" }, { draw: "drawer", label: "Env variable" }, { draw: "bell", label: "Webhook" }],
-  desc: "The line Seven tech words, drawn simply. beside seven line drawings on white tiles: a shop sign, a building, a signpost, an order counter, a key card, a locked drawer and a doorbell." }];
+LAYOUT.webterms = ["drawings", { stack: true, items: [{ draw: "domain", label: "Domain" }, { draw: "hosting", label: "Hosting" }, { draw: "dns", label: "DNS" }, { draw: "api", label: "API" }, { draw: "key", label: "API key" }, { draw: "drawer", label: "Env variable" }, { draw: "bell", label: "Webhook" }],
+  desc: "A white panel of seven labelled line drawings (shop sign, building, signpost, order counter, key card, locked drawer, doorbell) above the line Seven tech words, drawn simply." }];
 LAYOUT.sheets = ["chain", { tiles: [{ logo: "google-sheets" }, { icon: "process", fill: "yellow" }, { logo: "google-calendar" }],
   desc: "The line Paste it. Run it. Your sheet does the rest. above Google Sheets, a workflow tile and Google Calendar joined by straight lines." }];
 LAYOUT.vibe = ["chain", { tiles: [{ icon: "chat", fill: "pink" }, { logo: "claude-color" }, { icon: "globe", fill: "yellow" }],
@@ -855,21 +855,30 @@ function drawingTileUnused(x, y, s, { draw, label }) {
     `<svg x="${dx}" y="${dy}" width="${d}" height="${d}" viewBox="0 0 120 120" overflow="visible">${DRAWINGS[draw]}</svg>` +
     `<text x="${x + s / 2}" y="${y + s - Math.round(s * 0.11)}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="${Math.round(s * 0.12)}" fill="${C.ink}">${esc(label)}</text></g>`;
 }
-function drawingsCover(name, { title, desc, lines, items }) {
+function drawingsCover(name, { title, desc, lines, items, stack = false }) {
   return async () => {
     // One white panel, drawings on an even grid (4 on top, the rest centred below), no per-item tiles
-    const cw = 196, ch = 206, pad = 44, gap = 110, cols = 4, rows = Math.ceil(items.length / cols);
+    const cw = stack ? 200 : 196, ch = stack ? 188 : 206, pad = stack ? 36 : 44, gap = 110, cols = 4, rows = Math.ceil(items.length / cols);
     const pw = cols * cw + 2 * pad, ph = rows * ch + 2 * pad, prx = 40;
-    const probe = headline(lines, 0, 0, "start", 700);
-    const x0 = Math.round(960 - (probe.w + gap + pw) / 2), px = x0 + probe.w + gap, py = Math.round(540 - ph / 2);
-    const t = headline(lines, x0, Math.round(540 - probe.h / 2), "start", 700);
+    let px, py, t;
+    if (stack) {
+      // stacked: panel on top, the tagline on one line centred underneath
+      const line = [lines.join(" ")], fs = 84, textH = Math.round(fs * 1.5) + Math.round(fs * 0.3), space = 72;
+      py = Math.round(540 - (ph + space + textH) / 2); px = Math.round(960 - pw / 2);
+      t = headline(line, 960, py + ph + space, "middle", 1400);
+    } else {
+      const probe = headline(lines, 0, 0, "start", 700);
+      const x0 = Math.round(960 - (probe.w + gap + pw) / 2);
+      px = x0 + probe.w + gap; py = Math.round(540 - ph / 2);
+      t = headline(lines, x0, Math.round(540 - probe.h / 2), "start", 700);
+    }
     const d = 108;
     const cells = items.map((it, i) => {
       const r = Math.floor(i / cols), inRow = Math.min(cols, items.length - r * cols), c = i % cols;
       const rowX = px + pad + Math.round(((cols - inRow) * cw) / 2);
       const cx = rowX + c * cw + cw / 2, top = py + pad + r * ch;
-      return `<svg x="${Math.round(cx - d / 2)}" y="${top + 22}" width="${d}" height="${d}" viewBox="0 0 120 120" overflow="visible">${DRAWINGS[it.draw]}</svg>` +
-        `<text x="${cx}" y="${top + ch - 34}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="25" fill="${C.ink}">${esc(it.label)}</text>`;
+      return `<svg x="${Math.round(cx - d / 2)}" y="${top + (stack ? 16 : 22)}" width="${d}" height="${d}" viewBox="0 0 120 120" overflow="visible">${DRAWINGS[it.draw]}</svg>` +
+        `<text x="${cx}" y="${top + ch - (stack ? 26 : 34)}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="25" fill="${C.ink}">${esc(it.label)}</text>`;
     }).join("");
     const panel = halo(px, py, pw, ph, prx) + `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="${prx}" fill="#FFFFFF"/>`;
     return doc(title, desc, await defs(simpleBg(name), POPPINS), layer("title", t.svg) + layer("panel", panel) + layer("drawings", cells));
