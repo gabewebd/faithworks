@@ -478,7 +478,9 @@ body[data-page="/"] main { background: linear-gradient(var(--white), var(--paper
 
 .strip { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px var(--edge); border-block: 1px solid var(--line); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 .strip__label { margin: 0; color: var(--muted); }
-.strip__list { display: contents; list-style: none; }
+/* the audiences sit as Faith Pink tint chips, grouped on the right of the label */
+.strip__list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.strip__list li { flex: none; padding: 9px 16px; border-radius: 999px; background: var(--pink-tint); line-height: 1.2; white-space: nowrap; }
 
 /* 6. Home: pathways -------------------------------------------------------- */
 .routes { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -1976,11 +1978,12 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   .faq__head { position: static; }
   .business__copy { padding: clamp(32px, 6vw, 48px) var(--gutter); }
   .business__photo { min-height: 0; aspect-ratio: 4 / 3; }
-  /* phones: the label sits on its own line, the four audiences wrap as tinted chips */
+  /* phones: the label sits on its own line, the chips run in one row that swipes sideways, edge to edge */
   .strip { display: block; padding-block: 20px 22px; }
   .strip__label { margin-bottom: 12px; font-size: 12px; }
-  .strip__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
-  .strip__list li { padding: 8px 14px; border-radius: 999px; background: var(--pink-tint); font-size: 12px; letter-spacing: 0.08em; line-height: 1.2; }
+  .strip__list { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); overflow-x: auto; scroll-padding-inline: var(--edge); scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .strip__list::-webkit-scrollbar { display: none; }
+  .strip__list li { padding: 8px 14px; font-size: 12px; letter-spacing: 0.08em; scroll-snap-align: start; }
   .ecosystem__list { grid-template-columns: minmax(0, 1fr); }
   .journey-line__steps { grid-template-columns: minmax(0, 1fr); border-radius: 0 0 var(--r) var(--r); }
   .journey-line__steps li { display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; }
