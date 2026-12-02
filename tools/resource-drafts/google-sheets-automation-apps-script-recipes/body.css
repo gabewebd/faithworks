@@ -1,0 +1,63 @@
+.article__body [id] { scroll-margin-top: calc(var(--header-h, 72px) + 24px); }
+.cta__row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.sources { margin-top: 32px; font-size: 14px; line-height: 1.5; }
+.article__body code { padding: 1px 6px; border-radius: 6px; background: var(--stone-2); font-size: 0.88em; overflow-wrap: anywhere; }
+.article__body kbd { display: inline-block; min-width: 1.6em; padding: 1px 7px; border-radius: 6px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 var(--line); font-family: inherit; font-size: 0.86em; font-weight: 600; line-height: 1.5; text-align: center; white-space: nowrap; color: var(--ink); }
+.gs-steps li { margin-bottom: 10px; }
+
+/* "You need" line above each recipe */
+.article__body .gs-need { margin: 14px 0 16px; padding: 14px 18px; border-radius: 16px; background: var(--yellow-pastel); font-size: 15px; line-height: 1.5; }
+
+/* Code: one click selects the whole recipe */
+.gs-code { margin: 16px 0 18px; padding: 18px 20px; max-height: 460px; overflow: auto; border-radius: 18px; background: var(--ink); color: var(--white); font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size: 13.5px; line-height: 1.55; tab-size: 2; cursor: copy; -webkit-user-select: all; user-select: all; }
+.article__body .gs-code code { padding: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; overflow-wrap: normal; white-space: pre; }
+
+/* Error table */
+.gs-errs { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.gs-errs th, .gs-errs td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink); }
+.gs-errs thead th { background: var(--stone-2); border-bottom: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.gs-errs thead th:first-child { border-radius: 10px 0 0 10px; }
+.gs-errs thead th:last-child { border-radius: 0 10px 10px 0; }
+.gs-errs tbody th { width: 32%; font-family: ui-monospace, Consolas, monospace; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+.article__body .table-scroll { margin-bottom: 20px; }
+
+/* Copyable prompt */
+.gs-copy { margin: 18px 0 22px; padding: 18px 20px; border-radius: 18px; background: var(--stone-2); font-size: 15px; line-height: 1.5; cursor: copy; -webkit-user-select: all; user-select: all; }
+.article__body .gs-copy p { margin: 0; }
+
+/* Download card (same as the other gated resources) */
+.getlist { margin: 28px 0 30px; padding: clamp(22px, 3vw, 30px); border-radius: 22px; background: var(--pink-tint); color: var(--ink); }
+.article__body .getlist__title { margin: 0 0 6px; font-family: var(--font-display, Poppins, sans-serif); font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.article__body .getlist__lead { margin: 0; font-size: 16px; line-height: 1.5; }
+.getlist__inside { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 0; padding: 0; list-style: none; }
+.getlist__inside li { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.getlist__inside li::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1A1A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.getlist__panel { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid rgb(26 26 26 / 0.12); }
+.getlist__form { display: block; width: calc(100% + 8px); height: 146px; margin: 0 -4px; border: 0; background: transparent; color-scheme: light; }
+.article__body .getlist__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 12px 0 0; font-size: 13px; line-height: 1.5; }
+.getlist__foot svg { flex: none; width: 15px; height: 15px; margin-right: -8px; }
+.getlist__foot span { font-weight: 600; margin-right: auto; }
+
+@media (max-width: 720px) {
+  .gs-errs thead { display: none; }
+  .gs-errs, .gs-errs tbody, .gs-errs tr, .gs-errs th, .gs-errs td { display: block; width: auto; }
+  .gs-errs tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .gs-errs th, .gs-errs td { padding: 0; border: 0; }
+  .gs-errs tbody th { width: auto; margin-bottom: 6px; }
+  .gs-errs td { margin-top: 6px; }
+  .gs-errs td::before { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .gs-errs td:nth-of-type(1)::before { content: "What it means"; }
+  .gs-errs td:nth-of-type(2)::before { content: "What to do"; }
+  .gs-code { font-size: 12.5px; padding: 16px; }
+}
+@media (max-width: 495px) {
+  .getlist__form { height: 220px; }
+  .getlist__foot span { flex-basis: 80%; }
+}
+@media print { .article__cta, .sources, .getlist { display: none; } .gs-code { max-height: none; } }
+
+/* Screenshots from the live test */
+.gs-shot { margin: 18px 0 24px; }
+.gs-shot img { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--white); box-shadow: 0 18px 36px -24px rgb(26 26 26 / 0.35); outline: 1px solid var(--line); outline-offset: -1px; }
+.gs-shot--narrow img { width: auto; max-width: 100%; }
+.gs-shot figcaption { margin-top: 10px; }

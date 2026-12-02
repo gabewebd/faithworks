@@ -22,7 +22,7 @@
 const C = { pink: "#EFACBA", yellow: "#FBC522", white: "#FAF8F4", ink: "#1A1A1A" };
 const LOGOS = ["chatgpt", "claude-color", "gemini", "grok", "codex-color", "openclaw", "hermes-agent", "obsidian", "claude-code-color", "perplexity", "notebooklm", "gamma", "gmail", "google-calendar", "google-sheets", "google-drive", "google-docs", "github", "microsoft-copilot", "canva", "zapier", "netlify", "shadcn", "magicui", "motion", "threejs", "remotion", "groq", "openai", "playwright", "chatwoot", "intercom", "zendesk", "whatsapp", "telegram", "slack", "notion", "loom", "elevenlabs", "appflowy", "openwhispr", "hubspot", "make", "calendly"];
 // Official marks that only exist as PNG app icons: embedded as data URIs inside a <symbol>
-const PNG_LOGOS = ["cap", "voicestudio", "wispr-flow", "higgsfield", "highlevel"];
+const PNG_LOGOS = ["cap", "voicestudio", "wispr-flow", "higgsfield", "highlevel", "apps-script", "google-forms-192"];
 const FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=block";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -828,8 +828,8 @@ LAYOUT.ghkit = ["logos", { tiles: [{ logo: "github" }, { logo: "shadcn" }, { log
   desc: "GitHub, shadcn/ui, Three.js, Remotion and Playwright on large white tiles above the line Skills and tools that level up your AI." }];
 LAYOUT.webterms = ["drawings", { stack: true, items: [{ draw: "domain", label: "Domain" }, { draw: "hosting", label: "Hosting" }, { draw: "dns", label: "DNS" }, { draw: "api", label: "API" }, { draw: "key", label: "API key" }, { draw: "drawer", label: "Env variable" }, { draw: "bell", label: "Webhook" }],
   desc: "A white panel of seven labelled line drawings (shop sign, building, signpost, order counter, key card, locked drawer, doorbell) above the line Seven tech words, drawn simply." }];
-LAYOUT.sheets = ["chain", { tiles: [{ logo: "google-sheets" }, { icon: "process", fill: "yellow" }, { logo: "google-calendar" }],
-  desc: "The line Paste it. Run it. Your sheet does the rest. above Google Sheets, a workflow tile and Google Calendar joined by straight lines." }];
+LAYOUT.sheets = ["logos", { tiles: [{ logo: "google-forms-192" }, { logo: "google-sheets" }, { logo: "apps-script" }, { logo: "gmail" }, { logo: "google-calendar" }], s: 210,
+  desc: "Google Forms, Google Sheets, Apps Script, Gmail and Google Calendar on large white tiles above the line Paste it. Run it. Your sheet does the rest." }];
 LAYOUT.vibe = ["chain", { tiles: [{ icon: "chat", fill: "pink" }, { logo: "claude-color" }, { icon: "globe", fill: "yellow" }],
   desc: "The line Describe it. Build it. Fix it with AI. above a chat icon, Claude and a globe joined by straight lines." }];
 
