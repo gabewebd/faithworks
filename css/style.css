@@ -1050,8 +1050,8 @@ body[data-page="/"] main { background: linear-gradient(var(--white), var(--paper
 /* 10. Business, proof, gallery --------------------------------------------- */
 /* Home: For your organization. The copy and the four verbs of an engagement on Faith Pink; a real
    session fills the other half, so the block reads people first. */
-#business { padding-bottom: var(--section); }
-.business { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; background: var(--pink); color: var(--ink); border-radius: 32px; }
+#business { padding-bottom: 0; }
+.business { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; background: var(--pink); color: var(--ink); border-radius: 0; }
 /* the copy's left edge lines up with the header logo */
 .business__copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(36px, 5vw, 76px) clamp(28px, 4.6vw, 72px) clamp(36px, 5vw, 76px) var(--gutter); }
 .business__copy h2 + p { margin-top: 18px; max-width: 520px; font-size: var(--fs-lead); }
@@ -1060,7 +1060,7 @@ body[data-page="/"] main { background: linear-gradient(var(--white), var(--paper
 .business__ways b { display: block; margin-bottom: 2px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; letter-spacing: -0.03em; }
 .business__for { margin: 18px 0 0; max-width: 46ch; font-size: var(--fs-small); color: var(--muted); }
 .business .actions { margin: 28px 0 0; }
-/* The photo fills its whole column; the wrapper's overflow + radius rounds its outer-right corners */
+/* The photo fills its whole column; the block runs edge to edge with square corners */
 .business__photo { position: relative; overflow: hidden; min-height: 560px; margin: 0; border-radius: 0; background: var(--pink-tint); }
 .business__photo picture { display: contents; }
 .business__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1976,8 +1976,11 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   .faq__head { position: static; }
   .business__copy { padding: clamp(32px, 6vw, 48px) var(--gutter); }
   .business__photo { min-height: 0; aspect-ratio: 4 / 3; }
-  .strip { flex-wrap: wrap; justify-content: start; gap: 8px 22px; }
-  .strip__label { width: 100%; }
+  /* phones: the label sits on its own line, the four audiences wrap as tinted chips */
+  .strip { display: block; padding-block: 20px 22px; }
+  .strip__label { margin-bottom: 12px; font-size: 12px; }
+  .strip__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+  .strip__list li { padding: 8px 14px; border-radius: 999px; background: var(--pink-tint); font-size: 12px; letter-spacing: 0.08em; line-height: 1.2; }
   .ecosystem__list { grid-template-columns: minmax(0, 1fr); }
   .journey-line__steps { grid-template-columns: minmax(0, 1fr); border-radius: 0 0 var(--r) var(--r); }
   .journey-line__steps li { display: flex; gap: 10px; align-items: baseline; padding: 12px 18px; }
@@ -2072,7 +2075,7 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   .ecosystem__list a { padding: 20px 0 22px; border-top: 1px solid var(--line); }
   .ecosystem__list a::after { top: -1px; height: 1px; }
   .resource { padding: 24px 18px; border-radius: var(--r-lg); }
-  .business { border-radius: 24px; }
+  .business { border-radius: 0; }
   .business h2, .resource h2 { font-size: var(--fs-h2); }
   /* kit graphic: the workflow runs across the top (task, AI, reviewed) and drops into the kit */
   .kitart { padding: 96px 26px 30px; }
