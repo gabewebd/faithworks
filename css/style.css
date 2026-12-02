@@ -2032,13 +2032,17 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   /* blooms simplify to one radial field on small screens, held to the top of the hero (p.29) */
   .hero::before { background: radial-gradient(130% 400px at 100% -40px, rgb(239 172 186 / 0.56), rgb(239 172 186 / 0.18) 55%, rgb(239 172 186 / 0) 100%); }
   .hero__actions .btn { width: 100%; }
-  /* the node web tightens: no labels, shorter wires, a smaller hub */
-  .hweb { --dot: 36px; --hub: 72px; height: 280px; }
-  .hweb__node[data-k="c"] { display: none; } /* the middle branch keeps one tool on phones */
-  .hweb__hub.hchat { --chat-w: 72px; height: 72px; padding: 0; place-items: center; border-radius: 22px; }
-  .hchat__you, .hchat__bubble, .hchat__input { display: none; }
-  .hchat__avatar { width: 46px; height: 46px; box-shadow: none; }
-  .hweb__hub { border-radius: 22px; box-shadow: 0 0 0 7px rgb(255 255 255 / 0.72), 0 0 0 8px rgb(239 172 186 / 0.6), 0 0 16px 7px rgb(239 172 186 / 0.22), 0 16px 32px -18px rgb(26 26 26 / 0.3); }
+  /* the node web turns on its side (js/main.js §10): the six AI tools in a row on top, the chat in
+     the middle as on desktop, the four work apps in a row below. The dot field and the line fades
+     run top to bottom to match. */
+  .hweb { --dot: 36px; height: 470px; margin-top: 8px; }
+  .hweb::before { -webkit-mask: radial-gradient(ellipse 60% 46% at 50% 50%, #000 25%, transparent 80%); mask: radial-gradient(ellipse 60% 46% at 50% 50%, #000 25%, transparent 80%); }
+  .hero__wires--stacked { -webkit-mask: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); }
+  .hweb__hub.hchat { --chat-w: min(300px, calc(100vw - 56px)); gap: 10px; padding: 14px; border-radius: 24px; font-size: 12.5px;
+    box-shadow: 0 0 0 8px rgb(255 255 255 / 0.72), 0 0 0 9px rgb(239 172 186 / 0.6), 0 0 18px 8px rgb(239 172 186 / 0.22), 0 18px 36px -20px rgb(26 26 26 / 0.3); }
+  .hchat__you, .hchat__bubble { padding: 9px 12px; }
+  .hchat__avatar { width: 28px; height: 28px; }
+  .hchat__send { width: 28px; height: 28px; }
   .flow__tabs button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 64px; padding: 12px; font-size: 14px; line-height: 1.25; }
   .flow__tab-icon { width: 32px; height: 32px; border-radius: 9px; }
   .flow__tab-icon svg { width: 17px; height: 17px; }
@@ -2062,6 +2066,31 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   .compare__loop { grid-auto-flow: column; }
   .learn { grid-template-columns: minmax(0, 1fr); grid-template-areas: "topics" "notes" "assistant"; }
   .learn__note:not(.learn__note--pick) { display: none; }
+  /* journey graphics on phones: each scene keeps only the part that tells its step (about 220-300px tall) */
+  #journey .scene__art { padding: 14px; border-radius: 18px; }
+  #journey .learn { gap: 12px; }
+  #journey .learn__topics span:nth-child(n+4), #journey .learn__notes, #journey .learn__suggest { display: none; }
+  #journey .learn__assistant { padding: 14px; }
+  #journey .apply { gap: 10px; }
+  #journey .apply__doc { padding: 12px 14px; }
+  #journey .apply__doc--in .apply__title { margin: 0; }
+  #journey .apply__label, #journey .apply__inputs, #journey .apply__lines li:nth-child(n+3) { display: none; }
+  #journey .apply__core { grid-template-columns: 40px auto; gap: 10px; }
+  #journey .apply__core svg { width: 40px; height: 40px; }
+  #journey .apply__title { margin-bottom: 8px; font-size: 15px; }
+  #journey .apply__lines { margin-bottom: 10px; }
+  #journey .pipe { gap: 12px; }
+  #journey .pipe__step { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; }
+  #journey .pipe__icon { width: 32px; height: 32px; border-radius: 10px; }
+  #journey .pipe__icon svg, #journey .pipe__icon--ai .tool { width: 16px; height: 16px; }
+  #journey .pipe__text b { font-size: 13px; }
+  #journey .pipe__text small { display: none; }
+  #journey .pipe__chip { grid-column: auto; padding: 3px 8px; font-size: 11px; }
+  #journey .pipe__step:not(:last-child)::after { left: 27px; height: 12px; }
+  #journey .improve { gap: 0; }
+  #journey .improve .motif { display: none; }
+  #journey .compare { gap: 10px; }
+  #journey .compare__loop { justify-content: center; align-items: center; gap: 8px; }
   .proto__body { grid-template-columns: minmax(0, 1fr); }
   .proto__page { display: none; }
   .business__ways { grid-template-columns: minmax(0, 1fr); }
@@ -3788,6 +3817,12 @@ p.event__date b { font-size: clamp(36px, 3vw, 46px); letter-spacing: -0.03em; }
   .bw-cal__grid span { min-height: 4.4em; padding: 0.45em; font-size: 0.8em; }
   .bw-cal__bar .bw-tag:not(.bw-tag--done) { display: none; }
   .bw-inbox, .bw-ask { grid-template-columns: minmax(0, 1fr); }
+  /* Practical use cases on phones: each output keeps its core only (the plan grid, the inbox and its
+     summary, the question and its sourced answer, the page) so the graphics stay short */
+  .bw-uses .bw-case__art { padding: 12px; }
+  .bw-uses .bw-cal__source, .bw-uses .bw-inbox__draft, .bw-uses .bw-ask__docs { display: none; }
+  .bw-uses .bw-cal__grid span { min-height: 3.6em; }
+  .bw-uses .bw-site__shape { height: 7em; }
   .bw-site__page { padding: 1.2em; gap: 1em; }
   .bw-panel { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   /* the program output keeps its page (css/style.css hides it in small previews), stacked above the tracker */
