@@ -1,4 +1,4 @@
-// Recipe 2: Number invoices automatically
+// Template 2: Number invoices automatically
 // Run setupInvoiceNumbers once. Type a client name in a new row and the row
 // gets the next invoice number (INV-0001, INV-0002 ...) and today's date.
 const INVOICE_SHEET = 'Invoices'; // the tab's name

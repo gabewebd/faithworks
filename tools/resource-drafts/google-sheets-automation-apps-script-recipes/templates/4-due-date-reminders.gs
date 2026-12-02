@@ -1,4 +1,4 @@
-// Recipe 4: Remind me when a due date gets close
+// Template 4: Remind me when a due date gets close
 // Run setupReminders once. Every morning you get one email listing what is
 // due in the next few days or overdue. It also sends one right away as a test.
 const REMIND_SHEET = 'Tasks';         // the tab's name

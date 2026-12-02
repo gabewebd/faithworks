@@ -1,4 +1,4 @@
-// Recipe 3: Add form bookings to Google Calendar
+// Template 3: Add form bookings to Google Calendar
 // Run setupBookings once. Each new booking becomes an event in your calendar.
 // The names below must match your form's questions exactly.
 const BOOKING_NAME = 'Name';

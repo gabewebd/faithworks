@@ -1,7 +1,7 @@
 <article class="article">
   <header class="article__head wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">Resources</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
-    <h1 data-cms-bind="title">Google Sheets Automation: 4 Apps Script Recipes You Can Paste and Run</h1>
+    <h1 data-cms-bind="title">Google Sheets Automation: 4 Apps Script Templates You Can Paste and Run</h1>
     <p class="article__lead" data-cms-bind="summary">Get an email when a form comes in, number invoices automatically, turn form bookings into calendar events and get reminded before things are due. Four tested scripts, each with paste, run and allow steps. No coding needed.</p>
     <p class="article__meta" data-cms-component="article-meta"></p>
   </header>
@@ -9,22 +9,22 @@
   <div class="article__body">
 <p>Every small business has a spreadsheet doing a job it was never designed for. Bookings, invoices, leads, due dates. And someone copying things out of it by hand every day: checking for new form responses, typing the next invoice number, adding bookings to the calendar one by one.</p>
 <p>Google Sheets can do those jobs itself. It comes with a free tool called <strong>Apps Script</strong> that runs small programs on your sheet, even when your computer is off. You don’t need to write them. You need to paste one in, click Run once and allow it to work.</p>
-<p>The internet is full of Apps Script examples, and plenty of them don’t run: a missing setup step, a function name that clashes, a trigger that can’t send email. Every recipe below was pasted into a fresh sheet and tested end to end before it went here, and the screenshots come from that test. We’ll use a made-up café, Little Kettle, which takes class bookings through a Google Form and sends invoices for catering.</p>
+<p>The internet is full of Apps Script examples, and plenty of them don’t run: a missing setup step, a function name that clashes, a trigger that can’t send email. Every template below was pasted into a fresh sheet and tested end to end before it went here, and the screenshots come from that test. We’ll use a made-up café, Little Kettle, which takes class bookings through a Google Form and sends invoices for catering.</p>
 
-<h2 id="how-it-works">How every recipe works: paste, run, allow</h2>
-<p>Each recipe has two parts. A <strong>setup</strong> function you run once, and the part that does the work. Setup tells Google when to run it: when a form comes in, when you edit the sheet or every morning. That “when” is called a <strong>trigger</strong>.</p>
+<h2 id="how-it-works">How every template works: paste, run, allow</h2>
+<p>Each template has two parts. A <strong>setup</strong> function you run once, and the part that does the work. Setup tells Google when to run it: when a form comes in, when you edit the sheet or every morning. That “when” is called a <strong>trigger</strong>.</p>
 <figure class="gs-shot gs-shot--narrow">
 <img src="/assets/images/resources/google-sheets-automation-apps-script-recipes/extensions-apps-script-menu.png" alt="Google Sheets with the Extensions menu open, showing Add-ons, Macros, Apps Script, AppSheet and Data Studio. The pointer is on Apps Script." width="760" height="200" loading="lazy" decoding="async">
-<figcaption class="small">Every recipe starts here: <strong>Extensions</strong>, then <strong>Apps Script</strong>.</figcaption>
+<figcaption class="small">Every template starts here: <strong>Extensions</strong>, then <strong>Apps Script</strong>.</figcaption>
 </figure>
 <ol class="gs-steps">
 <li><strong>Open your sheet</strong> and click <strong>Extensions</strong>, then <strong>Apps Script</strong>. A code editor opens in a new tab, attached to this sheet.</li>
-<li><strong>Delete what’s there</strong> (an empty <code>myFunction</code>) and paste the recipe. Click the code box in this article once to select all of it.</li>
+<li><strong>Delete what’s there</strong> (an empty <code>myFunction</code>) and paste the template. Click the code box in this article once to select all of it.</li>
 <li><strong>Save</strong> with <kbd>Ctrl</kbd> + <kbd>S</kbd> (<kbd>Cmd</kbd> + <kbd>S</kbd> on a Mac) or the disk icon.</li>
 <li><strong>Pick the setup function</strong> from the drop-down menu next to <strong>Debug</strong> in the toolbar, for example <code>setupFormEmail</code>.</li>
 <li><strong>Click Run.</strong></li>
 <li><strong>Allow access.</strong> The first time, Google asks you to review permissions. Pick your account. You’ll see “Google hasn’t verified this app.” Click <strong>Advanced</strong>, then <strong>Go to Untitled project (unsafe)</strong>, then <strong>Allow</strong>.</li>
-<li><strong>Look for “Execution completed”</strong> in the log at the bottom. That’s it. The recipe now runs by itself.</li>
+<li><strong>Look for “Execution completed”</strong> in the log at the bottom. That’s it. The template now runs by itself.</li>
 </ol>
 <figure class="gs-shot gs-shot--narrow">
 <img src="/assets/images/resources/google-sheets-automation-apps-script-recipes/authorization-required.png" alt="An Apps Script dialog titled Authorization required, with Cancel and Review permissions buttons." width="448" height="200" loading="lazy" decoding="async">
@@ -32,14 +32,14 @@
 </figure>
 <p>On a Google Workspace account, the “unverified” warning may not appear. You go straight from choosing your account to <strong>Allow</strong>.</p>
 <figure class="gs-shot">
-<img src="/assets/images/resources/google-sheets-automation-apps-script-recipes/editor-execution-completed.png" alt="The Apps Script editor with Recipe 1 pasted into Code.gs, setupFormEmail picked in the drop-down next to Debug, and the execution log showing Execution started and Execution completed." width="1100" height="560" loading="lazy" decoding="async">
-<figcaption class="small">Recipe 1 pasted, <code>setupFormEmail</code> picked next to Debug, and the log showing “Execution completed.”</figcaption>
+<img src="/assets/images/resources/google-sheets-automation-apps-script-recipes/editor-execution-completed.png" alt="The Apps Script editor with Template 1 pasted into Code.gs, setupFormEmail picked in the drop-down next to Debug, and the execution log showing Execution started and Execution completed." width="1100" height="560" loading="lazy" decoding="async">
+<figcaption class="small">Template 1 pasted, <code>setupFormEmail</code> picked next to Debug, and the log showing “Execution completed.”</figcaption>
 </figure>
-<p>That “unsafe” warning sounds alarming, so here’s what it means. Google shows it for any script it hasn’t reviewed, and it doesn’t review scripts people write for their own sheets. The script runs as you, inside your account, and the permissions screen lists exactly what it can do, like “send email as you” or “see and edit your calendars.” Read that list. If it asks for something the recipe shouldn’t need, stop. Only allow scripts you got from a source you trust, or that you’ve asked AI to explain line by line.</p>
-<p>Want to use more than one recipe in the same sheet? Click the <strong>+</strong> next to Files, choose <strong>Script</strong>, and paste each recipe into its own file. They’re written with different names so they don’t clash.</p>
+<p>That “unsafe” warning sounds alarming, so here’s what it means. Google shows it for any script it hasn’t reviewed, and it doesn’t review scripts people write for their own sheets. The script runs as you, inside your account, and the permissions screen lists exactly what it can do, like “send email as you” or “see and edit your calendars.” Read that list. If it asks for something the template shouldn’t need, stop. Only allow scripts you got from a source you trust, or that you’ve asked AI to explain line by line.</p>
+<p>Want to use more than one template in the same sheet? Click the <strong>+</strong> next to Files, choose <strong>Script</strong>, and paste each template into its own file. They’re written with different names so they don’t clash.</p>
 
 <h2 id="email-on-form">1. Email me when a form comes in</h2>
-<p>Google Forms can email you a bare “you have a new response,” but you still have to open it to see what it says. This recipe sends the actual answers, so you can reply to a lead from your phone.</p>
+<p>Google Forms can email you a bare “you have a new response,” but you still have to open it to see what it says. This template sends the actual answers, so you can reply to a lead from your phone.</p>
 <p class="gs-need"><strong>You need:</strong> a Google Form linked to this sheet. In the form, open the <strong>Responses</strong> tab and click <strong>Link to Sheets</strong>, then open Apps Script from that sheet.</p>
 {{code:1-email-on-form.gs}}
 <p><strong>Run:</strong> <code>setupFormEmail</code>. <strong>Test it:</strong> submit your form once. The email arrives within a minute, with every question and answer in the order of your columns.</p>
@@ -50,7 +50,7 @@
 <p><strong>Change it:</strong> to send it to someone else, put their address between the quotes on the <code>FORM_EMAIL_TO</code> line, like <code>'bookings@yourcafe.com'</code>. Use commas for more than one person.</p>
 
 <h2 id="invoice-numbers">2. Number invoices automatically</h2>
-<p>Skipped and doubled invoice numbers cause real headaches at tax time. This recipe gives each new invoice the next number in order, the moment you type the client’s name.</p>
+<p>Skipped and doubled invoice numbers cause real headaches at tax time. This template gives each new invoice the next number in order, the moment you type the client’s name.</p>
 <p class="gs-need"><strong>You need:</strong> a tab called <strong>Invoices</strong> with these titles in row 1: <strong>Invoice no.</strong> (column A), <strong>Date</strong> (B), <strong>Client</strong> (C), then anything you like after that, such as Amount and Status.</p>
 {{code:2-invoice-numbers.gs}}
 <p><strong>Run:</strong> <code>setupInvoiceNumbers</code>. <strong>Test it:</strong> type a client name in column C of an empty row. Column A fills with <code>INV-0001</code> and column B with today’s date. The next row gets <code>INV-0002</code>.</p>
@@ -61,7 +61,7 @@
 <p><strong>Change it:</strong> already have invoices? It carries on from your highest number, so <code>INV-0147</code> is followed by <code>INV-0148</code>. Change <code>INV-</code> to your own prefix, like <code>LK-2027-</code>. One rule: never delete an invoice row. Mark it “Void” instead, so every number stays accounted for.</p>
 
 <h2 id="bookings-calendar">3. Add form bookings to Google Calendar</h2>
-<p>If people book a class, a call or an appointment through a Google Form, this recipe puts each booking straight into your calendar, with the person’s name and email in the event.</p>
+<p>If people book a class, a call or an appointment through a Google Form, this template puts each booking straight into your calendar, with the person’s name and email in the event.</p>
 <p class="gs-need"><strong>You need:</strong> a form linked to this sheet with three questions: <strong>Name</strong>, <strong>Email</strong>, and a <strong>Date</strong> question titled <strong>Date and time</strong>. On the date question, click the three dots and turn on <strong>Include time</strong>.</p>
 {{code:3-bookings-to-calendar.gs}}
 <p><strong>Run:</strong> <code>setupBookings</code>. <strong>Test it:</strong> book a slot through your form. Open Google Calendar and it’s there, an hour long, titled “Booking: ” and the person’s name.</p>
@@ -72,7 +72,7 @@
 <p><strong>Change it:</strong> if your questions have other titles, copy them exactly onto the first three lines. If your form collects email addresses automatically, the column is called <code>Email Address</code>. Change <code>60</code> to the length of your sessions. Set <code>BOOKING_INVITE_GUEST</code> to <code>true</code> and the guest gets a calendar invite too. Check the sheet’s time zone under <strong>File</strong>, then <strong>Settings</strong>, so 3pm means 3pm where you are.</p>
 
 <h2 id="due-reminders">4. Remind me when a due date gets close</h2>
-<p>Bills, renewals, deliverables, follow-ups. This recipe checks your list every morning and sends you one email with everything due in the next three days, plus anything overdue. Mark something “Done” and it stops appearing.</p>
+<p>Bills, renewals, deliverables, follow-ups. This template checks your list every morning and sends you one email with everything due in the next three days, plus anything overdue. Mark something “Done” and it stops appearing.</p>
 <p class="gs-need"><strong>You need:</strong> a tab called <strong>Tasks</strong> with <strong>Task</strong>, <strong>Due date</strong> and <strong>Status</strong> in row 1. Other columns are fine; the order doesn’t matter. Due dates must be real dates (they line up to the right of the cell), not text.</p>
 {{code:4-due-date-reminders.gs}}
 <p><strong>Run:</strong> <code>setupReminders</code>. It sends the first email straight away, so you can check it works. After that it arrives every morning between 8 and 9am. If nothing is due, it doesn’t email you at all.</p>
@@ -88,12 +88,12 @@
 
 <div class="getlist" id="get-the-pack">
 <div class="getlist__top">
-<h3 class="getlist__title">Get the full recipe pack</h3>
-<p class="getlist__lead">All eight tested recipes as a printable PDF, including a thank-you email to everyone who fills in your form, a “last updated” stamp, an archive button for finished rows and a weekly backup of your sheet.</p>
-<ul class="getlist__inside"><li>8 tested recipes</li><li>Sheet setup for each</li><li>Error fixes</li><li>AI prompt to adapt them</li></ul>
+<h3 class="getlist__title">Get the full template pack</h3>
+<p class="getlist__lead">All eight tested templates as a printable PDF, including a thank-you email to everyone who fills in your form, a “last updated” stamp, an archive button for finished rows and a weekly backup of your sheet.</p>
+<ul class="getlist__inside"><li>8 tested templates</li><li>Sheet setup for each</li><li>Error fixes</li><li>AI prompt to adapt them</li></ul>
 </div>
 <div class="getlist__panel">
-<iframe class="getlist__form" src="https://api.leadconnectorhq.com/widget/form/6tevJJiALsUG7VexbHDT?resource_id=google-sheets-automation-pack" title="Get the Google Sheets recipe pack" loading="eager" width="100%" height="146"></iframe>
+<iframe class="getlist__form" src="https://api.leadconnectorhq.com/widget/form/6tevJJiALsUG7VexbHDT?resource_id=google-sheets-automation-pack" title="Get the Google Sheets template pack" loading="eager" width="100%" height="146"></iframe>
 </div>
 <p class="getlist__foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Free. No card required.</span></p>
 </div>
@@ -105,7 +105,7 @@
 <thead><tr><th scope="col">What you see</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
 <tbody>
 <tr><th scope="row">TypeError: Cannot read properties of undefined (reading 'range')</th><td>You ran the working function instead of setup. It only works when a real form or edit triggers it.</td><td>Pick the function that starts with <code>setup</code> and run that instead.</td></tr>
-<tr><th scope="row">No column called "…"</th><td>A column title in the recipe doesn’t match your sheet.</td><td>Copy the title from row 1 exactly, including capitals and spaces.</td></tr>
+<tr><th scope="row">No column called "…"</th><td>A column title in the template doesn’t match your sheet.</td><td>Copy the title from row 1 exactly, including capitals and spaces.</td></tr>
 <tr><th scope="row">Authorization is required to perform that action.</th><td>The script needs a permission it doesn’t have yet.</td><td>Run the setup function again and allow access.</td></tr>
 <tr><th scope="row">Service invoked too many times for one day: email.</th><td>You’ve hit Google’s daily email limit.</td><td>It resets after 24 hours. Send fewer emails, or use a Google Workspace account.</td></tr>
 <tr><th scope="row">Nothing happens, no error</th><td>The trigger isn’t set up, or it’s on a different sheet.</td><td>Click the clock icon (<strong>Triggers</strong>) on the left of the editor. Check <strong>Executions</strong> for failed runs.</td></tr>
@@ -114,13 +114,13 @@
 </div>
 <figure class="gs-shot">
 <img src="/assets/images/resources/google-sheets-automation-apps-script-recipes/triggers-page.png" alt="The Apps Script Triggers page listing four triggers: addBookingToCalendar and emailNewResponse on form submit, numberNewInvoices on edit, and sendDueReminders time-based." width="1516" height="244" loading="lazy" decoding="async">
-<figcaption class="small">The <strong>Triggers</strong> page after running all four setups: one row per recipe.</figcaption>
+<figcaption class="small">The <strong>Triggers</strong> page after running all four setups: one row per template.</figcaption>
 </figure>
-<p>To turn a recipe off, open <strong>Triggers</strong>, click the three dots on its row and delete the trigger. Deleting the code alone isn’t enough: the trigger keeps trying to run it and fails.</p>
+<p>To turn a template off, open <strong>Triggers</strong>, click the three dots on its row and delete the trigger. Deleting the code alone isn’t enough: the trigger keeps trying to run it and fails.</p>
 
-<h2 id="adapt-with-ai">Change a recipe with AI</h2>
-<p>Want the booking email to include the phone number, or reminders sent to a teammate instead? ChatGPT, Claude and Gemini are good at small changes to code like this, as long as you give them the whole picture. Paste the recipe, then this:</p>
-<div class="gs-copy" aria-label="Prompt to change an Apps Script recipe">
+<h2 id="adapt-with-ai">Change a template with AI</h2>
+<p>Want the booking email to include the phone number, or reminders sent to a teammate instead? ChatGPT, Claude and Gemini are good at small changes to code like this, as long as you give them the whole picture. Paste the template, then this:</p>
+<div class="gs-copy" aria-label="Prompt to change an Apps Script template">
 <p>This is a Google Apps Script for a Google Sheet. I don’t write code myself. Change it so that [describe the change]. My sheet’s columns in row 1 are: [list them]. Give me the complete updated script so I can replace all of it, keep the setup function, and tell me if I need to run setup again or allow new permissions.</p>
 </div>
 <p>If it fails, paste the exact error back with “This happened when I ran it.” Asking for the complete script, not just the changed lines, saves you from pasting a fix into the wrong place. Our guide to <a href="/resources/troubleshoot-tech-problems-like-a-developer/">troubleshooting tech problems</a> covers that loop in detail.</p>
@@ -128,7 +128,7 @@
 <h2 id="limits">Limits worth knowing</h2>
 <ul>
 <li><strong>Email:</strong> a free Gmail account can email up to 100 recipients a day from scripts. Google Workspace accounts can reach 1,500.</li>
-<li><strong>Triggers:</strong> each script can have up to 20 triggers per person, and triggers on a free account can run for 90 minutes a day in total. These recipes take a second or two each.</li>
+<li><strong>Triggers:</strong> each script can have up to 20 triggers per person, and triggers on a free account can run for 90 minutes a day in total. These templates take a second or two each.</li>
 <li><strong>Who it runs as:</strong> a trigger runs as the person who set it up. If that person loses access to the sheet or leaves the business, it stops. Set them up from an account the business owns.</li>
 <li><strong>Who can see it:</strong> anyone with edit access to the sheet can open Apps Script and read or change the code.</li>
 </ul>
@@ -143,7 +143,7 @@
 <h3>Is it safe to allow access?</h3>
 <p>For a script you understand, yes. It can only do what the permission screen lists, and only inside your own account. Never allow a script someone sends you that you can’t explain, or that asks for far more than its job needs.</p>
 
-<p>Start with the recipe that saves you the most copying. Once one is running, you’ll start noticing every other task a spreadsheet could be doing for you. For more automation ideas that don’t need code at all, see our list of <a href="/resources/business-processes-to-automate-without-a-developer/">business processes you can automate without code</a>.</p>
+<p>Start with the template that saves you the most copying. Once one is running, you’ll start noticing every other task a spreadsheet could be doing for you. For more automation ideas that don’t need code at all, see our list of <a href="/resources/business-processes-to-automate-without-a-developer/">business processes you can automate without code</a>.</p>
 
 <p class="sources"><strong>Sources:</strong> Google for Developers, <a href="https://developers.google.com/apps-script/guides/triggers/installable" target="_blank" rel="noopener">Installable triggers</a>, <a href="https://developers.google.com/apps-script/guides/triggers" target="_blank" rel="noopener">Simple triggers</a> and <a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener">Quotas for Google services</a>.</p>
 

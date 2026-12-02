@@ -1,4 +1,4 @@
-// Recipe 6: Stamp the date and time whenever a row changes
+// Template 6: Stamp the date and time whenever a row changes
 // Run setupLastUpdated once. Edit any row and its "Last updated" cell shows when.
 const STAMP_SHEET = 'Tasks';           // the tab's name
 const STAMP_COLUMN = 'Last updated';   // column title in row 1

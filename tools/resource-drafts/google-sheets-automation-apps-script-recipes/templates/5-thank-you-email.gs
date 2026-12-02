@@ -1,4 +1,4 @@
-// Recipe 5: Send a thank-you email to everyone who fills in the form
+// Template 5: Send a thank-you email to everyone who fills in the form
 // Run setupThankYou once. Each person gets your message a few seconds after they submit.
 const THANKS_NAME = 'Name';    // question titles, copied exactly
 const THANKS_EMAIL = 'Email';

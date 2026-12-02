@@ -1,4 +1,4 @@
-// Recipe 7: Move finished rows to an Archive tab with one click
+// Template 7: Move finished rows to an Archive tab with one click
 // Save, then reload the sheet. A new "Automations" menu appears next to Help.
 // The first time you click it, Google asks you to allow access.
 const ARCHIVE_FROM = 'Tasks';

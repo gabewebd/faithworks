@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const src = readFileSync(join(here, "body.src.html"), "utf8");
 const out = src.replace(/\{\{code:([^}]+)\}\}/g, (_, f) => {
-  const code = readFileSync(join(here, "recipes", f), "utf8").replace(/\r\n/g, "\n").trimEnd();
+  const code = readFileSync(join(here, "templates", f), "utf8").replace(/\r\n/g, "\n").trimEnd();
   return `<pre class="gs-code" aria-label="Apps Script code"><code>${esc(code)}</code></pre>`;
 });
 writeFileSync(join(here, "body.html"), out);

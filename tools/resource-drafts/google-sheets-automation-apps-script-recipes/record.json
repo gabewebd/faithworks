@@ -1,11 +1,11 @@
 {
-  "slug": "google-sheets-automation-apps-script-recipes",
-  "title": "Google Sheets Automation: 4 Apps Script Recipes You Can Paste and Run",
+  "slug": "google-sheets-automation-apps-script-templates",
+  "title": "Google Sheets Automation: 4 Apps Script Templates You Can Paste and Run",
   "summary": "Get an email when a form comes in, number invoices automatically, turn form bookings into calendar events and get reminded before things are due. Four tested scripts, each with paste, run and allow steps. No coding needed.",
   "seo_title": "Google Sheets Automation: 4 Apps Script Examples to Paste",
   "meta_description": "Four tested Google Apps Script examples for Sheets: form emails, invoice numbers, bookings to Google Calendar and due-date reminders. Paste, run, allow.",
   "category": "Tutorials",
-  "resource_type": "guide",
+  "resource_type": "template",
   "tags": [
     "ai"
   ],
@@ -13,7 +13,7 @@
   "read_time": "13 min read",
   "publish_date": "2026-12-02",
   "featured": false,
-  "cover_image_url": "/assets/images/resources/google-sheets-automation-apps-script-recipes.png",
+  "cover_image_url": "/assets/images/resources/google-sheets-automation-apps-script-recipes.png?v=66d131f",
   "cover_image_alt": "Google Forms, Google Sheets, Apps Script, Gmail and Google Calendar logos on white tiles above the line Paste it. Run it. Your sheet does the rest.",
   "doc_version": 2,
   "page_layout": "site",

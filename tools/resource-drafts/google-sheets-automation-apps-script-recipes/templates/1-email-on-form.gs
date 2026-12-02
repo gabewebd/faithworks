@@ -1,4 +1,4 @@
-// Recipe 1: Email me when a form comes in
+// Template 1: Email me when a form comes in
 // Run setupFormEmail once. After that, every new form response is emailed to you.
 const FORM_EMAIL_TO = ''; // leave empty to use your own Google address
 

@@ -1,4 +1,4 @@
-// Recipe 8: Back up the whole spreadsheet every week
+// Template 8: Back up the whole spreadsheet every week
 // Run setupBackup once. Every Monday morning a dated copy is saved to a
 // "Sheet backups" folder in your Google Drive. It also makes one right away.
 const BACKUP_FOLDER = 'Sheet backups';
