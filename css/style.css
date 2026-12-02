@@ -2032,17 +2032,20 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   /* blooms simplify to one radial field on small screens, held to the top of the hero (p.29) */
   .hero::before { background: radial-gradient(130% 400px at 100% -40px, rgb(239 172 186 / 0.56), rgb(239 172 186 / 0.18) 55%, rgb(239 172 186 / 0) 100%); }
   .hero__actions .btn { width: 100%; }
-  /* the node web turns on its side (js/main.js §10): the six AI tools in a row on top, the chat in
-     the middle as on desktop, the four work apps in a row below. The dot field and the line fades
-     run top to bottom to match. */
-  .hweb { --dot: 36px; height: 470px; margin-top: 8px; }
-  .hweb::before { -webkit-mask: radial-gradient(ellipse 60% 46% at 50% 50%, #000 25%, transparent 80%); mask: radial-gradient(ellipse 60% 46% at 50% 50%, #000 25%, transparent 80%); }
-  .hero__wires--stacked { -webkit-mask: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); }
-  .hweb__hub.hchat { --chat-w: min(300px, calc(100vw - 56px)); gap: 10px; padding: 14px; border-radius: 24px; font-size: 12.5px;
-    box-shadow: 0 0 0 8px rgb(255 255 255 / 0.72), 0 0 0 9px rgb(239 172 186 / 0.6), 0 0 18px 8px rgb(239 172 186 / 0.22), 0 18px 36px -20px rgb(26 26 26 / 0.3); }
-  .hchat__you, .hchat__bubble { padding: 9px 12px; }
-  .hchat__avatar { width: 28px; height: 28px; }
-  .hchat__send { width: 28px; height: 28px; }
+  /* the node web stays side by side as on desktop (AI tools left, chat in the middle, work apps
+     right), scaled down: small logo dots with thin rings and a compact chat */
+  .hweb { --dot: 20px; height: 240px; margin-top: 8px; }
+  .hweb__dot { box-shadow: inset 0 0 0 1px rgb(26 26 26 / 0.07), 0 0 0 3px rgb(255 255 255 / 0.72), 0 0 0 4px rgb(var(--glow) / var(--edge-a)), 0 0 8px 3px rgb(var(--glow) / var(--glow-a)), 0 8px 14px -9px rgb(26 26 26 / 0.3); }
+  .hweb__dot img { width: 54%; height: 54%; }
+  .hweb__hub.hchat { --chat-w: 128px; gap: 6px; padding: 9px; border-radius: 16px; font-size: 9px; line-height: 1.3;
+    box-shadow: 0 0 0 5px rgb(255 255 255 / 0.72), 0 0 0 6px rgb(239 172 186 / 0.6), 0 0 12px 5px rgb(239 172 186 / 0.22), 0 12px 24px -14px rgb(26 26 26 / 0.3); }
+  .hchat__you, .hchat__bubble { max-width: 94%; padding: 5px 7px; }
+  .hchat__you { border-radius: 9px 9px 3px 9px; }
+  .hchat__bubble { border-radius: 9px 9px 9px 3px; }
+  .hchat__ai { gap: 5px; }
+  .hchat__avatar { width: 16px; height: 16px; }
+  .hchat__input { gap: 4px; margin-top: 0; padding: 3px 3px 3px 7px; }
+  .hchat__send { width: 16px; height: 16px; background-size: 9px; }
   .flow__tabs button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 64px; padding: 12px; font-size: 14px; line-height: 1.25; }
   .flow__tab-icon { width: 32px; height: 32px; border-radius: 9px; }
   .flow__tab-icon svg { width: 17px; height: 17px; }

@@ -832,39 +832,13 @@ window.__fwMainLoaded = true;
       var z = pts[pts.length - 1];
       return d + "L" + f(z[0]) + " " + f(z[1]);
     };
-    // Phones: the same web turned on its side. The AI tools sit in a row along the top, their lines
-    // drop and merge into a junction above the chat; from a junction below it the lines fan out to
-    // the work apps in a row along the bottom. Same tones, weights and travelling signal.
-    var stackWeb = window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
-    var drawStacked = function (W, H, line, place) {
-      var hubH = hub.offsetHeight, cx = W / 2;
-      var top = H / 2 - hubH / 2, bottom = H / 2 + hubH / 2;
-      var pad = Math.max(38, W * 0.1);
-      var row = function (count, i) { return pad + (W - 2 * pad) * (count < 2 ? 0.5 : i / (count - 1)); };
-      var ty = 30, by = H - 30;
-      var jy = top - 34, sy = bottom + 34;
-      var busT = (ty + jy) / 2 + 4, busB = (by + sy) / 2 - 4;
-      ["a", "b", "c", "d", "e", "f"].forEach(function (key, i) {
-        var x = row(6, i);
-        var tone = line([[x, 0], [x, busT], [cx, busT], [cx, jy]], true);
-        place(key, [x, ty], tone);
-      });
-      line([[cx, jy], [cx, top - 12]], true);
-      line([[cx, bottom + 12], [cx, sy]], false);
-      ["g", "h", "i", "j"].forEach(function (key, i) {
-        var x = row(4, i);
-        var tone = line([[cx, sy], [cx, busB], [x, busB], [x, H]], false);
-        place(key, [x, by], tone);
-      });
-      return [[cx, jy], [cx, sy]];
-    };
     var drawWires = function () {
       var W = web.clientWidth, H = web.clientHeight;
       if (!W) return;
-      var stacked = !!(stackWeb && stackWeb.matches);
-      svg.setAttribute("class", "hero__wires" + (stacked ? " hero__wires--stacked" : ""));
       var hubW = hub.offsetWidth, cy = H / 2;
-      var reach = Math.max(28, Math.min(84, W * 0.05));
+      // phones: the two tools on the middle branch spread apart so the small dots never touch
+      var PHONE_X = { c: 0.3, d: 0.73 };
+      var reach = Math.max(W < 640 ? 10 : 28, Math.min(84, W * 0.05)); // phones: junctions sit close to the chat, leaving room for the logos
       var jx = W / 2 - hubW / 2 - 14 - reach, sx = W / 2 + hubW / 2 + 14 + reach;
       var L = function (pt) { return pt === "J" ? [jx, cy] : [pt[0] * jx, pt[1] * H]; };
       var R = function (pt) { return pt === "S" ? [sx, cy] : [sx + pt[0] * (W - sx), pt[1] * H]; };
@@ -894,28 +868,22 @@ window.__fwMainLoaded = true;
         dot.style.setProperty("--glow-a", ink ? "0.08" : "0.22");
         dot.style.setProperty("--edge-a", ink ? "0.16" : "0.6");
       };
-      var joints = [[jx, cy], [sx, cy]];
-      if (stacked) {
-        joints = drawStacked(W, H, line, place);
-      } else {
-        LEFT.forEach(function (b) {
-          var tone = line(b.pts.map(L), true);
-          b.nodes.forEach(function (nd) { place(nd[0], L([nd[1], nd[2]]), tone); });
-        });
-        line([[jx, cy], [W / 2 - hubW / 2 - 12, cy]], true);
-        line([[W / 2 + hubW / 2 + 12, cy], [sx, cy]], false);
-        RIGHT.forEach(function (b) {
-          var tone = line(b.pts.map(R), false);
-          b.nodes.forEach(function (nd) { place(nd[0], R([nd[1], nd[2]]), tone); });
-        });
-      }
+      LEFT.forEach(function (b) {
+        var tone = line(b.pts.map(L), true);
+        b.nodes.forEach(function (nd) { place(nd[0], L([W < 640 && PHONE_X[nd[0]] || nd[1], nd[2]]), tone); });
+      });
+      line([[jx, cy], [W / 2 - hubW / 2 - 12, cy]], true);
+      line([[W / 2 + hubW / 2 + 12, cy], [sx, cy]], false);
+      RIGHT.forEach(function (b) {
+        var tone = line(b.pts.map(R), false);
+        b.nodes.forEach(function (nd) { place(nd[0], R([nd[1], nd[2]]), tone); });
+      });
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       svg.appendChild(defs);
       paths.forEach(function (p) { svg.appendChild(p); });
-      joints.forEach(function (p) {
-        svg.appendChild(el("circle", { class: "hweb__junction", cx: p[0], cy: p[1], r: 6, fill: "rgb(26 26 26)" }));
-      });
+      svg.appendChild(el("circle", { class: "hweb__junction", cx: jx, cy: cy, r: 6, fill: "rgb(26 26 26)" }));
+      svg.appendChild(el("circle", { class: "hweb__junction", cx: sx, cy: cy, r: 6, fill: "rgb(26 26 26)" }));
     };
     var queued = 0;
     var redraw = function () { if (!queued) queued = requestAnimationFrame(function () { queued = 0; drawWires(); }); };
