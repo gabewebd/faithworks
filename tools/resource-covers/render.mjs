@@ -48,8 +48,9 @@ const SCENES = {
   errors: "ai-errors-and-hallucinations-in-business",
   fixit: "troubleshoot-tech-problems-like-a-developer",
   webterms: "what-is-an-api-web-terms-explained",
+  webterms2: "what-is-an-api-web-terms-explained-v2",
   sheets: "google-sheets-automation-apps-script-recipes",
-  vibe: "vibe-coding-for-beginners-debug-with-ai",
+  vibe: "vibe-coding-small-business-tools",
 };
 const only = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 for (const k of Object.keys(SCENES)) if (only.length && !only.includes(k)) delete SCENES[k];

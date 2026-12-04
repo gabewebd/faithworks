@@ -1,0 +1,71 @@
+.article__body [id] { scroll-margin-top: calc(var(--header-h, 72px) + 24px); }
+.cta__row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.sources { margin-top: 32px; font-size: 14px; line-height: 1.5; }
+.article__body code { padding: 1px 6px; border-radius: 6px; background: var(--stone-2); font-size: 0.88em; overflow-wrap: anywhere; }
+.article__body kbd { display: inline-block; min-width: 1.6em; padding: 1px 7px; border-radius: 6px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line), 0 1px 0 var(--line); font-family: inherit; font-size: 0.86em; font-weight: 600; line-height: 1.5; text-align: center; white-space: nowrap; color: var(--ink); }
+.article__body .table-scroll { margin-bottom: 20px; }
+
+/* Copyable request / template */
+.vc-copy { margin: 18px 0 22px; padding: 18px 20px; border-radius: 18px; background: var(--stone-2); font-size: 15px; line-height: 1.5; cursor: copy; -webkit-user-select: all; user-select: all; }
+.article__body .vc-copy p { margin: 0 0 6px; }
+.article__body .vc-copy p:last-child { margin-bottom: 0; }
+
+/* The debugging loop */
+.vc-loop { margin: 22px 0 28px; }
+.vc-loop__list { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0 0 34px; list-style: none; }
+.vc-loop__list::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 8px; height: 18px; border: 1px solid rgb(26 26 26 / 0.3); border-top: 0; border-radius: 0 0 14px 14px; }
+.vc-loop__list::before { content: "next problem"; position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); padding: 0 8px; background: var(--paper); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; z-index: 1; }
+.vc-loop__step { position: relative; margin: 0; padding: 16px 14px 14px; border-radius: 18px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.vc-loop__step--save { background: var(--yellow-pastel); box-shadow: none; }
+.vc-loop__step:not(:last-child)::after { content: ""; position: absolute; top: 30px; right: -21px; width: 20px; height: 1px; background: var(--ink); opacity: 0.3; }
+.vc-loop__step:not(:last-child)::before { content: ""; position: absolute; top: 27px; right: -25px; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); z-index: 1; }
+.vc-loop__n { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 10px; border-radius: 50%; background: var(--pink); font-size: 14px; font-weight: 700; }
+.vc-loop__step--save .vc-loop__n { background: var(--yellow); }
+.article__body .vc-loop__name { margin: 0 0 4px; font-family: var(--font-display); font-size: 16px; font-weight: 600; line-height: 1.25; }
+.article__body .vc-loop__what { margin: 0; font-size: 14px; line-height: 1.4; }
+.vc-loop figcaption { margin-top: 18px; }
+
+/* Screenshots of the tools Claude built */
+.vc-shot img { display: block; width: 100%; height: auto; }
+.vc-shot picture { border: 1px solid var(--line); border-radius: 18px; }
+.vc-shot figcaption { color: var(--ink); }
+.vc-shot--phone { max-width: 340px; }
+.vc-shot--tablet { max-width: 520px; }
+
+/* Tools at a glance */
+.vc-glance { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.vc-glance th, .vc-glance td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--ink); }
+.vc-glance thead th { background: var(--stone-2); border-bottom: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.vc-glance thead th:first-child { border-radius: 10px 0 0 10px; }
+.vc-glance thead th:last-child { border-radius: 0 10px 10px 0; }
+.vc-glance tbody th { width: 30%; font-weight: 600; }
+.vc-glance tbody th a { color: var(--ink); }
+
+/* "Test it" label */
+.article__body .vc-label { margin: 22px 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Hosting options */
+.vc-hosts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 18px 0 22px; }
+.vc-host { padding: 18px 20px; border-radius: 18px; background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.vc-host:first-child { background: var(--pink-tint); box-shadow: none; }
+.article__body .vc-host__title { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+.article__body .vc-host p { margin: 0; font-size: 15px; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .vc-loop__list { grid-template-columns: 1fr; gap: 12px; padding: 0; }
+  .vc-loop__list::after, .vc-loop__list::before { display: none; }
+  .vc-loop__step { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .vc-loop__n { grid-row: span 2; margin: 0; }
+  .vc-loop__step:not(:last-child)::after { top: auto; bottom: -12px; right: auto; left: 29px; width: 1px; height: 12px; }
+  .vc-loop__step:not(:last-child)::before { display: none; }
+  .vc-hosts { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .vc-glance thead { display: none; }
+  .vc-glance, .vc-glance tbody, .vc-glance tr, .vc-glance th, .vc-glance td { display: block; width: auto; }
+  .vc-glance tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .vc-glance th, .vc-glance td { padding: 0; border: 0; }
+  .vc-glance tbody th { width: auto; margin-bottom: 6px; }
+}
+@media print { .article__cta, .sources { display: none; } }
+

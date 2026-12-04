@@ -652,7 +652,7 @@ const GRAD = { // [x1, y1, x2, y2] of a linear gradient, or ["r", cx, cy, r] for
   promptpack: ["r", 0, 0, 2100], toolkit: ["r", 1920, 540, 1900, false], business: [0, 0, 1920, 1080], deploy: ["r", 0, 1080, 2100],
   roles: ["r", 0, 1080, 2150], processes: ["r", 0, 540, 2050], opensource: ["r", 960, 0, 1500], leads: ["r", 1920, 1080, 2200, false],
   knowledge: [1920, 0, 0, 0], errors: [0, 1080, 1920, 0], ghkit: ["r", 1920, 0, 2150, false],
-  fixit: [0, 1080, 0, 0], webterms: ["r", 0, 540, 2100],
+  fixit: [0, 1080, 0, 0], webterms: ["r", 0, 540, 2100], webterms2: ["r", 0, 540, 2100],
   sheets: ["r", 1920, 0, 2150], vibe: ["r", 0, 0, 2100, false],
 };
 function simpleBg(name) {
@@ -735,10 +735,12 @@ const SIMPLE = {
     desc: "The line Find where it broke. Then fix it. above a globe, a magnifying glass and a checkmark tile joined by straight lines." },
   webterms: { title: "What Is an API? The Tech Words Behind Your Website", hero: { icon: "globe", fill: "pink" }, lines: ["Seven tech words,", "drawn simply."],
     desc: "The line Domains, DNS and APIs, drawn out simply. above a globe, a key and a workflow tile joined by straight lines." },
+  webterms2: { title: "What Is an API? The Tech Words Behind Your Website", hero: { icon: "globe", fill: "pink" }, lines: ["Seven tech words,", "drawn simply."],
+    desc: "The line Domains, DNS and APIs, drawn out simply. above a globe, a key and a workflow tile joined by straight lines." },
   sheets: { title: "Google Sheets Automation Recipes", hero: { logo: "google-sheets" }, lines: ["Paste it. Run it.", "Your sheet does the rest."],
     desc: "The line Paste it. Run it. Your sheet does the rest. above Google Sheets, a workflow tile and Google Calendar joined by straight lines." },
-  vibe: { title: "Vibe Coding for Beginners", hero: { icon: "chat", fill: "pink" }, lines: ["Describe it. Build it.", "Fix it with AI."],
-    desc: "The line Describe it. Build it. Fix it with AI. above a chat icon, Claude and a globe joined by straight lines." },
+  vibe: { title: "Vibe Coding for Your Business", hero: { icon: "chat", fill: "pink" }, lines: ["Five small tools.", "Built by you, with AI."], strip: ["grok", "claude-color", "chatgpt"],
+    desc: "A chat icon on a white tile beside the line Five small tools. Built by you, with AI., with Grok, Claude and ChatGPT below." },
 };
 /* ---- Layout variety (2026-11-30, user: "have variety", "I still like the connected web thing, just
    execute it better", then "a text would still benefit those, the web ones look messy, make the logos
@@ -828,10 +830,11 @@ LAYOUT.ghkit = ["logos", { tiles: [{ logo: "github" }, { logo: "shadcn" }, { log
   desc: "GitHub, shadcn/ui, Three.js, Remotion and Playwright on large white tiles above the line Skills and tools that level up your AI." }];
 LAYOUT.webterms = ["drawings", { stack: true, items: [{ draw: "domain", label: "Domain" }, { draw: "hosting", label: "Hosting" }, { draw: "dns", label: "DNS" }, { draw: "api", label: "API" }, { draw: "key", label: "API key" }, { draw: "drawer", label: "Env variable" }, { draw: "bell", label: "Webhook" }],
   desc: "A white panel of seven labelled line drawings (shop sign, building, signpost, order counter, key card, locked drawer, doorbell) above the line Seven tech words, drawn simply." }];
+LAYOUT.webterms2 = ["marquee", { items: [{ draw: "domain", label: "Domain" }, { draw: "hosting", label: "Hosting" }, { draw: "dns", label: "DNS" }, { draw: "api", label: "API" }, { draw: "key", label: "API key" }, { draw: "drawer", label: "Env variable" }, { draw: "bell", label: "Webhook" }],
+  desc: "Two rows of labelled line drawings on white tiles, fading out at both edges (shop sign, building, signpost, order counter, key card, locked drawer, doorbell) above the line Seven tech words, drawn simply." }];
 LAYOUT.sheets = ["logos", { tiles: [{ logo: "google-forms-192" }, { logo: "google-sheets" }, { logo: "apps-script" }, { logo: "gmail" }, { logo: "google-calendar" }], s: 210,
   desc: "Google Forms, Google Sheets, Apps Script, Gmail and Google Calendar on large white tiles above the line Paste it. Run it. Your sheet does the rest." }];
-LAYOUT.vibe = ["chain", { tiles: [{ icon: "chat", fill: "pink" }, { logo: "claude-color" }, { icon: "globe", fill: "yellow" }],
-  desc: "The line Describe it. Build it. Fix it with AI. above a chat icon, Claude and a globe joined by straight lines." }];
+// LAYOUT.vibe removed 2026-12-04 (user: style it like the Role Engineering cover) - SIMPLE tile layout
 
 /* ---- Drawings layout (2026-12-01, user: the web-terms cover looked like the previous one) --------
    Tagline left; the article's own line drawings on white tiles in a staggered 4 + 3 cluster right,
@@ -846,6 +849,11 @@ const DRAWINGS = (() => {
     api: `<rect ${W} x="14" y="16" width="92" height="62" rx="8"/><rect ${P} x="28" y="28" width="64" height="38" rx="4"/><rect ${Y} x="8" y="78" width="104" height="12" rx="3"/><rect ${W} x="48" y="56" width="24" height="30" rx="2"/><path ${N} d="M53 64H67M53 70H67M53 76H62M20 90V106M100 90V106"/>`,
     key: `<path ${N} d="M46 8L60 26L74 8"/><rect ${Y} x="30" y="26" width="60" height="84" rx="10"/><rect ${W} x="50" y="34" width="20" height="6" rx="3"/><circle ${W} cx="60" cy="62" r="11"/><path ${N} d="M60 73V98M60 86H68M60 94H66"/>`,
     drawer: `<rect ${W} x="22" y="16" width="76" height="92" rx="8"/><rect ${P} x="30" y="26" width="60" height="34" rx="4"/><rect ${W} x="30" y="68" width="60" height="30" rx="4"/><path ${N} d="M55 39V35A5 5 0 0 1 65 35V39M52 83H68"/><rect ${W} x="52" y="39" width="16" height="13" rx="2"/>`,
+    calc: `<rect ${Y} x="28" y="10" width="64" height="100" rx="10"/><rect ${W} x="38" y="20" width="44" height="22" rx="4"/><path ${N} d="M58 31H74"/><rect ${W} x="38" y="52" width="12" height="12" rx="3"/><rect ${W} x="54" y="52" width="12" height="12" rx="3"/><rect ${W} x="70" y="52" width="12" height="12" rx="3"/><rect ${W} x="38" y="70" width="12" height="12" rx="3"/><rect ${W} x="54" y="70" width="12" height="12" rx="3"/><rect ${W} x="70" y="70" width="12" height="12" rx="3"/><rect ${W} x="38" y="88" width="28" height="12" rx="3"/><rect ${P} x="70" y="88" width="12" height="12" rx="3"/>`,
+    quiz: `<rect ${W} x="16" y="12" width="88" height="96" rx="10"/><path ${N} d="M30 30H74"/><rect ${W} x="28" y="44" width="64" height="16" rx="8"/><rect ${P} x="28" y="66" width="64" height="16" rx="8"/><rect ${W} x="28" y="88" width="64" height="12" rx="6"/><circle ${Y} cx="82" cy="74" r="10"/><path ${N} d="M77 74L81 78L88 70"/>`,
+    menu: `<rect ${W} x="22" y="8" width="76" height="104" rx="8"/><rect ${P} x="22" y="8" width="76" height="22" rx="8"/><path ${N} d="M22 30H98M34 46H66M78 46H86M34 62H62M78 62H86M34 78H68M78 78H86M34 94H58M78 94H86"/>`,
+    checklist: `<rect ${Y} x="20" y="14" width="80" height="98" rx="8"/><rect ${W} x="30" y="26" width="60" height="78" rx="4"/><rect ${W} x="44" y="8" width="32" height="14" rx="4"/><rect ${P} x="38" y="36" width="12" height="12" rx="3"/><path ${N} d="M40 42L43 45L48 39M58 42H80"/><rect ${P} x="38" y="58" width="12" height="12" rx="3"/><path ${N} d="M40 64L43 67L48 61M58 64H80"/><rect ${W} x="38" y="80" width="12" height="12" rx="3"/><path ${N} d="M58 86H76"/>`,
+    invoice: `<path ${W} d="M24 10H96V106L87 100L78 106L69 100L60 106L51 100L42 106L33 100L24 106Z"/><rect ${P} x="34" y="22" width="30" height="12" rx="3"/><path ${N} d="M34 48H86M34 60H78M34 72H82"/><rect ${Y} x="56" y="80" width="30" height="12" rx="3"/>`,
     bell: `<path ${Y} d="M34 82C34 56 42 36 60 36C78 36 86 56 86 82Z"/><circle ${W} cx="60" cy="30" r="6"/><path ${N} d="M26 82H94M22 46L13 40M98 46L107 40M18 64H8M102 64H112"/><circle ${P} cx="60" cy="92" r="7"/>`,
   };
 })();
@@ -855,10 +863,10 @@ function drawingTileUnused(x, y, s, { draw, label }) {
     `<svg x="${dx}" y="${dy}" width="${d}" height="${d}" viewBox="0 0 120 120" overflow="visible">${DRAWINGS[draw]}</svg>` +
     `<text x="${x + s / 2}" y="${y + s - Math.round(s * 0.11)}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="${Math.round(s * 0.12)}" fill="${C.ink}">${esc(label)}</text></g>`;
 }
-function drawingsCover(name, { title, desc, lines, items, stack = false }) {
+function drawingsCover(name, { title, desc, lines, items, stack = false, cols = 4 }) {
   return async () => {
     // One white panel, drawings on an even grid (4 on top, the rest centred below), no per-item tiles
-    const cw = stack ? 200 : 196, ch = stack ? 188 : 206, pad = stack ? 36 : 44, gap = 110, cols = 4, rows = Math.ceil(items.length / cols);
+    const cw = stack ? 200 : 196, ch = stack ? 188 : 206, pad = stack ? 36 : 44, gap = 110, rows = Math.ceil(items.length / cols);
     const pw = cols * cw + 2 * pad, ph = rows * ch + 2 * pad, prx = 40;
     let px, py, t;
     if (stack) {
@@ -884,7 +892,49 @@ function drawingsCover(name, { title, desc, lines, items, stack = false }) {
     return doc(title, desc, await defs(simpleBg(name), POPPINS), layer("title", t.svg) + layer("panel", panel) + layer("drawings", cells));
   };
 }
-const BUILD = { split: splitCover, logos: logosCover, chain: chainCover, drawings: drawingsCover };
+
+/* ---- Marquee drawings (2026-12-01, user: "4 sa taas, 3 sa baba … pafeather yung row sa left and
+   right … full width"). Separate tiles; the centre 4 + 3 are the focus and each row carries on to both
+   edges with more tiles that fade out (a horizontal mask). Tagline on one line underneath. */
+function marqueeCover(name, { title, desc, lines, items, s = 168, g = 40 }) {
+  return async () => {
+    const pitch = s + g, rx = Math.round(s * 0.24), d = Math.round(s * 0.56);
+    const fs = 84, textH = Math.round(fs * 1.5) + Math.round(fs * 0.3), space = 80, rowsH = 2 * s + g;
+    const top = Math.round(540 - (rowsH + space + textH) / 2);
+    const tile = (x, y, it) => `<g><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${rx}" fill="#FFFFFF" filter="url(#tileShadow)"/>` +
+      `<svg x="${x + Math.round((s - d) / 2)}" y="${y + Math.round(s * 0.1)}" width="${d}" height="${d}" viewBox="0 0 120 120" overflow="visible">${DRAWINGS[it.draw]}</svg>` +
+      `<text x="${x + s / 2}" y="${y + s - Math.round(s * 0.12)}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="${Math.round(s * 0.125)}" fill="${C.ink}">${esc(it.label)}</text></g>`;
+    // one row: the given items centred, then the rest of the set repeated outwards until past the edges
+    // one row = the seven drawings as a continuous loop; `first` (index into items) starts the centre group
+    const L = items.length, at = (i) => items[((i % L) + L) % L];
+    // each row fades from the edge of its own centre group: full strength inside, about half at the
+    // neighbouring tile, gone at the image edge
+    const masks = [];
+    const row = (first, n, y) => {
+      const x0 = Math.round(960 - (n * pitch - g) / 2), x1 = x0 + n * pitch - g, out = [], id = `feather${masks.length}`;
+      // only the real drawings in the centre; the rest of the row is empty frosted-glass tiles
+      const glass = [];
+      for (let i = -Math.ceil((x0 + 40) / pitch); x0 + i * pitch < 1960; i++) {
+        const x = x0 + i * pitch;
+        if (i >= 0 && i < n) out.push(tile(x, y, at(first + i)));
+        else glass.push(`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${rx}" fill="#FFFFFF" fill-opacity="0.42" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="2.5" filter="url(#glassShadow)"/>` +
+          `<rect x="${x + 2}" y="${y + 2}" width="${s - 4}" height="${Math.round(s * 0.5)}" rx="${rx - 2}" fill="url(#glassSheen)"/>`);
+      }
+      const st = (x, o) => `<stop offset="${(Math.min(1920, Math.max(0, x)) / 1920).toFixed(4)}" stop-color="#fff" stop-opacity="${o}"/>`;
+      masks.push(`<linearGradient id="${id}Grad" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">` +
+        st(20, 0) + st(x0 - 2 * pitch, 0.35) + st(x0 - g, 1) + st(x1 + g, 1) + st(x1 + 2 * pitch, 0.35) + st(1900, 0) +
+        `</linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="url(#${id}Grad)"/></mask>`);
+      return `<g mask="url(#${id})">${glass.join("")}</g>${out.join("")}`;
+    };
+    const rows = row(0, 4, top) + row(4, 3, top + s + g);
+    const extra = `<filter id="tileShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="${C.ink}" flood-opacity="0.10"/></filter>` +
+      `<filter id="glassShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="${C.ink}" flood-opacity="0.06"/></filter>` +
+      `<linearGradient id="glassSheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>` + masks.join("");
+    const text = headline([lines.join(" ")], 960, top + rowsH + space, "middle", 1400);
+    return doc(title, desc, await defs(simpleBg(name), POPPINS + extra), `<g id="drawings">${rows}</g>\n` + layer("title", text.svg));
+  };
+}
+const BUILD = { split: splitCover, logos: logosCover, chain: chainCover, drawings: drawingsCover, marquee: marqueeCover };
 const SCENES = { ghkit, inbox, ...Object.fromEntries(Object.entries(SIMPLE).map(([k, v]) => {
   const l = LAYOUT[k];
   return [k, l ? BUILD[l[0]](k, { title: v.title, lines: v.lines, ...l[1] }) : simpleCover(k, v)];

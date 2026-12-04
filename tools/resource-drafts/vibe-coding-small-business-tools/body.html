@@ -1,0 +1,217 @@
+<article class="article">
+  <header class="article__head wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">Resources</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
+    <h1 data-cms-bind="title">Vibe Coding for Your Business: 5 Small Tools You Can Build This Week</h1>
+    <p class="article__lead" data-cms-bind="summary">A quote calculator, a package quiz, a menu you update yourself, a team checklist and an invoice maker. Each one comes with a prompt you paste into ChatGPT, Claude or Grok, swap in your details and use the same day. No coding needed.</p>
+    <p class="article__meta" data-cms-component="article-meta"></p>
+  </header>
+  <div class="article__cover wrap" data-cms-component="featured-image"></div>
+  <div class="article__body">
+<p>Every small business answers the same questions over and over. How much for 20 people? Which package should I get? Is the price list still right? Did anyone turn off the oven? Most of those answers could live in a small tool that works while you’re busy with something else.</p>
+<p>Until recently, a tool like that meant hiring someone or learning to code. Now you can describe it to an AI and get a working version in minutes. <strong>Vibe coding</strong> is the name AI researcher Andrej Karpathy gave to building software this way: you say what you want, the AI writes the code, and you test the result.</p>
+<p>Below are five tools that are worth building first. They’re small, they run on one screen, and they solve a real, repeated job. Each comes with a prompt you can copy, fill in with your own details and paste in.</p>
+
+<h2 id="glance">The five tools at a glance</h2>
+<div class="table-scroll">
+<table class="vc-glance">
+<thead><tr><th scope="col">Tool</th><th scope="col">Who uses it</th><th scope="col">What it saves you</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#quote">1. Quote calculator</a></th><td>Customers</td><td>The “how much for…?” back-and-forth before every booking</td></tr>
+<tr><th scope="row"><a href="#quiz">2. Package quiz</a></th><td>Potential clients</td><td>Explaining your packages from scratch to every new inquiry</td></tr>
+<tr><th scope="row"><a href="#menu">3. Menu or price list</a></th><td>Customers</td><td>Reprinting menus or waiting on a web designer for every price change</td></tr>
+<tr><th scope="row"><a href="#checklist">4. Team checklist</a></th><td>Your staff</td><td>Missed steps at opening and closing time</td></tr>
+<tr><th scope="row"><a href="#invoice">5. Invoice maker</a></th><td>You</td><td>Rebuilding the same invoice in a document every time</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="how">How to use these prompts</h2>
+<ol>
+<li><strong>Copy a prompt</strong> by clicking the box once to select it all.</li>
+<li><strong>Swap everything in [square brackets]</strong> for your own business: names, prices, tasks, colours. Leave the rest as it is, and keep the currency in. Leave it out and the AI picks one: our first menu came back in dollars.</li>
+<li><strong>Paste it into Claude, ChatGPT or Grok.</strong> Claude shows the finished tool as a live preview next to the chat. ChatGPT usually hands you a file with a Preview button. In Grok, pick <strong>Build</strong> in the mode menu next to the message box: it builds the tool in its own workspace with a live preview, which takes a few minutes. If you want to see the code itself in ChatGPT or Grok, ask it to “paste the complete HTML file in one code block.” Either way, you can save it as a file called <code>index.html</code> and double-click it to open it in your browser.</li>
+<li><strong>Test it before you share it.</strong> Each tool below has a short list of things to try.</li>
+</ol>
+<p>Every prompt follows the same five parts: <strong>what it’s for</strong>, <strong>who uses it</strong>, <strong>what goes in</strong>, <strong>what comes out</strong> and <strong>the rules</strong>. Once you’ve used two or three, you’ll be able to write the prompt for tool number six yourself. The most important rule is “one single HTML file”: it keeps the whole tool in one file you can save, test and put online without any setup.</p>
+<p>We ran every prompt below in Claude and in ChatGPT’s free plan, exactly as printed, and put each tool through its “Test it” list. Both built all five. We also tried them in Grok’s free Build mode, which built the menu and the quote calculator; there’s a screenshot under “Put it online.” The tool screenshots show Claude’s versions, and the notes say where the AIs differed.</p>
+
+<h2 id="quote">1. A quote calculator customers use themselves</h2>
+<p>For anything priced per person, per hour or per item: catering, events, cleaning, printing, tutoring, photo booths. Customers get a number straight away, and the message that reaches you already has every detail in it.</p>
+<div class="vc-copy" aria-label="Prompt for a quote calculator">
+<p><strong>Build a small web tool as one single HTML file.</strong></p>
+<p><strong>What it’s for:</strong> customers of [Little Kettle Café] can estimate the cost of a [private party] before they message us.</p>
+<p><strong>Who uses it:</strong> customers, mostly on their phones.</p>
+<p><strong>What goes in:</strong> [number of guests, from 8 to 40]; [a package: Coffee and Pastries at ₱450 per guest, or Brunch at ₱750 per guest]; [optional add-ons: a latte art demo for ₱2,500 flat, take-home mugs at ₱180 each].</p>
+<p><strong>What comes out:</strong> the estimated total with a short line-by-line breakdown, a note that this is an estimate, and a button that opens WhatsApp to [+63 900 000 0000] with every choice and the total already typed in.</p>
+<p><strong>Look:</strong> clean and friendly, [cream background, pink #EFACBA and yellow #FBC522 accents], big buttons that are easy to tap.</p>
+<p><strong>Rules:</strong> everything in one file. No sign-in, no database, no outside services. Plain-language labels. Ask me questions before you start if anything is unclear.</p>
+</div>
+<p class="vc-label">Test it</p>
+<ul>
+<li>Work out the smallest and largest order <strong>by hand</strong> and compare. AI makes arithmetic mistakes that look perfectly reasonable.</li>
+<li>Type 0 and 500 guests. The tool should stop you or warn you, not quote ₱0 or ₱375,000.</li>
+<li>Press the WhatsApp button and check that every choice made it into the message.</li>
+</ul>
+<figure class="article__fig vc-shot vc-shot--phone"><picture><img src="/assets/images/resources/vibe-coding-small-business-tools/quote-calculator.png" alt="The quote calculator on a phone: 20 guests on Brunch with a latte art demo and 20 mugs, a ₱21,100 estimate with its breakdown, and a Send this to us on WhatsApp button." width="780" height="1170" loading="lazy" decoding="async"></picture><figcaption>What Claude built from the prompt. Every total we checked by hand matched, and 0 or 500 guests were held to the 8 to 40 limit.</figcaption></figure>
+<p>The two AIs handled “ask me questions” differently. ChatGPT asked one (how should customers choose the number of mugs?) and waited. Claude built straight away, then listed the guesses it had made, including short package descriptions it invented. Either way, read what the AI decided for you: anything it made up is now on a page your customers will see.</p>
+<p><strong>Make it yours:</strong> add a date picker so the message includes the party date, or a minimum spend that shows when the order is too small.</p>
+
+<h2 id="quiz">2. A “which package is right for you?” quiz</h2>
+<p>If you sell two or more packages, people ask which one they need. A short quiz answers that the same way you would, then sends them to book. It works for photographers, coaches, gyms, salons and anyone with tiers.</p>
+<div class="vc-copy" aria-label="Prompt for a package quiz">
+<p><strong>Build a small web tool as one single HTML file.</strong></p>
+<p><strong>What it’s for:</strong> visitors to [Bright Frame Studio]’s website answer four quick questions and get the [photo package] that fits them best.</p>
+<p><strong>Who uses it:</strong> potential clients, on a phone or a laptop.</p>
+<p><strong>What goes in:</strong> four multiple-choice questions, shown one at a time with a progress bar and a Back button: [What’s the occasion? (family, couple, business headshots, event) How many people? (1–2, 3–6, 7 or more) How long do you need? (under an hour, half a day, a full day) Where? (our studio, outdoors, your venue)].</p>
+<p><strong>What comes out:</strong> one recommended package with a sentence on why it fits, from [Mini: ₱3,500, 30 minutes, studio only; Classic: ₱8,000, 2 hours, studio or outdoors; Full Day: ₱25,000, 8 hours, any location], a “Book a call” button linking to [https://example.com/book] and a “Start again” link.</p>
+<p><strong>Look:</strong> [white background, pink #EFACBA and yellow #FBC522 accents], large answer buttons.</p>
+<p><strong>Rules:</strong> everything in one file. No sign-in, no database, no outside services. Before you write any code, explain in plain words how the answers lead to each package, so I can correct it.</p>
+</div>
+<p>That last rule matters most. How answers turn into a recommendation is your business knowledge, not the AI’s. Read its explanation and correct anything you wouldn’t say to a real client before it builds.</p>
+<p>In our test this paid off straight away. Claude pointed out that “half a day” is longer than Classic’s 2 hours and asked where those clients should go. Grok spotted the same gap. ChatGPT proposed its own rules, which kept Mini for 1–2 people only, and asked how strict to be. Neither matched what we’d tell a real client, so we replied with our rules in seven short lines, checked in order. Those are your calls, and settling them took one reply before any code was written.</p>
+<figure class="article__fig vc-shot vc-shot--phone"><picture><img src="/assets/images/resources/vibe-coding-small-business-tools/package-quiz.png" alt="The package quiz result on a phone: Your best fit, Classic, ₱8,000, 2 hours, studio or outdoors, with a one-line reason, a Book a call button and Start again." width="780" height="1460" loading="lazy" decoding="async"></picture><figcaption>The quiz after our corrections. In both Claude’s and ChatGPT’s versions, all 108 possible answer combinations led to the package we’d agreed.</figcaption></figure>
+
+<p class="vc-label">Test it</p>
+<ul>
+<li>Take the quiz as three different real clients you’ve had. Did each one get the package you’d have recommended?</li>
+<li>Check that <strong>every</strong> package can come up. A common mistake is one package that no combination of answers ever reaches.</li>
+<li>Press Back halfway through and change an answer.</li>
+</ul>
+<p><strong>Make it yours:</strong> show a second choice under the main one (“Also worth a look”), or add the price of each package to the result.</p>
+
+<h2 id="menu">3. A menu or price list you update yourself</h2>
+<p>A menu photo on social media goes out of date the day a price changes. A one-page menu you edit yourself stays right, and a QR code on the table or counter always points to the current version.</p>
+<div class="vc-copy" aria-label="Prompt for a menu page">
+<p><strong>Build a small web page as one single HTML file.</strong></p>
+<p><strong>What it’s for:</strong> a [menu] for [Little Kettle Café] that I can keep up to date myself, without any help.</p>
+<p><strong>Who uses it:</strong> customers who scan a QR code [on the table], on their phones.</p>
+<p><strong>What goes in:</strong> nothing from the customer. Put every item in one clearly marked list at the very top of the file, with a short note explaining how to add, change or remove an item. Each item has a name, a price, a category [(Coffee, Tea, Pastries, Brunch)], an optional one-line description and a “sold out” setting. Prices are in [₱]. Start with [10 sample items] that I’ll replace with my real menu.</p>
+<p><strong>What comes out:</strong> the menu grouped by category, buttons at the top to jump to each category, and sold-out items shown with a “Sold out” label.</p>
+<p><strong>Look:</strong> [cream background, Charcoal #1A1A1A text, pink #EFACBA accents], large readable text, prices lined up on the right.</p>
+<p><strong>Rules:</strong> everything in one file. No sign-in, no database, no outside services. After the code, tell me in three steps how to change a price myself.</p>
+</div>
+<figure class="article__fig vc-shot vc-shot--phone"><picture><img src="/assets/images/resources/vibe-coding-small-business-tools/menu-page.png" alt="The menu page on a phone: Little Kettle Café, category buttons for Coffee, Tea, Pastries and Brunch, and coffee items with prices lined up on the right." width="780" height="1380" loading="lazy" decoding="async"></picture><figcaption>Ten sample items in ₱, ready to swap for the real menu. Changing a price, marking an item sold out and adding a very long name all worked on the first try.</figcaption></figure>
+<p>To change a price later, open the file in a plain text editor (Notepad on Windows, or TextEdit on a Mac set to plain text), edit the list at the top, save, and upload the file again. You never have to touch the rest of the code.</p>
+<p class="vc-label">Test it</p>
+<ul>
+<li>Change one price in the list yourself, save and reload. If you can’t find where, ask the AI to make the list easier to spot.</li>
+<li>Mark one item as sold out and check that it shows.</li>
+<li>Add an item with a very long name and look at it on a phone.</li>
+</ul>
+<p><strong>Make it yours:</strong> once it’s online (see <a href="#online">below</a>), make a QR code for its link. In Chrome, open the page and choose <strong>Cast, save, and share</strong> then <strong>Create QR code</strong> from the menu. Print it for the tables or the counter.</p>
+
+<h2 id="checklist">4. An opening and closing checklist for your team</h2>
+<p>Most missed steps aren’t carelessness. It’s a busy morning and a list that lives in someone’s head. A checklist on the shop tablet makes the routine visible, and the summary button gives you proof it was done.</p>
+<div class="vc-copy" aria-label="Prompt for a team checklist">
+<p><strong>Build a small web tool as one single HTML file.</strong></p>
+<p><strong>What it’s for:</strong> an [opening and closing] checklist for my [café] team, so nothing gets missed.</p>
+<p><strong>Who uses it:</strong> staff, on [the shop tablet].</p>
+<p><strong>What goes in:</strong> the staff member types their name at the top, then ticks tasks as they go. Two lists: [Opening: unlock and switch off the alarm; turn on the espresso machine; check milk and pastry stock; count the cash float; flip the sign to Open. Closing: clean the espresso machine; put leftover food away or log it; count the cash; take out the rubbish; lock up and set the alarm].</p>
+<p><strong>What comes out:</strong> a progress bar for each list, a clear “All done” message when a list is complete, and a “Copy summary” button that copies the name, the date and any unticked tasks, ready to paste into our group chat.</p>
+<p><strong>Remember:</strong> ticks stay if the page is refreshed or closed, saved in the browser on that device only. They clear automatically the next day. Add a Reset button that asks “Are you sure?” first.</p>
+<p><strong>Rules:</strong> everything in one file. No sign-in, no database, no outside services. Big tick boxes that are easy to tap.</p>
+</div>
+<p class="vc-label">Test it</p>
+<ul>
+<li>Tick half the list, refresh the page and check that the ticks are still there.</li>
+<li>Press Copy summary and paste it into a chat with yourself.</li>
+<li>Check the next morning that yesterday’s ticks have cleared, without anyone refreshing the page. ChatGPT’s version only cleared them after a refresh, so for a tablet that stays on overnight, ask it to “check for a new day every minute.”</li>
+</ul>
+<figure class="article__fig vc-shot vc-shot--tablet"><picture><img src="/assets/images/resources/vibe-coding-small-business-tools/team-checklist.png" alt="The checklist on a tablet: a name box, the Opening list complete with an All done message, the Closing list 2 of 5 done, and Copy summary and Reset buttons." width="1230" height="1500" loading="lazy" decoding="async"></picture><figcaption>Ticks stayed after a refresh and cleared the next day. The summary listed exactly the tasks still unticked.</figcaption></figure>
+<p>One limit to know: the ticks live on that one device. If two people need to work from the same list on different phones, you need a shared tool instead, such as a Google Sheet. Our <a href="/resources/google-sheets-automation-apps-script-templates/">Google Sheets automation templates</a> are a good next step.</p>
+
+<h2 id="invoice">5. An invoice maker you print to PDF</h2>
+<p>If you build each invoice by copying last month’s file and changing the numbers, this saves time and avoids the classic mistake of a total that wasn’t updated. It runs on your own laptop and saves nothing, so your clients’ details never leave your computer.</p>
+<div class="vc-copy" aria-label="Prompt for an invoice maker">
+<p><strong>Build a small web tool as one single HTML file.</strong></p>
+<p><strong>What it’s for:</strong> making invoices for my [graphic design] business that I print or save as a PDF.</p>
+<p><strong>Who uses it:</strong> just me, on my laptop.</p>
+<p><strong>What goes in:</strong> my business details, written once at the top of the file: [business name, address, tax ID number, bank and GCash details]. In the form: the client’s name and address, the invoice number, the date, the due date, and line items (description, quantity, rate). I can add and remove line items.</p>
+<p><strong>What comes out:</strong> a clean A4 invoice with a subtotal, [12% VAT with a switch to turn it off] and a total in [₱], rounded to the centavo, plus a “Print or save as PDF” button. The form, buttons and switches must not appear on the printed page.</p>
+<p><strong>Look:</strong> simple and professional, [black text on white, one pink #EFACBA line under the header].</p>
+<p><strong>Rules:</strong> everything in one file. No sign-in, no database, no outside services. Nothing is saved: when I close the page, the client details are gone.</p>
+</div>
+<p class="vc-label">Test it</p>
+<ul>
+<li>Make an invoice with two or three lines and check every total, including the tax, by hand.</li>
+<li>Use a rate with centavos, such as ₱1,250.50, and check the rounding.</li>
+<li>Open the print preview: everything should fit on one page with no buttons showing.</li>
+<li>Close the page and open it again. Your business details should still be there, and the client’s should be gone.</li>
+</ul>
+<figure class="article__fig vc-shot vc-shot--wide"><picture><img src="/assets/images/resources/vibe-coding-small-business-tools/invoice-maker.png" alt="A printed invoice for Sunny Side Bakery with three line items, a ₱18,418.18 subtotal, ₱2,210.18 VAT and ₱20,628.36 total due." width="1110" height="860" loading="lazy" decoding="async"></picture><figcaption>The printed invoice. We checked every total by hand, including centavo rounding, and it fit on one A4 page with no buttons showing.</figcaption></figure>
+<p>That last check caught a real miss. ChatGPT’s version put the business details in the form instead of at the top of the file, so they went back to “YOUR BUSINESS NAME” every time it opened. One message asking for them at the top of the file fixes it.</p>
+<p>Keep this one on your computer rather than online, since your bank details are written into the file. Double-click it whenever you need an invoice. Also check what your tax office requires: in the Philippines, for example, official invoices must be registered with the BIR, so a tool like this is best used for billing statements and your own records.</p>
+
+<h2 id="broken">When something doesn’t work</h2>
+<p>The first version of any tool usually has a problem or two. That’s normal. The AI can’t see your screen, so your job is to tell it exactly what happened. Work through problems one at a time:</p>
+<figure class="vc-loop" aria-labelledby="loop-cap">
+<ol class="vc-loop__list">
+<li class="vc-loop__step"><span class="vc-loop__n">1</span><p class="vc-loop__name">Test one thing</p><p class="vc-loop__what">Do exactly what a customer would do.</p></li>
+<li class="vc-loop__step"><span class="vc-loop__n">2</span><p class="vc-loop__name">Collect the evidence</p><p class="vc-loop__what">A screenshot, your inputs, any error.</p></li>
+<li class="vc-loop__step"><span class="vc-loop__n">3</span><p class="vc-loop__name">Report one problem</p><p class="vc-loop__what">What you expected versus what happened.</p></li>
+<li class="vc-loop__step"><span class="vc-loop__n">4</span><p class="vc-loop__name">Replace the whole file</p><p class="vc-loop__what">Ask for the complete updated version.</p></li>
+<li class="vc-loop__step vc-loop__step--save"><span class="vc-loop__n">5</span><p class="vc-loop__name">Works? Save a copy</p><p class="vc-loop__what">Then on to the next problem.</p></li>
+</ol>
+<figcaption id="loop-cap" class="small">One problem per message. “Fix everything” requests tend to create new problems.</figcaption>
+</figure>
+<p>Use this when you report a problem:</p>
+<div class="vc-copy" aria-label="Problem report template for AI">
+<p><strong>What I did:</strong> step 1, step 2, step 3</p>
+<p><strong>What I expected:</strong> …</p>
+<p><strong>What happened instead:</strong> … (screenshot attached)</p>
+<p><strong>Where:</strong> laptop or phone, which browser</p>
+<p><strong>Please:</strong> explain the cause in one or two sentences, then give me the complete updated file. Don’t change anything else.</p>
+</div>
+<p>In our test, ChatGPT’s quote calculator kept charging for 8 mugs after we moved the guests up to 20. One report in this format, and the next version was fixed. (It also tidied some code we hadn’t asked it to touch, which is why “Don’t change anything else” is in the template.)</p>
+<p>If a button does nothing or the page is blank, the browser usually knows why. Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd> in Chrome or Edge (<kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>J</kbd> on a Mac), try again and copy the red lines into your report. Three fixes in and still stuck? Start a fresh chat with your last working file and a two-line summary, or ask the other AI for a second opinion. Our <a href="/resources/troubleshoot-tech-problems-like-a-developer/">troubleshooting guide</a> goes deeper.</p>
+
+<h2 id="online">Put it online for free</h2>
+<p>Once a tool works and you’ve saved the final copy as <code>index.html</code>, there are three easy ways to share it:</p>
+<div class="vc-hosts">
+<section class="vc-host">
+<h3 class="vc-host__title">Share from Claude</h3>
+<p>If you built it in Claude, share the artifact with “anyone with the link.” Most shared artifacts open without a Claude account. Fastest, but the tool lives inside Claude’s page.</p>
+</section>
+<section class="vc-host">
+<h3 class="vc-host__title">Netlify Drop</h3>
+<p>Put <code>index.html</code> in a folder and drag the folder onto <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a>. It’s live in seconds. Until you claim it with a free account, the link is password protected. To update it, drag in the new folder.</p>
+</section>
+<section class="vc-host">
+<h3 class="vc-host__title">GitHub Pages</h3>
+<p>Free for public repositories, at an address like <code>yourname.github.io/menu</code>. Every change is saved, so you can always go back. New to GitHub? Start with our <a href="/resources/github-for-beginners/">beginner’s guide to GitHub</a>.</p>
+</section>
+</div>
+<p>Built it in Grok? Its Build mode has a <strong>Publish</strong> button above the preview, and Netlify is one of its connectors: click <strong>+</strong> next to the message box, then <strong>Connectors</strong>, and connect your Netlify account there. Our guide to <a href="/resources/build-and-deploy-landing-page-with-grok-and-netlify/">building and deploying a landing page with Grok and Netlify</a> walks through that route step by step.</p>
+<figure class="article__fig vc-shot vc-shot--wide"><picture><img src="/assets/images/resources/vibe-coding-small-business-tools/grok-build-menu.png" alt="Grok in Build mode: the chat explains how to change a price, the live preview shows the Little Kettle Café menu in pesos with a Sold out label and a Publish button, and the plus menu is open at Connectors, listing Netlify." width="1360" height="726" loading="lazy" decoding="async"></picture><figcaption>The menu prompt in Grok’s free Build mode. The plus menu next to the message box is open at Connectors, where Netlify is listed.</figcaption></figure>
+<p>Want it on your own domain, like menu.littlekettlecafe.com? Netlify and GitHub Pages both support that. Our <a href="/resources/what-is-an-api-web-terms-explained/">plain-language guide to domains and DNS</a> explains what’s involved.</p>
+
+<h2 id="limits">What to leave for later</h2>
+<p>All five tools above are safe first builds because they have no logins, take no payments and store nothing on a server. Leave these for later, or for a professional:</p>
+<ul>
+<li><strong>Logins and accounts.</strong> Getting them secure is harder than it looks.</li>
+<li><strong>Payments.</strong> Use a payment link from your payment provider instead of building checkout yourself.</li>
+<li><strong>Collecting customer details.</strong> Use a proper form tool, so the data is stored and protected properly.</li>
+<li><strong>Anything with a password or API key in it.</strong> A one-file tool shows its code to anyone who opens it. Here’s <a href="/resources/what-is-an-api-web-terms-explained/">why API keys need special handling</a>.</li>
+</ul>
+
+<h2 id="faq">Quick answers</h2>
+<h3>Do I need to learn to code?</h3>
+<p>Not for tools like these. You need to describe what you want clearly and test the result carefully, which is what the prompts and test lists above are for. Over time you’ll start recognising bits of the code, and that helps too.</p>
+<h3>Claude, ChatGPT or Grok?</h3>
+<p>Claude and ChatGPT both built all five tools from these prompts. Claude showed a live preview straight away and made more of its own decisions; ChatGPT asked more questions and handed back files. Grok’s Build mode is the slowest of the three, a few minutes per tool, but it gives you a live preview, a Publish button and a Netlify connector in one place. Use whichever you already have, and another one for a second opinion when you get stuck.</p>
+<h3>Is it really free?</h3>
+<p>We built all five tools on ChatGPT’s free plan, and used Grok’s Build mode on its free plan too. Free plans have usage limits: Grok’s free plan runs only a few requests at a time, so build one tool, then the next. Netlify and GitHub Pages have free plans that comfortably cover a small tool.</p>
+<h3>What if my business is nothing like a café?</h3>
+<p>Keep the five-part structure and change the details. A cleaning business’s quote calculator prices by room instead of by guest. A tutor’s package quiz asks about grade level and subjects. The prompt shape stays the same.</p>
+
+<p>Pick the tool that would save you the most messages this week and build that one first. Your first will take an afternoon, mostly testing. Your second will take an hour, because you’ll know what to ask for from the start.</p>
+
+<p class="sources"><strong>Sources:</strong> Claude Help Center, <a href="https://support.claude.com/en/articles/9547008-discovering-and-publishing-claude-artifacts" target="_blank" rel="noopener">Share artifacts</a>. Netlify Docs, <a href="https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/" target="_blank" rel="noopener">Netlify Drop quickstart</a>. GitHub Docs, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener">About GitHub Pages</a>. Chrome for Developers, <a href="https://developer.chrome.com/docs/devtools/console" target="_blank" rel="noopener">Console overview</a>.</p>
+
+<aside class="article__cta"><h2>Want to build with AI, with a coach beside you?</h2><p>Explore Faith Works’ AI learning programs and business solutions.</p><div class="cta__row"><a class="btn" href="/learn/#programs">Explore programs <span class="btn__arrow" aria-hidden="true">↗</span></a><a class="btn btn--light" href="/business/">Business solutions</a></div></aside>
+  </div>
+</article>
+<section class="section wrap" aria-labelledby="related-title">
+  <h2 id="related-title" class="h3">Keep reading</h2>
+  <ul class="more" data-cms-component="related-articles"></ul>
+</section>

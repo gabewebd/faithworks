@@ -1,0 +1,30 @@
+{
+  "slug": "vibe-coding-small-business-tools",
+  "title": "Vibe Coding for Your Business: 5 Small Tools You Can Build This Week",
+  "summary": "A quote calculator, a package quiz, a menu you update yourself, a team checklist and an invoice maker. Each one comes with a prompt you paste into ChatGPT, Claude or Grok, swap in your details and use the same day. No coding needed.",
+  "seo_title": "Vibe Coding for Business: 5 Small Tools to Build With AI",
+  "meta_description": "Build five business tools with ChatGPT, Claude or Grok, no coding needed: a quote calculator, package quiz, menu, checklist and invoice maker. Prompts included.",
+  "category": "Tutorials",
+  "resource_type": "guide",
+  "tags": [
+    "ai"
+  ],
+  "byline": "Faith Works",
+  "read_time": "14 min read",
+  "publish_date": "2026-12-04",
+  "featured": false,
+  "cover_image_url": "/assets/images/resources/vibe-coding-small-business-tools.png",
+  "cover_image_alt": "A chat icon on a white tile beside the line Five small tools. Built by you, with AI., with the Grok, Claude and ChatGPT logos below.",
+  "doc_version": 2,
+  "page_layout": "site",
+  "body_html_file": "body.html",
+  "body_css_file": "body.css",
+  "primary_keyword": "vibe coding for business",
+  "secondary_keywords": [
+    "build a tool with chatgpt",
+    "vibe coding examples",
+    "claude artifacts",
+    "quote calculator with ai",
+    "no-code business tools"
+  ]
+}
