@@ -51,6 +51,7 @@ const SCENES = {
   webterms2: "what-is-an-api-web-terms-explained-v2",
   sheets: "google-sheets-automation-apps-script-recipes",
   vibe: "vibe-coding-small-business-tools",
+  seo: "seo-basics-get-your-business-found-on-google",
 };
 const only = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 for (const k of Object.keys(SCENES)) if (only.length && !only.includes(k)) delete SCENES[k];

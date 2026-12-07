@@ -20,9 +20,9 @@
 <svg width="0" height="0" style="position:absolute"><text id="m" font-family="Inter"></text></svg>
 <script>
 const C = { pink: "#EFACBA", yellow: "#FBC522", white: "#FAF8F4", ink: "#1A1A1A" };
-const LOGOS = ["chatgpt", "claude-color", "gemini", "grok", "codex-color", "openclaw", "hermes-agent", "obsidian", "claude-code-color", "perplexity", "notebooklm", "gamma", "gmail", "google-calendar", "google-sheets", "google-drive", "google-docs", "github", "microsoft-copilot", "canva", "zapier", "netlify", "shadcn", "magicui", "motion", "threejs", "remotion", "groq", "openai", "playwright", "chatwoot", "intercom", "zendesk", "whatsapp", "telegram", "slack", "notion", "loom", "elevenlabs", "appflowy", "openwhispr", "hubspot", "make", "calendly"];
+const LOGOS = ["chatgpt", "claude-color", "gemini", "grok", "codex-color", "openclaw", "hermes-agent", "obsidian", "claude-code-color", "perplexity", "notebooklm", "gamma", "gmail", "google-calendar", "google-sheets", "google-drive", "google-docs", "github", "microsoft-copilot", "canva", "zapier", "netlify", "shadcn", "magicui", "motion", "threejs", "remotion", "groq", "openai", "playwright", "chatwoot", "intercom", "zendesk", "whatsapp", "telegram", "slack", "notion", "loom", "elevenlabs", "appflowy", "openwhispr", "hubspot", "make", "calendly", "google-search-console", "google-maps"];
 // Official marks that only exist as PNG app icons: embedded as data URIs inside a <symbol>
-const PNG_LOGOS = ["cap", "voicestudio", "wispr-flow", "higgsfield", "highlevel", "apps-script", "google-forms-192"];
+const PNG_LOGOS = ["cap", "voicestudio", "wispr-flow", "higgsfield", "highlevel", "apps-script", "google-forms-192", "google-g", "google-business-profile"];
 const FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=block";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -56,6 +56,7 @@ const ICONS = {
   globe: `<circle ${N} cx="24" cy="24" r="19"/><path ${L} d="M5 24h38M24 5c-6 6-8 12-8 19s2 13 8 19M24 5c6 6 8 12 8 19s-2 13-8 19"/><circle ${K} cx="24" cy="24" r="3.5"/>`,
   spark: `<path ${K} d="M22 5l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/><rect ${N} x="30" y="30" width="14" height="12" rx="2"/><path ${K} d="M35 33v6l4.5-3Z"/>`,
   clock: `<circle ${N} cx="24" cy="26" r="17"/><path ${L} d="M24 15v11l7 5M19 5h10M24 5v4"/><circle ${K} cx="24" cy="26" r="3"/>`,
+  pin: `<path ${N} d="M24 43C15 33 10 26 10 19a14 14 0 0 1 28 0c0 7-5 14-14 24Z"/><circle ${K} cx="24" cy="19" r="5"/><path ${L} d="M14 44h20"/>`,
   id: `<rect ${N} x="4" y="8" width="40" height="32" rx="4"/><circle ${N} cx="16" cy="22" r="5"/><path ${L} d="M8 34c1-5 4-7 8-7s7 2 8 7M28 18h10M28 25h10"/><rect ${K} x="28" y="30" width="7" height="3"/>`,
 };
 
@@ -653,7 +654,7 @@ const GRAD = { // [x1, y1, x2, y2] of a linear gradient, or ["r", cx, cy, r] for
   roles: ["r", 0, 1080, 2150], processes: ["r", 0, 540, 2050], opensource: ["r", 960, 0, 1500], leads: ["r", 1920, 1080, 2200, false],
   knowledge: [1920, 0, 0, 0], errors: [0, 1080, 1920, 0], ghkit: ["r", 1920, 0, 2150, false],
   fixit: [0, 1080, 0, 0], webterms: ["r", 0, 540, 2100], webterms2: ["r", 0, 540, 2100],
-  sheets: ["r", 1920, 0, 2150], vibe: ["r", 0, 0, 2100, false],
+  sheets: ["r", 1920, 0, 2150], vibe: ["r", 0, 0, 2100, false], seo: [1920, 1080, 0, 0],
 };
 function simpleBg(name) {
   const g = GRAD[name], pink = "#F3BFCA", yellow = "#FCE19C";
@@ -741,6 +742,8 @@ const SIMPLE = {
     desc: "The line Paste it. Run it. Your sheet does the rest. above Google Sheets, a workflow tile and Google Calendar joined by straight lines." },
   vibe: { title: "Vibe Coding for Your Business", hero: { icon: "chat", fill: "pink" }, lines: ["Five small tools.", "Built by you, with AI."], strip: ["grok", "claude-color", "chatgpt"],
     desc: "A chat icon on a white tile beside the line Five small tools. Built by you, with AI., with Grok, Claude and ChatGPT below." },
+  seo: { title: "Get Your Business Found on Google", hero: { icon: "pin", fill: "pink" }, lines: ["Show up when", "customers search."],
+    desc: "The line Show up when customers search. beside a large map pin icon tile, on a pink-to-yellow gradient." },
 };
 /* ---- Layout variety (2026-11-30, user: "have variety", "I still like the connected web thing, just
    execute it better", then "a text would still benefit those, the web ones look messy, make the logos
@@ -834,6 +837,8 @@ LAYOUT.webterms2 = ["marquee", { items: [{ draw: "domain", label: "Domain" }, { 
   desc: "Two rows of labelled line drawings on white tiles, fading out at both edges (shop sign, building, signpost, order counter, key card, locked drawer, doorbell) above the line Seven tech words, drawn simply." }];
 LAYOUT.sheets = ["logos", { tiles: [{ logo: "google-forms-192" }, { logo: "google-sheets" }, { logo: "apps-script" }, { logo: "gmail" }, { logo: "google-calendar" }], s: 210,
   desc: "Google Forms, Google Sheets, Apps Script, Gmail and Google Calendar on large white tiles above the line Paste it. Run it. Your sheet does the rest." }];
+LAYOUT.seo = ["logos", { tiles: [{ logo: "google-g" }, { logo: "google-business-profile" }, { logo: "google-maps" }, { logo: "google-search-console" }], s: 230,
+  desc: "Google, Google Business Profile, Google Maps and Google Search Console on large white tiles above the line Show up when customers search." }];
 // LAYOUT.vibe removed 2026-12-04 (user: style it like the Role Engineering cover) - SIMPLE tile layout
 
 /* ---- Drawings layout (2026-12-01, user: the web-terms cover looked like the previous one) --------

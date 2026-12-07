@@ -1,0 +1,30 @@
+{
+  "slug": "seo-basics-get-your-business-found-on-google",
+  "title": "Get Your Business Found on Google: SEO Basics Without the Jargon",
+  "summary": "How Google finds, files and recommends a business, in plain words. Then six steps you can do yourself, starting with the free Google Business Profile, so you show up when someone nearby searches for what you sell.",
+  "seo_title": "SEO Basics for Small Business: Get Found on Google",
+  "meta_description": "How Google finds and ranks a business, in plain words. Set up your Google Business Profile, reviews, page titles and Search Console in an afternoon.",
+  "category": "Tutorials",
+  "resource_type": "guide",
+  "tags": [
+    "ai"
+  ],
+  "byline": "Faith Works",
+  "read_time": "14 min read",
+  "publish_date": "2026-12-07",
+  "featured": false,
+  "cover_image_url": "/assets/images/resources/seo-basics-get-your-business-found-on-google.png",
+  "cover_image_alt": "Google, Google Business Profile, Google Maps and Google Search Console on large white tiles above the line Show up when customers search.",
+  "doc_version": 2,
+  "page_layout": "site",
+  "body_html_file": "body.html",
+  "body_css_file": "body.css",
+  "primary_keyword": "seo basics for small business",
+  "secondary_keywords": [
+    "how to get my business on google",
+    "google business profile setup",
+    "how to get more google reviews",
+    "google search console for beginners",
+    "how to write a page title for seo"
+  ]
+}
