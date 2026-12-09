@@ -937,6 +937,14 @@ function relatedArticles(slug) {
       </a></li>`).join("");
 }
 
+// The Keep reading list as an article page shows it (<ul class="more">, the page doc's
+// related-articles component): the GHL article pages refresh it from the live content
+// (poc/ghl-cms-pages/live.mjs), so a newly published article shows there without a re-paste.
+export function keepReading(slug) {
+  const items = relatedArticles(slug);
+  return items === EMPTY_SECTION ? EMPTY_SECTION : `<ul class="more">${items}</ul>`;
+}
+
 // Article contents: a sticky sidebar built from the article's section headings (h2), with
 // in-page links (js/main.js §14 marks the heading being read). Headings get an id when they have
 // none. Fewer than two headings: no sidebar, the article keeps its single column.
@@ -1176,6 +1184,13 @@ export function agentNetwork(variant) {
 
 /* ---- Site settings ----------------------------------------------------- */
 export const contactPhone = () => D.site.contactPhone ? `<p>Phone: <a class="text-link" href="tel:${esc(D.site.contactPhone.replace(/[^0-9+]/g, ""))}">${esc(D.site.contactPhone)}</a></p>` : "";
+// The Business App Idea Generator's AI route (cms/server/services/app-blueprint.mjs) on the CMS the
+// build reads (CMS_CONTENT_URL). Empty without one: the page then drafts blueprints locally.
+// (globalThis.process: this file is also bundled for the browser, js/fw-live.js.)
+export const appBlueprintApi = () => {
+  const base = (globalThis.process?.env?.CMS_CONTENT_URL || "").trim().replace(/\/$/, "");
+  return /^https?:\/\//.test(base) ? esc(`${base}/api/public/app-blueprint`) : "";
+};
 export const contactEmail = () => `<a class="text-link" href="mailto:${esc(D.site.contactEmail)}">${esc(D.site.contactEmail)}</a>`;
 export const communityLink = (label) => `<a class="btn" href="${esc(D.site.community.url)}" target="_blank" rel="noopener" data-track="community_click">Join the Faith Works Community <span class="btn__arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens Facebook in a new tab)</span></a>`;
 export const socialList = () => `<ul class="social">${D.site.social.map((s) => `<li>${ext(s.url, s.label)}</li>`).join("")}</ul>`;

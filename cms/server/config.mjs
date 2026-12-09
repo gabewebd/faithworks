@@ -3,7 +3,7 @@
 // is stored in Supabase (the source of truth for CMS content) and the development login cannot
 // be switched on. Google is used only for sign-in (OAuth).
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { DEFAULT_IFRAME_HOSTS } from "../shared/sanitize-html.mjs";
 
 const CMS_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -44,6 +44,10 @@ export function loadConfig(env = process.env) {
     // serve them, so the visual editor and page preview load the site styles and images from here.
     assetOrigin: (env.SITE_ASSET_ORIGIN || env.NEWSLETTER_ASSET_ORIGIN || env.PUBLIC_SITE_URL || "https://faithph.ai").replace(/\/$/, ""),
     deployHookUrl: env.PUBLIC_SITE_DEPLOY_HOOK_URL || "",
+    // Local editing without a hosted CMS: every publish or unpublish writes the published content
+    // to this file (relative to cms/), normally ../data/content.json, which the asset CDN serves and
+    // the GHL pages read. JSON store only; empty = off.
+    exportPath: env.CMS_EXPORT_PATH ? resolve(CMS_ROOT, env.CMS_EXPORT_PATH) : "",
     iframeHosts: env.CMS_IFRAME_HOSTS ? list(env.CMS_IFRAME_HOSTS) : DEFAULT_IFRAME_HOSTS,
   };
 
@@ -92,7 +96,7 @@ function serviceKeyProblem(key, name) {
 // Settings safe to show in the dashboard (no secrets).
 export function publicConfig(cfg) {
   return {
-    store: cfg.store, publicSiteUrl: cfg.publicSiteUrl, assetOrigin: cfg.assetOrigin, devLogin: cfg.devLogin, deployHook: !!cfg.deployHookUrl,
+    store: cfg.store, publicSiteUrl: cfg.publicSiteUrl, assetOrigin: cfg.assetOrigin, devLogin: cfg.devLogin, deployHook: !!(cfg.deployHookUrl || cfg.exportPath),
     previewBuilds: !!cfg.previewToken, iframeHosts: cfg.iframeHosts, sessionHours: cfg.sessionHours,
   };
 }

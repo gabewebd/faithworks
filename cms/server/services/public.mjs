@@ -5,6 +5,11 @@
 // for CACHE_MS; if the database is unavailable the last good snapshot is served (marked
 // stale) rather than an error. The CDN does not cache it (see app.mjs).
 // The public website itself is static: it only calls this endpoint while being built.
+//
+// Without a hosted CMS (CMS_EXPORT_PATH, JSON store): each publish writes the same snapshot to a file,
+// data/content.json, served by the asset CDN once it is pushed to main (exportSnapshot below).
+import { writeFileSync, renameSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 import { buildSnapshot } from "../../shared/public.mjs";
 import { HttpError } from "../http.mjs";
 
@@ -35,9 +40,31 @@ export function createPublic({ store, cfg, log = console, fetchImpl = globalThis
     return buildSnapshot({ records: t, tags: t.tags, view: "preview", iframeHosts: cfg.iframeHosts });
   }
 
+  // The published snapshot → cfg.exportPath (atomic: a temp file, then rename)
+  async function exportSnapshot() {
+    cached = null;
+    const t = await store.listMany(["published", "tags"]);
+    const snap = buildSnapshot({ published: t.published, tags: t.tags, view: "published", iframeHosts: cfg.iframeHosts });
+    mkdirSync(dirname(cfg.exportPath), { recursive: true });
+    const tmp = `${cfg.exportPath}.${process.pid}.tmp`;
+    writeFileSync(tmp, `${JSON.stringify(snap, null, 1)}\n`);
+    renameSync(tmp, cfg.exportPath);
+    return snap;
+  }
+
   // Ask the website host (Netlify/Vercel build hook) to rebuild. The hook URL is a secret.
+  // With an export file, the file is written instead: it goes live when it is pushed to main.
   async function triggerDeploy(reason) {
     cached = null;
+    if (cfg.exportPath) {
+      try {
+        await exportSnapshot();
+        return { triggered: false, exported: true, reason: "Saved to data/content.json. It goes live on the site once it is pushed to main." };
+      } catch (e) {
+        log.error(`Writing ${cfg.exportPath} failed: ${e.message}`);
+        return { triggered: false, error: `The content file could not be written (${e.message}). Use “Rebuild website” on the dashboard to try again.` };
+      }
+    }
     if (!cfg.deployHookUrl) return { triggered: false, reason: "No website build hook is configured; the website updates on its next build." };
     try {
       const res = await fetchImpl(cfg.deployHookUrl, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ trigger: "faithworks-cms", reason }), signal: AbortSignal.timeout(8000) });
@@ -49,5 +76,5 @@ export function createPublic({ store, cfg, log = console, fetchImpl = globalThis
     }
   }
 
-  return { published, preview, triggerDeploy, invalidate: () => { cached = null; } };
+  return { published, preview, triggerDeploy, exportSnapshot, invalidate: () => { cached = null; } };
 }

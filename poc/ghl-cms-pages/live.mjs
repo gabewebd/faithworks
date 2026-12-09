@@ -1,5 +1,5 @@
-// js/fw-live.js (bundled by build.mjs): on a GHL page, loads the CMS's published content
-// (GET /api/public/content, open to any site, read only, no key) and brings each CMS-driven section
+// js/fw-live.js (bundled by build.mjs): on a GHL page, loads the published content (data/content.json
+// on the asset CDN, written by the local CMS on each publish; no hosted CMS) and brings each content-driven section
 // up to date: event cards, the Workshops calendar, the events gallery, the testimonial stack, the
 // event announcement bar and the latest resources (published only: drafts never reach this endpoint).
 //
@@ -22,8 +22,10 @@ import { finish, hash, LIVE, START, END, startMark } from "./finish.mjs";
   if (window.__fwLive) return; // pasted or loaded twice: runs once
   window.__fwLive = true;
   var me = document.currentScript;
-  var cms = ((me && me.getAttribute("data-cms-url")) || "").replace(/\/$/, "");
   var cdn = ((me && me.getAttribute("data-asset-url")) || "").replace(/\/$/, "");
+  // The content file: data-content-url, else data/content.json on the asset CDN. (Pages pasted
+  // before 2026-12-09 still carry data-cms-url, the retired hosted CMS: ignored.)
+  var source = (me && me.getAttribute("data-content-url")) || (cdn ? cdn + "/data/content.json" : "");
   var root = document.documentElement;
   var log = function (m) { console.warn("[fw-live] " + m); };
 
@@ -51,14 +53,14 @@ import { finish, hash, LIVE, START, END, startMark } from "./finish.mjs";
       if (window.FW_SITE) window.FW_SITE.mount(parent);
     });
   };
-  if (!cms) return fallback();
+  if (!source) return fallback();
 
   root.setAttribute("data-fw-live", "loading");
   var ctrl = "AbortController" in window ? new AbortController() : null;
   var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
-  fetch(cms + "/api/public/content", { headers: { accept: "application/json" }, cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+  fetch(source, { headers: { accept: "application/json" }, cache: "no-cache", signal: ctrl ? ctrl.signal : undefined })
     .then(function (res) {
-      if (!res.ok) throw new Error("the CMS answered HTTP " + res.status);
+      if (!res.ok) throw new Error(source + " answered HTTP " + res.status);
       return res.json();
     })
     .then(function (snap) {
@@ -95,6 +97,6 @@ import { finish, hash, LIVE, START, END, startMark } from "./finish.mjs";
       clearTimeout(timer);
       root.setAttribute("data-fw-live", "failed");
       fallback();
-      log("Showing the content as built; the live CMS content could not be loaded (" + (e && e.message) + ").");
+      log("Showing the content as built; the live content could not be loaded (" + (e && e.message) + ").");
     });
 })();
