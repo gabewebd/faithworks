@@ -1153,9 +1153,12 @@ window.__fwMainLoaded = true;
   /* ---- 15. Resource search and type filters (resources) ------------------- */
   // The search box and chips stay hidden without JS, so every resource is listed. A card shows
   // when it has the chosen type and every word typed appears in its title, summary or labels.
-  var rTools = $("[data-rcards-tools]");
-  if (rTools) {
-    var rCards = $$("[data-rcards-list] > li"), rNone = $("[data-rcards-none]"), rSearch = $("[data-rcards-search]", rTools);
+  // Also set up again when js/fw-live.js swaps in the live cards on the GHL Resources page (§21).
+  var resourceFilters = function (root) {
+    var rTools = $("[data-rcards-tools]", root);
+    if (!rTools || rTools.hasAttribute("data-fw-on")) return;
+    rTools.setAttribute("data-fw-on", "");
+    var rCards = $$("[data-rcards-list] > li", root), rNone = $("[data-rcards-none]", root), rSearch = $("[data-rcards-search]", rTools);
     var rChips = $$("[data-type]", rTools), rType = "", rTimer;
     rTools.hidden = false;
     var rApply = function () {
@@ -1183,7 +1186,8 @@ window.__fwMainLoaded = true;
       // One event per pause in typing; the words themselves are never sent
       rTimer = setTimeout(function () { if (rSearch.value.trim()) track("resource_search", {}); }, 1200);
     });
-  }
+  };
+  resourceFilters(doc);
 
   /* ---- 16. Share this (articles) ------------------------------------------ */
   // Facebook and LinkedIn are plain links. Instagram has no share link: phones get the share
@@ -1413,6 +1417,7 @@ window.__fwMainLoaded = true;
     function (root) { $$("[data-carousel]", root).forEach(carousel); },
     endedButtons,
     announce,
+    resourceFilters,
     function (root) { $$("[data-slides]", root).forEach(slideshow); },
     function (root) { $$("[data-reveal]", root).forEach(function (el) { if (io) io.observe(el); else el.classList.add("is-in"); }); }
   ];
