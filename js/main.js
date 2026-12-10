@@ -1154,33 +1154,76 @@ window.__fwMainLoaded = true;
   // The search box and chips stay hidden without JS, so every resource is listed. A card shows
   // when it has the chosen type and every word typed appears in its title, summary or labels.
   // Also set up again when js/fw-live.js swaps in the live cards on the GHL Resources page (§21).
+  // Pages of cards only where a section asks for them (data-rcards-per-page, the GHL Resources
+  // page) with a [data-rcards-pager] in it: the wide featured card is extra on page 1, so the
+  // rows below it stay full.
+  var rArrow = function (d) { return '<svg class="rcards__arrow" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>'; };
+  var rPageList = function (n, cur) { // 1 … 4 5 6 … 12 once there are more than seven pages
+    if (n <= 7) return Array.apply(null, Array(n)).map(function (_, i) { return i + 1; });
+    var out = [1], from = Math.max(2, Math.min(cur - 1, n - 4)), to = Math.min(n - 1, Math.max(cur + 1, 5));
+    if (from > 2) out.push(0);
+    for (var p = from; p <= to; p++) out.push(p);
+    if (to < n - 1) out.push(0);
+    out.push(n);
+    return out;
+  };
   var resourceFilters = function (root) {
     var rTools = $("[data-rcards-tools]", root);
     if (!rTools || rTools.hasAttribute("data-fw-on")) return;
     rTools.setAttribute("data-fw-on", "");
     var rCards = $$("[data-rcards-list] > li", root), rNone = $("[data-rcards-none]", root), rSearch = $("[data-rcards-search]", rTools);
-    var rChips = $$("[data-type]", rTools), rType = "", rTimer;
+    var rChips = $$("[data-type]", rTools), rType = "", rTimer, rPage = 1;
+    var rHost = rTools.closest("[data-rcards-per-page]"), rPer = rHost ? parseInt(rHost.getAttribute("data-rcards-per-page"), 10) || 0 : 0;
+    var rPager = rPer ? $("[data-rcards-pager]", rHost) : null;
     rTools.hidden = false;
-    var rApply = function () {
-      var words = rSearch.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
-      rCards.forEach(function (card) {
+    var rApply = function (scrollUp) {
+      var words = rSearch.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var matches = rCards.filter(function (card) {
         var text = card.getAttribute("data-search") || "";
         // data-type lists every chip the card is under (a guide with a download is also a playbook)
-        var match = (!rType || (" " + card.getAttribute("data-type") + " ").indexOf(" " + rType + " ") >= 0) && words.every(function (w) { return text.indexOf(w) >= 0; });
-        card.hidden = !match;
-        if (match) shown++;
+        return (!rType || (" " + card.getAttribute("data-type") + " ").indexOf(" " + rType + " ") >= 0) && words.every(function (w) { return text.indexOf(w) >= 0; });
       });
-      if (rNone) rNone.hidden = shown > 0;
+      var shown = matches;
+      if (rPager) {
+        var pages = Math.max(1, Math.ceil(matches.filter(function (c) { return !c.classList.contains("rcard--lead"); }).length / rPer)), i = 0;
+        rPage = Math.min(Math.max(1, rPage), pages);
+        shown = matches.filter(function (c) { return c.classList.contains("rcard--lead") ? rPage === 1 : Math.ceil(++i / rPer) === rPage; });
+        rPager.hidden = pages < 2;
+        rPager.innerHTML = pages < 2 ? "" :
+          '<button type="button" class="rcards__step" data-page="' + (rPage - 1) + '"' + (rPage === 1 ? " disabled" : "") + ">" + rArrow("M16 10H4M9 5l-5 5 5 5") + "<span>Previous</span></button>" +
+          '<ol class="rcards__pages">' + rPageList(pages, rPage).map(function (p) {
+            return p ? '<li><button type="button" class="rcards__page" data-page="' + p + '" aria-label="Page ' + p + '"' + (p === rPage ? ' aria-current="page"' : "") + ">" + p + "</button></li>" : '<li class="rcards__gap" aria-hidden="true">…</li>';
+          }).join("") + "</ol>" +
+          '<button type="button" class="rcards__step" data-page="' + (rPage + 1) + '"' + (rPage === pages ? " disabled" : "") + "><span>Next</span>" + rArrow("M4 10h12M11 5l5 5-5 5") + "</button>";
+      }
+      rCards.forEach(function (card) { card.hidden = shown.indexOf(card) < 0; });
+      if (rNone) rNone.hidden = matches.length > 0;
+      if (scrollUp) { // back to the search box and chips, below the sticky header
+        var top = rTools.getBoundingClientRect().top - (parseFloat(getComputedStyle(doc.documentElement).getPropertyValue("--header-h")) || 80) - 24;
+        if (top < 0) window.scrollTo({ top: window.pageYOffset + top, behavior: "smooth" });
+      }
     };
+    // onclick, not a listener: the pager stays when the cards are swapped in again
+    if (rPager) rPager.onclick = function (e) {
+      var b = e.target.closest("[data-page]");
+      if (!b || b.disabled || b.hasAttribute("aria-current")) return;
+      rPage = +b.getAttribute("data-page");
+      rApply(true);
+      var cur = $("[aria-current]", rPager);
+      if (cur) cur.focus({ preventScroll: true });
+    };
+    rApply();
     rChips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         rType = chip.getAttribute("data-type");
+        rPage = 1;
         rChips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
         rApply();
         track("resource_filter", { type: rType || "all" });
       });
     });
     rSearch.addEventListener("input", function () {
+      rPage = 1;
       rApply();
       clearTimeout(rTimer);
       // One event per pause in typing; the words themselves are never sent
