@@ -2056,10 +2056,10 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   #journey.section--field .step__num { width: 36px; height: 36px; margin-right: 14px; }
   #journey.section--field .step__num svg { width: 24px; height: 24px; }
   /* Home journey on phones: each scene is a scaled-down picture of its desktop frame, not a
-     re-laid-out version. Laid out at its desktop width (672px), then zoomed (--scene-z, set per
-     phone width below this block) to fill 86% of the frame, with the frame's proportions and room */
+     re-laid-out version. Laid out at a small desktop width (560px), then zoomed (--scene-z, set per
+     phone width below this block) to fill 92% of the frame, with the frame's proportions and room */
   #journey .scene__art { aspect-ratio: 771 / 632; min-height: 0; padding: 0; border-radius: 18px; }
-  #journey .scene__art > * { width: 672px; zoom: var(--scene-z, 0.43); }
+  #journey .scene__art > * { width: 560px; zoom: var(--scene-z, 0.55); }
   #journey .proto__body { grid-template-columns: 1fr 1fr; }
   #journey .proto__page { display: grid; }
   .proto__body { grid-template-columns: minmax(0, 1fr); }
@@ -2140,18 +2140,18 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   .proof__head > p { max-width: 44ch; margin-top: 18px; padding: 0; }
   .site-footer__legal { flex-wrap: wrap; }
 }
-/* the Home journey scene zoom on phones: 86% of the frame (viewport less 52px) over 672px, rounded down per step */
-#journey { --scene-z: 0.34; }
-@media (min-width: 340px) { #journey { --scene-z: 0.37; } }
-@media (min-width: 360px) { #journey { --scene-z: 0.39; } }
-@media (min-width: 375px) { #journey { --scene-z: 0.41; } }
-@media (min-width: 390px) { #journey { --scene-z: 0.43; } }
-@media (min-width: 410px) { #journey { --scene-z: 0.46; } }
-@media (min-width: 440px) { #journey { --scene-z: 0.5; } }
-@media (min-width: 480px) { #journey { --scene-z: 0.55; } }
-@media (min-width: 520px) { #journey { --scene-z: 0.6; } }
-@media (min-width: 560px) { #journey { --scene-z: 0.65; } }
-@media (min-width: 600px) { #journey { --scene-z: 0.7; } }
+/* the Home journey scene zoom on phones: 92% of the frame (viewport less 52px) over 560px, rounded down per step */
+#journey { --scene-z: 0.44; }
+@media (min-width: 340px) { #journey { --scene-z: 0.47; } }
+@media (min-width: 360px) { #journey { --scene-z: 0.5; } }
+@media (min-width: 375px) { #journey { --scene-z: 0.53; } }
+@media (min-width: 390px) { #journey { --scene-z: 0.55; } }
+@media (min-width: 410px) { #journey { --scene-z: 0.58; } }
+@media (min-width: 440px) { #journey { --scene-z: 0.63; } }
+@media (min-width: 480px) { #journey { --scene-z: 0.7; } }
+@media (min-width: 520px) { #journey { --scene-z: 0.76; } }
+@media (min-width: 560px) { #journey { --scene-z: 0.83; } }
+@media (min-width: 600px) { #journey { --scene-z: 0.9; } }
 
 /* 20. Reduced motion ------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -3797,11 +3797,12 @@ p.event__date b { font-size: clamp(36px, 3vw, 46px); letter-spacing: -0.03em; }
   .bw-flow dd { margin-left: 36px; }
   /* Build and Start Your AI Journey outputs on phones: each is a scaled-down picture of its desktop
      frame, not a re-laid-out version. Same layout as desktop, drawn smaller (everything inside is
-     em-based), with the frame's proportions and room around it. The em width of each graphic on
-     desktop: 48.3 (Build), 43.2 (Start Your AI Journey kit scenes) */
-  .bw-story__art { container-type: inline-size; aspect-ratio: 771 / 632; padding: 7%; }
-  .bw-story__art > * { font-size: calc(100cqw / 48.3); }
-  .bw-kit .bw-story__art > * { font-size: calc(100cqw / 43.2); }
+     em-based), with the frame's proportions and room around it. Laid out a little narrower than
+     desktop (38em; desktop is 48.3 Build, 43.2 Start Your AI Journey) so it reads larger. The kit
+     scenes are taller, so their frame is a little taller too */
+  .bw-story__art { container-type: inline-size; aspect-ratio: 771 / 632; padding: 4.5%; }
+  .bw-story__art > * { font-size: calc(100cqw / 38); }
+  .bw-kit .bw-story__art { aspect-ratio: 771 / 700; }
   /* the parts sized in px elsewhere follow the picture's scale: the kit cover (its desktop sizes in
      em) and the task sheet (a table does not always inherit its font size) */
   .bw-story__art .bw-kitpage__table { font-size: 1em; }
