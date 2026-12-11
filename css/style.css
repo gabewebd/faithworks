@@ -2041,9 +2041,10 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
     box-shadow: 0 0 0 5px rgb(255 255 255 / 0.72), 0 0 0 6px rgb(239 172 186 / 0.6), 0 0 12px 5px rgb(239 172 186 / 0.22), 0 12px 24px -14px rgb(26 26 26 / 0.3); }
   .hchat__you, .hchat__bubble, .hchat__input { display: none; }
   .hchat__avatar { width: 38px; height: 38px; box-shadow: none; }
-  /* the graphics inside the cards (Home journey, Build and Start Your AI Journey outputs, the kit
-     preview) draw at 80% on phones: the card keeps its width, everything in it is smaller */
-  #journey .scene__art, .bw-case__art, .kit-preview { zoom: 0.8; }
+  /* the kit preview draws at 80% on phones: the card keeps its width, everything in it is smaller.
+     The Home journey scenes and the Build and Start Your AI Journey outputs scale as whole pictures
+     instead (#journey below; the Build styles' max-width 680px block) */
+  .kit-preview { zoom: 0.8; }
   .flow__tabs button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 64px; padding: 12px; font-size: 14px; line-height: 1.25; }
   .flow__tab-icon { width: 32px; height: 32px; border-radius: 9px; }
   .flow__tab-icon svg { width: 17px; height: 17px; }
@@ -2054,44 +2055,13 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   #journey.section--field .step { min-height: 56px; padding: 10px 16px 10px 12px; font-size: 18px; }
   #journey.section--field .step__num { width: 36px; height: 36px; margin-right: 14px; }
   #journey.section--field .step__num svg { width: 24px; height: 24px; }
-  .scene__art { min-height: 0; padding: 18px; }
-  .apply { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .apply__core { grid-template-columns: 64px auto; align-items: center; justify-content: center; }
-  .apply__core svg { width: 64px; height: 64px; }
-  .apply__core::before, .apply__core::after { display: none; }
-  .pipe__step { grid-template-columns: 36px minmax(0, 1fr); }
-  .pipe__chip { grid-column: 2; justify-self: start; }
-  .pipe__step:not(:last-child)::after { left: 31px; }
-  .improve .motif { height: 150px; }
-  .compare { grid-template-columns: minmax(0, 1fr); }
-  .compare__loop { grid-auto-flow: column; }
-  .learn { grid-template-columns: minmax(0, 1fr); grid-template-areas: "topics" "notes" "assistant"; }
-  .learn__note:not(.learn__note--pick) { display: none; }
-  /* journey graphics on phones: each scene keeps only the part that tells its step (about 220-300px tall) */
-  #journey .scene__art { padding: 14px; border-radius: 18px; }
-  #journey .learn { gap: 12px; }
-  #journey .learn__topics span:nth-child(n+4), #journey .learn__notes, #journey .learn__suggest { display: none; }
-  #journey .learn__assistant { padding: 14px; }
-  #journey .apply { gap: 10px; }
-  #journey .apply__doc { padding: 12px 14px; }
-  #journey .apply__doc--in .apply__title { margin: 0; }
-  #journey .apply__label, #journey .apply__inputs, #journey .apply__lines li:nth-child(n+3) { display: none; }
-  #journey .apply__core { grid-template-columns: 40px auto; gap: 10px; }
-  #journey .apply__core svg { width: 40px; height: 40px; }
-  #journey .apply__title { margin-bottom: 8px; font-size: 15px; }
-  #journey .apply__lines { margin-bottom: 10px; }
-  #journey .pipe { gap: 12px; }
-  #journey .pipe__step { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; }
-  #journey .pipe__icon { width: 32px; height: 32px; border-radius: 10px; }
-  #journey .pipe__icon svg, #journey .pipe__icon--ai .tool { width: 16px; height: 16px; }
-  #journey .pipe__text b { font-size: 13px; }
-  #journey .pipe__text small { display: none; }
-  #journey .pipe__chip { grid-column: auto; padding: 3px 8px; font-size: 11px; }
-  #journey .pipe__step:not(:last-child)::after { left: 27px; height: 12px; }
-  #journey .improve { gap: 0; }
-  #journey .improve .motif { display: none; }
-  #journey .compare { gap: 10px; }
-  #journey .compare__loop { justify-content: center; align-items: center; gap: 8px; }
+  /* Home journey on phones: each scene is a scaled-down picture of its desktop frame, not a
+     re-laid-out version. Laid out at its desktop width (672px), then zoomed (--scene-z, set per
+     phone width below this block) to fill 86% of the frame, with the frame's proportions and room */
+  #journey .scene__art { aspect-ratio: 771 / 632; min-height: 0; padding: 0; border-radius: 18px; }
+  #journey .scene__art > * { width: 672px; zoom: var(--scene-z, 0.43); }
+  #journey .proto__body { grid-template-columns: 1fr 1fr; }
+  #journey .proto__page { display: grid; }
   .proto__body { grid-template-columns: minmax(0, 1fr); }
   .proto__page { display: none; }
   .business__ways { grid-template-columns: minmax(0, 1fr); }
@@ -2170,6 +2140,18 @@ details p { max-width: 680px; margin: 0 0 20px; color: var(--muted); }
   .proof__head > p { max-width: 44ch; margin-top: 18px; padding: 0; }
   .site-footer__legal { flex-wrap: wrap; }
 }
+/* the Home journey scene zoom on phones: 86% of the frame (viewport less 52px) over 672px, rounded down per step */
+#journey { --scene-z: 0.34; }
+@media (min-width: 340px) { #journey { --scene-z: 0.37; } }
+@media (min-width: 360px) { #journey { --scene-z: 0.39; } }
+@media (min-width: 375px) { #journey { --scene-z: 0.41; } }
+@media (min-width: 390px) { #journey { --scene-z: 0.43; } }
+@media (min-width: 410px) { #journey { --scene-z: 0.46; } }
+@media (min-width: 440px) { #journey { --scene-z: 0.5; } }
+@media (min-width: 480px) { #journey { --scene-z: 0.55; } }
+@media (min-width: 520px) { #journey { --scene-z: 0.6; } }
+@media (min-width: 560px) { #journey { --scene-z: 0.65; } }
+@media (min-width: 600px) { #journey { --scene-z: 0.7; } }
 
 /* 20. Reduced motion ------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -3583,7 +3565,7 @@ p.event__date b { font-size: clamp(36px, 3vw, 46px); letter-spacing: -0.03em; }
 .bw-learn .numbered li:nth-child(even)::before, .bw-learn .ticks li:nth-child(even)::before { background-color: var(--yellow); }
 .bw-learn .small { margin: 20px 0 0; }
 /* the Community page's group (templates/community.html): the kit's Next step rows, a label column wide enough for "Encouragement" */
-@media (min-width: 681px) { .bw-learn .bw-kitpage__next li { grid-template-columns: 0.72em 9.5em minmax(0, 1fr); } }
+.bw-learn .bw-kitpage__next li { grid-template-columns: 0.72em 9.5em minmax(0, 1fr); }
 
 /* 6a. The learning path: three frosted steps on a hairline, a Faith Pink node where each meets it */
 .bw-path { position: relative; display: grid; gap: 0.9em; padding-left: 2.6em; }
@@ -3813,18 +3795,21 @@ p.event__date b { font-size: clamp(36px, 3vw, 46px); letter-spacing: -0.03em; }
   .bw-key { flex-direction: column; gap: 10px; }
   .bw-flow__step { grid-template-columns: minmax(0, 1fr); }
   .bw-flow dd { margin-left: 36px; }
-  .bw-cal__days { display: none; }
-  .bw-cal__grid { gap: 0.3em; }
-  .bw-cal__grid span { min-height: 4.4em; padding: 0.45em; font-size: 0.8em; }
-  .bw-cal__bar .bw-tag:not(.bw-tag--done) { display: none; }
-  .bw-inbox, .bw-ask { grid-template-columns: minmax(0, 1fr); }
-  /* Practical use cases on phones: each output keeps its core only (the plan grid, the inbox and its
-     summary, the question and its sourced answer, the page) so the graphics stay short */
-  .bw-uses .bw-case__art { padding: 12px; }
-  .bw-uses .bw-cal__source, .bw-uses .bw-inbox__draft, .bw-uses .bw-ask__docs { display: none; }
-  .bw-uses .bw-cal__grid span { min-height: 3.6em; }
-  .bw-uses .bw-site__shape { height: 7em; }
-  .bw-site__page { padding: 1.2em; gap: 1em; }
+  /* Build and Start Your AI Journey outputs on phones: each is a scaled-down picture of its desktop
+     frame, not a re-laid-out version. Same layout as desktop, drawn smaller (everything inside is
+     em-based), with the frame's proportions and room around it. The em width of each graphic on
+     desktop: 48.3 (Build), 43.2 (Start Your AI Journey kit scenes) */
+  .bw-story__art { container-type: inline-size; aspect-ratio: 771 / 632; padding: 7%; }
+  .bw-story__art > * { font-size: calc(100cqw / 48.3); }
+  .bw-kit .bw-story__art > * { font-size: calc(100cqw / 43.2); }
+  /* the parts sized in px elsewhere follow the picture's scale: the kit cover (its desktop sizes in
+     em) and the task sheet (a table does not always inherit its font size) */
+  .bw-story__art .bw-kitpage__table { font-size: 1em; }
+  .bw-kitpage__pair .kit-preview__cover { aspect-ratio: 3 / 4; min-height: 0; padding: 1.14em; border-radius: 0.63em; }
+  .bw-kitpage__pair .kit-preview__brand { width: 6.57em; padding: 0.32em 0.5em; border-radius: 0.38em; }
+  .bw-kitpage__pair .kit-preview__title { margin: 0.58em 0 0.25em; font-size: 1.52em; }
+  .bw-kitpage__pair .kit-preview__sub { font-size: 0.76em; }
+  .bw-kitpage__pair .kit-preview__arrow { right: 0.125em; bottom: -0.075em; font-size: 5.05em; }
   .bw-panel { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   /* the program output keeps its page (css/style.css hides it in small previews), stacked above the tracker */
   .bw-learn__out .proto__body { grid-template-columns: minmax(0, 1fr); }
@@ -3832,27 +3817,7 @@ p.event__date b { font-size: clamp(36px, 3vw, 46px); letter-spacing: -0.03em; }
   .bw-learn__out .preview__plan li { grid-template-columns: minmax(0, 1fr) auto; }
   .bw-learn__out .preview__plan b { grid-column: 1 / -1; }
   .bw-learn__out .preview__table th, .bw-learn__out .preview__table td { padding: 0.7em 0.6em; }
-  .bw-path { padding-left: 2.2em; }
-  .bw-path__row { grid-template-columns: auto minmax(0, 1fr); padding: 0.9em; }
-  .bw-path__row > .bw-mark { display: none; }
-  .bw-path__row::before { left: -1.4em; width: 1.4em; }
-  .bw-path__row::after { left: calc(-1.4em - 0.36em); }
   .bw-learn .ticks li, .bw-learn .numbered li { font-size: 16px; }
-  /* kit pages: the start page alone (no cover on phones); the sheet's five columns kept inside the page */
-  .bw-kitpage__pair { grid-template-columns: minmax(0, 1fr); }
-  .bw-kitpage__pair .kit-preview__cover { display: none; }
-  .bw-kitpage { padding: 1em; }
-  .bw-kitpage__table th, .bw-kitpage__table td { padding: 0.6em 0.4em; }
-  .bw-kitpage__prompt > span { grid-template-columns: 6.5em minmax(0, 1fr); }
-  .bw-kitpage__next li { grid-template-columns: 0.72em minmax(0, 1fr); }
-  .bw-kitpage__next .bw-lines { display: none; }
-  .bw-kitscene { grid-template-columns: minmax(0, 1fr); }
-  .bw-kitscene > * { grid-row: auto; }
-  .bw-kitscene__side, .bw-kitscene__side--start, .bw-kitscene__side--end { display: flex; flex-wrap: wrap; align-items: start; justify-content: center; align-self: auto; margin: -0.8em 0 0; padding-inline: 0.8em; }
-  .bw-kitscene__side .bw-kitcard { width: auto; max-width: 100%; }
-  .bw-kitscene--below > .bw-kitscene__side { justify-self: stretch; margin: -0.8em 0 0; }
-  .bw-kitscene--below .bw-kitcard { flex-wrap: wrap; gap: 0.6em 1.2em; }
-  .bw-kitcard__head { white-space: nowrap; }
 }
 
 
@@ -4780,7 +4745,6 @@ p.event__date b { font-size: clamp(36px, 3vw, 46px); letter-spacing: -0.03em; }
 
   /* mockups: a narrower stage inside the same frame, so height shrinks with width */
   .pmock--inline .pnet, .pmock--inline .proto { width: min(100%, 270px); margin-inline: auto; }
-  .bw-case__art { padding: 12px; font-size: 10.5px; }
   .preview__chat, .preview__table { max-width: 280px; margin-inline: auto; }
   .kit-preview { gap: 12px; }
   .kit-preview__cover { min-height: 140px; padding: 14px; }
