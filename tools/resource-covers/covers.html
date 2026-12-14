@@ -655,6 +655,7 @@ const GRAD = { // [x1, y1, x2, y2] of a linear gradient, or ["r", cx, cy, r] for
   knowledge: [1920, 0, 0, 0], errors: [0, 1080, 1920, 0], ghkit: ["r", 1920, 0, 2150, false],
   fixit: [0, 1080, 0, 0], webterms: ["r", 0, 540, 2100], webterms2: ["r", 0, 540, 2100],
   sheets: ["r", 1920, 0, 2150], vibe: ["r", 0, 0, 2100, false], seo: [1920, 1080, 0, 0],
+  marketing: [1920, 0, 0, 1080],
 };
 function simpleBg(name) {
   const g = GRAD[name], pink = "#F3BFCA", yellow = "#FCE19C";
@@ -744,6 +745,8 @@ const SIMPLE = {
     desc: "A chat icon on a white tile beside the line Five small tools. Built by you, with AI., with Grok, Claude and ChatGPT below." },
   seo: { title: "Get Your Business Found on Google", hero: { icon: "pin", fill: "pink" }, lines: ["Show up when", "customers search."],
     desc: "The line Show up when customers search. beside a large map pin icon tile, on a pink-to-yellow gradient." },
+  marketing: { title: "Plan a Month of Social Media Posts With AI", hero: { icon: "megaphone", fill: "pink" }, lines: ["A month of posts.", "Planned in one afternoon."],
+    desc: "A megaphone icon on a white tile beside the line A month of posts. Planned in one afternoon." },
 };
 /* ---- Layout variety (2026-11-30, user: "have variety", "I still like the connected web thing, just
    execute it better", then "a text would still benefit those, the web ones look messy, make the logos
@@ -839,6 +842,8 @@ LAYOUT.sheets = ["logos", { tiles: [{ logo: "google-forms-192" }, { logo: "googl
   desc: "Google Forms, Google Sheets, Apps Script, Gmail and Google Calendar on large white tiles above the line Paste it. Run it. Your sheet does the rest." }];
 LAYOUT.seo = ["logos", { tiles: [{ logo: "google-g" }, { logo: "google-business-profile" }, { logo: "google-maps" }, { logo: "google-search-console" }], s: 230,
   desc: "Google, Google Business Profile, Google Maps and Google Search Console on large white tiles above the line Show up when customers search." }];
+LAYOUT.marketing = ["chain", { tiles: [{ icon: "week", fill: "yellow" }, { logo: "chatgpt" }, { icon: "megaphone", fill: "pink" }],
+  desc: "The line A month of posts. Planned in one afternoon. above a calendar icon, ChatGPT and a megaphone icon joined by straight lines." }];
 // LAYOUT.vibe removed 2026-12-04 (user: style it like the Role Engineering cover) - SIMPLE tile layout
 
 /* ---- Drawings layout (2026-12-01, user: the web-terms cover looked like the previous one) --------
