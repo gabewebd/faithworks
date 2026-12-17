@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc } from "./layout.mjs";
-import { imgTag, resolveImage, imageIds } from "./gallery.mjs";
+import { imgTag, resolveImage, imageIds, photo } from "./gallery.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const archive = JSON.parse(readFileSync(join(ROOT, "data/events.json"), "utf8"));
@@ -91,26 +91,27 @@ export function spansFor(n) {
   return [...out, ...tailSpans(n % 5)];
 }
 
-// Tiles crop landscape photos to square or portrait shapes (object-fit: cover), so the photo is
-// drawn wider than its tile: these name that drawn width, so high-density screens get a sharp file.
-const SIZES = {
-  large: "(min-width: 1000px) 80vw, 100vw",
-  tall: "(min-width: 1000px) 60vw, 100vw",
-  small: "(min-width: 1000px) 40vw, 100vw",
-  row: "(min-width: 1000px) 50vw, 100vw",
+// Each tile keeps its photo's own shape (--ar, width / height): css/style.css lays the gallery out
+// as justified rows, so landscape photos stay landscape and nothing is cropped. A tile is about
+// --ar times the row height wide (rows about 210px high on wide screens, up to ~280px when a row stretches).
+const ratio = (it) => {
+  if (!it.photo) return 1.5;
+  const p = photo(it.photo);
+  return Math.round((p.width / p.height) * 1000) / 1000;
 };
+const sizesFor = (ar) => `(min-width: 1001px) ${Math.ceil(ar * 280)}px, ${Math.ceil(ar * 200)}px`;
 
-function tileImg(it, kind) {
-  if (it.photo) return imgTag(it.photo, { sizes: SIZES[kind], alt: it.alt, position: it.position });
+function tileImg(it, ar) {
+  if (it.photo) return imgTag(it.photo, { sizes: sizesFor(ar), alt: it.alt, position: it.position });
   return `<img src="${esc(it.url)}" alt="${esc(it.alt || "")}" loading="lazy" decoding="async">`;
 }
 
 export function masonry(items, { label } = {}) {
   const spans = spansFor(items.length);
   const tiles = items.map((it, i) => {
-    const s = spans[i];
-    const style = `--c:${s.d[0]};--r:${s.d[1]};--ct:${s.t[0]};--rt:${s.t[1]};--cm:${s.m[0]};--rm:${s.m[1]}`;
-    return `<li class="mgrid__tile mgrid__tile--${s.kind}" style="${style}"><figure>${tileImg(it, s.kind)}${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure></li>`;
+    const s = spans[i], ar = ratio(it);
+    const style = `--c:${s.d[0]};--r:${s.d[1]};--ct:${s.t[0]};--rt:${s.t[1]};--cm:${s.m[0]};--rm:${s.m[1]};--ar:${ar}`;
+    return `<li class="mgrid__tile mgrid__tile--${s.kind}" style="${style}"><figure>${tileImg(it, ar)}${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ""}</figure></li>`;
   });
   return `<ul class="mgrid" role="list"${label ? ` aria-label="${esc(label)}"` : ""}>
           ${tiles.join("\n          ")}
@@ -147,7 +148,8 @@ export function photoMarquee(items, { label } = {}) {
    plain horizontal scroller. Every photo appears once: nothing is duplicated to fake a loop. */
 const ROWS = 3;
 const ROW_DIRS = ["left", "right", "left"];
-// Width patterns per row, offset so tile edges never line up between rows
+// Width patterns per row, offset so tile edges never line up between rows (now only for CMS-only
+// images whose size is unknown: registered photos use their own width / height)
 const ROW_RATIOS = [
   [1.7, 0.9, 1.45, 1.15, 1.8, 1.3],
   [1.15, 1.8, 0.9, 1.5, 1.25, 1.6],
@@ -158,7 +160,8 @@ export function scrollRows(items, { label } = {}) {
   const rows = Array.from({ length: ROWS }, () => []);
   items.forEach((it, i) => rows[i % ROWS].push(it));
   const tile = (it, r, i) => {
-    const ar = ROW_RATIOS[r][i % ROW_RATIOS[r].length];
+    // a registered photo keeps its own shape; a CMS-only image (size unknown) takes the row pattern
+    const ar = it.photo ? ratio(it) : ROW_RATIOS[r][i % ROW_RATIOS[r].length];
     const sizes = `(max-width: 640px) ${Math.round(38 * ar)}vw, ${Math.round(16 * ar)}vw`;
     const img = it.photo
       ? imgTag(it.photo, { sizes, alt: it.alt, position: it.position })

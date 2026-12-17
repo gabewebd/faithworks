@@ -1071,9 +1071,11 @@ body[data-page="/"] main { background: linear-gradient(var(--white), var(--paper
    Trusted by: the logo list is written twice (tools/trusted-by.mjs), so sliding the track by
    half its width loops without a jump. CSS only; js/main.js §11 adds a pause button. Hover or
    focus pauses it; reduced motion shows one still, wrapped row. Logos stay monochrome.
-   Events gallery: a 12/6/2-column grid whose tiles carry their own spans (--c/--r desktop,
-   --ct/--rt tablet, --cm/--rm phone; tools/event-gallery.mjs), so each band of five fills its
-   rectangle exactly and the reading order is the order of the list. On the homepage
+   Events gallery: justified rows. Each tile carries its photo's shape (--ar, width / height;
+   tools/event-gallery.mjs) and grows in proportion to it, so every tile in a row has the same
+   height, the row fills the width, and landscape photos stay landscape: nothing is cropped or
+   zoomed. The ::after filler keeps the last row at its natural size. (The --c/--r spans the tiles
+   still carry are unused.) On the homepage
    (.egallery--bleed) the section is not a .wrap: the photos run as three full-bleed rows that the
    page scroll slides sideways (.srows, below). */
 .trusted { padding-block: clamp(28px, 3.6vw, 52px) clamp(8px, 1.2vw, 16px); }
@@ -1104,9 +1106,10 @@ body[data-page="/"] main { background: linear-gradient(var(--white), var(--paper
 
 .section-head > .egallery__intro, .section-head > .latest__intro { grid-column: 9 / -1; display: grid; justify-items: start; gap: 14px; padding-bottom: 0.35em; }
 .egallery__intro p, .latest__intro p { max-width: 40ch; margin: 0; font-size: var(--fs-lead); }
-.mgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(40px, 4.6vw, 66px); grid-auto-flow: dense; gap: clamp(10px, 1.1vw, 16px); margin: 0; padding: 0; list-style: none; }
-.mgrid__tile { grid-column: span var(--c); grid-row: span var(--r); min-width: 0; }
-.mgrid__tile figure { position: relative; height: 100%; margin: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--stone); transition: translate 700ms var(--ease-expo), box-shadow 700ms var(--ease-expo); }
+.mgrid { --h: clamp(170px, 13.4vw, 210px); display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(10px, 1.1vw, 16px); margin: 0; padding: 0; list-style: none; }
+.mgrid::after { content: ""; flex: 10000 1 0px; }
+.mgrid__tile { position: relative; flex: var(--ar, 1.5) 1 calc(var(--ar, 1.5) * var(--h)); aspect-ratio: var(--ar, 1.5); min-width: 0; }
+.mgrid__tile figure { position: absolute; inset: 0; margin: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--stone); transition: translate 700ms var(--ease-expo), box-shadow 700ms var(--ease-expo); }
 .mgrid__tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--ease-expo); }
 .mgrid__tile figcaption { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 6px 12px; border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); font-size: 13px; font-weight: 600; line-height: 1.3; opacity: 0; translate: 0 6px; transition: opacity var(--dur) var(--ease-out), translate var(--dur) var(--ease-out); }
 @media (hover: hover) {
@@ -1115,11 +1118,10 @@ body[data-page="/"] main { background: linear-gradient(var(--white), var(--paper
 }
 .mgrid__tile figcaption { display: none; }
 .egallery--bleed { container-type: inline-size; }
-.egallery--bleed .mgrid { --cols: 12; --k: 0.72; --g: clamp(6px, 0.7vw, 12px); gap: var(--g); grid-auto-rows: calc((100cqi - (var(--cols) - 1) * var(--g)) / var(--cols) * var(--k)); }
+.egallery--bleed .mgrid { --g: clamp(6px, 0.7vw, 12px); --h: clamp(170px, 13.4cqi, 230px); gap: var(--g); }
 @media (max-width: 1000px) {
-  .mgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(44px, 7.4vw, 66px); }
-  .egallery--bleed .mgrid { --cols: 6; --k: 0.6; }
-  .mgrid__tile { grid-column: span var(--ct); grid-row: span var(--rt); }
+  .mgrid { --h: clamp(130px, 18vw, 170px); }
+  .egallery--bleed .mgrid { --h: clamp(130px, 18cqi, 170px); }
 }
 @media (max-width: 900px) { .section-head > .egallery__intro, .section-head > .latest__intro { grid-column: 1 / -1; } .section-head > .latest__intro { margin-top: 18px; } }
 
@@ -1171,10 +1173,9 @@ body[data-page="/"] main { background: linear-gradient(var(--white), var(--paper
 .pmarquee__tile--anchor figure { width: clamp(300px, 40vw, 600px); }
 .pmarquee__tile:not(.pmarquee__tile--anchor) figure { width: clamp(200px, 22vw, 340px); }
 @media (max-width: 640px) {
-  .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(34px, 11vw, 54px); gap: 8px; }
-  .egallery--bleed .mgrid { --cols: 2; --k: 0.3; --g: 6px; }
-  .mgrid__tile { grid-column: span var(--cm); grid-row: span var(--rm); }
-  /* 10px is --r: each tile's inline --r (its row span, tools/event-gallery.mjs) shadows the token here */
+  .mgrid { --h: 100px; gap: 8px; }
+  .egallery--bleed .mgrid { --h: 100px; --g: 6px; }
+  /* 10px is --r: each tile's inline --r (its old row span, tools/event-gallery.mjs) shadows the token here */
   .mgrid__tile figure { border-radius: 10px; }
   .mgrid__tile figcaption { left: 8px; bottom: 8px; padding: 4px 10px; font-size: 12px; }
 }

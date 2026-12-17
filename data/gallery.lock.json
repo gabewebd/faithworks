@@ -734,16 +734,6 @@
     ],
     "crop": null
   },
-  "event-photo-072": {
-    "width": 208,
-    "height": 214,
-    "widths": [
-      208,
-      208,
-      208
-    ],
-    "crop": null
-  },
   "event-photo-073": {
     "width": 1920,
     "height": 802,
@@ -1104,16 +1094,6 @@
     ],
     "crop": null
   },
-  "event-photo-109": {
-    "width": 703,
-    "height": 399,
-    "widths": [
-      640,
-      703,
-      703
-    ],
-    "crop": null
-  },
   "event-photo-110": {
     "width": 853,
     "height": 495,
@@ -1194,26 +1174,6 @@
     ],
     "crop": null
   },
-  "event-photo-118": {
-    "width": 627,
-    "height": 339,
-    "widths": [
-      627,
-      627,
-      627
-    ],
-    "crop": null
-  },
-  "event-photo-119": {
-    "width": 705,
-    "height": 288,
-    "widths": [
-      640,
-      705,
-      705
-    ],
-    "crop": null
-  },
   "event-photo-120": {
     "width": 1906,
     "height": 898,
@@ -1251,16 +1211,6 @@
       640,
       1280,
       1920
-    ],
-    "crop": null
-  },
-  "event-photo-124": {
-    "width": 661,
-    "height": 378,
-    "widths": [
-      640,
-      661,
-      661
     ],
     "crop": null
   },
