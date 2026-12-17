@@ -198,6 +198,546 @@
       "src": "assets/images/ai-claude8.JPG",
       "alt": "Participants with laptops at round tables in a hotel function room, facing the screen at the front.",
       "position": "50% 60%"
+    },
+    "event-photo-031": {
+      "src": "assets/images/gallery/event-photo-031.jpg",
+      "alt": "Participants at laptops in a hotel function room, slides on the screen."
+    },
+    "event-photo-032": {
+      "src": "assets/images/gallery/event-photo-032.jpg",
+      "alt": "A large group photo of workshop participants in a hotel ballroom."
+    },
+    "event-photo-033": {
+      "src": "assets/images/gallery/event-photo-033.jpg",
+      "alt": "Participants pose together in front of a red-curtained stage after a session."
+    },
+    "event-photo-034": {
+      "src": "assets/images/gallery/event-photo-034.jpg",
+      "alt": "Trainees stand behind rows of computer desks in a training room."
+    },
+    "event-photo-035": {
+      "src": "assets/images/gallery/event-photo-035.jpg",
+      "alt": "A group selfie at a festive dinner under hanging lanterns."
+    },
+    "event-photo-036": {
+      "src": "assets/images/gallery/event-photo-036.jpg",
+      "alt": "Four women hold certificates in front of a floral stage backdrop."
+    },
+    "event-photo-037": {
+      "src": "assets/images/gallery/event-photo-037.jpg",
+      "alt": "A speaker with a microphone talks with participants standing at the front of the room."
+    },
+    "event-photo-038": {
+      "src": "assets/images/gallery/event-photo-038.jpg",
+      "alt": "Guests gathered around a round dinner table at an evening event."
+    },
+    "event-photo-039": {
+      "src": "assets/images/gallery/event-photo-039.jpg",
+      "alt": "Attendees pose around a dinner table at a business event."
+    },
+    "event-photo-040": {
+      "src": "assets/images/gallery/event-photo-040.jpg",
+      "alt": "A small group poses in a hotel function room after a talk."
+    },
+    "event-photo-041": {
+      "src": "assets/images/gallery/event-photo-041.jpg",
+      "alt": "Speakers and guests pose on stage in front of a MAX Boracay backdrop."
+    },
+    "event-photo-042": {
+      "src": "assets/images/gallery/event-photo-042.jpg",
+      "alt": "A large group holds flags and banners during a community gathering."
+    },
+    "event-photo-043": {
+      "src": "assets/images/gallery/event-photo-043.jpg",
+      "alt": "A presentation slide on a big screen beside a red stage."
+    },
+    "event-photo-044": {
+      "src": "assets/images/gallery/event-photo-044.jpg",
+      "alt": "A speaker presents slides with the Faith Works name to a room of participants at laptops."
+    },
+    "event-photo-045": {
+      "src": "assets/images/gallery/event-photo-045.jpg",
+      "alt": "A long restaurant table full of guests turning to the camera."
+    },
+    "event-photo-046": {
+      "src": "assets/images/gallery/event-photo-046.jpg",
+      "alt": "Attendees chat in small groups in an office event space."
+    },
+    "event-photo-047": {
+      "src": "assets/images/gallery/event-photo-047.jpg",
+      "alt": "Participants seated at tables while a speaker presents slides."
+    },
+    "event-photo-048": {
+      "src": "assets/images/gallery/event-photo-048.jpg",
+      "alt": "A full room of participants cheers with arms raised at the end of a session."
+    },
+    "event-photo-049": {
+      "src": "assets/images/gallery/event-photo-049.jpg",
+      "alt": "Four people at the Digital Growthscale booth at a business expo."
+    },
+    "event-photo-050": {
+      "src": "assets/images/gallery/event-photo-050.jpg",
+      "alt": "Participants at round tables working on laptops in a hotel ballroom."
+    },
+    "event-photo-051": {
+      "src": "assets/images/gallery/event-photo-051.jpg",
+      "alt": "Participants at laptops during a hands-on session in a bright office."
+    },
+    "event-photo-052": {
+      "src": "assets/images/gallery/event-photo-052.jpg",
+      "alt": "A speaker on stage in front of a large screen in a dark venue."
+    },
+    "event-photo-053": {
+      "src": "assets/images/gallery/event-photo-053.jpg",
+      "alt": "A speaker beside a large screen presenting slides in a dark room."
+    },
+    "event-photo-054": {
+      "src": "assets/images/gallery/event-photo-054.jpg",
+      "alt": "Graduates hold certificates in a row at the front of a training room."
+    },
+    "event-photo-055": {
+      "src": "assets/images/gallery/event-photo-055.jpg",
+      "alt": "A large crowd of participants gathered for a group photo in a conference hall."
+    },
+    "event-photo-056": {
+      "src": "assets/images/gallery/event-photo-056.jpg",
+      "alt": "A wide group photo of participants in a conference hall."
+    },
+    "event-photo-057": {
+      "src": "assets/images/gallery/event-photo-057.jpg",
+      "alt": "A speaker at a lectern with a microphone, slides on the screen behind."
+    },
+    "event-photo-058": {
+      "src": "assets/images/gallery/event-photo-058.jpg",
+      "alt": "Participants stand and mingle between tables in a workshop room."
+    },
+    "event-photo-059": {
+      "src": "assets/images/gallery/event-photo-059.jpg",
+      "alt": "A presenter points to a slide of AI tools and prompts."
+    },
+    "event-photo-060": {
+      "src": "assets/images/gallery/event-photo-060.jpg",
+      "alt": "A large group of attendees poses together in a conference lobby."
+    },
+    "event-photo-061": {
+      "src": "assets/images/gallery/event-photo-061.jpg",
+      "alt": "Speakers and organisers pose on a stage with a red curtain backdrop."
+    },
+    "event-photo-062": {
+      "src": "assets/images/gallery/event-photo-062.jpg",
+      "alt": "A speaker in a pink blazer poses in front of a sponsor wall."
+    },
+    "event-photo-063": {
+      "src": "assets/images/gallery/event-photo-063.jpg",
+      "alt": "Speakers line up on a pink-lit stage as the audience takes photos."
+    },
+    "event-photo-064": {
+      "src": "assets/images/gallery/event-photo-064.jpg",
+      "alt": "Speakers on a pink-lit stage, seen from the audience."
+    },
+    "event-photo-065": {
+      "src": "assets/images/gallery/event-photo-065.jpg",
+      "alt": "Two attendees talk at an event in an office lobby."
+    },
+    "event-photo-066": {
+      "src": "assets/images/gallery/event-photo-066.jpg",
+      "alt": "Two speakers pose together in a bright venue."
+    },
+    "event-photo-067": {
+      "src": "assets/images/gallery/event-photo-067.jpg",
+      "alt": "Two people pose in front of an event screen."
+    },
+    "event-photo-068": {
+      "src": "assets/images/gallery/event-photo-068.jpg",
+      "alt": "A guest interview on the set of a talk show."
+    },
+    "event-photo-069": {
+      "src": "assets/images/gallery/event-photo-069.jpg",
+      "alt": "A speaker addresses a seated audience in a colourful event space."
+    },
+    "event-photo-070": {
+      "src": "assets/images/gallery/event-photo-070.jpg",
+      "alt": "A coach helps a participant with a printed worksheet at a table."
+    },
+    "event-photo-071": {
+      "src": "assets/images/gallery/event-photo-071.jpg",
+      "alt": "A large group poses in front of The Premier backdrop."
+    },
+    "event-photo-072": {
+      "src": "assets/images/gallery/event-photo-072.jpg",
+      "alt": "A speaker with a microphone at a lectern, a slide on AI prompts behind."
+    },
+    "event-photo-073": {
+      "src": "assets/images/gallery/event-photo-073.jpg",
+      "alt": "A large group photo on a red carpet in an atrium."
+    },
+    "event-photo-074": {
+      "src": "assets/images/gallery/event-photo-074.jpg",
+      "alt": "An audience watches a speaker on stage."
+    },
+    "event-photo-075": {
+      "src": "assets/images/gallery/event-photo-075.jpg",
+      "alt": "Panelists pose under a Building a Career in the Creative Economy backdrop."
+    },
+    "event-photo-076": {
+      "src": "assets/images/gallery/event-photo-076.jpg",
+      "alt": "Participants show off their paintings at a creative workshop."
+    },
+    "event-photo-077": {
+      "src": "assets/images/gallery/event-photo-077.jpg",
+      "alt": "A full room watching a presentation."
+    },
+    "event-photo-078": {
+      "src": "assets/images/gallery/event-photo-078.jpg",
+      "alt": "Guests along a long dinner table wave at the camera."
+    },
+    "event-photo-079": {
+      "src": "assets/images/gallery/event-photo-079.jpg",
+      "alt": "A hotel training room with participants at laptops facing a screen."
+    },
+    "event-photo-080": {
+      "src": "assets/images/gallery/event-photo-080.jpg",
+      "alt": "A small group works at laptops beside a whiteboard in a meeting room."
+    },
+    "event-photo-081": {
+      "src": "assets/images/gallery/event-photo-081.jpg",
+      "alt": "Participants chat on lounge chairs during a casual session."
+    },
+    "event-photo-082": {
+      "src": "assets/images/gallery/event-photo-082.jpg",
+      "alt": "A guest poses in front of a step-and-repeat wall."
+    },
+    "event-photo-083": {
+      "src": "assets/images/gallery/event-photo-083.jpg",
+      "alt": "A gala dinner with guests at round tables in a ballroom."
+    },
+    "event-photo-084": {
+      "src": "assets/images/gallery/event-photo-084.jpg",
+      "alt": "Attendees take a selfie together at a conference."
+    },
+    "event-photo-085": {
+      "src": "assets/images/gallery/event-photo-085.jpg",
+      "alt": "A speaker poses beside the HighLevel Manila sign and mascot."
+    },
+    "event-photo-086": {
+      "src": "assets/images/gallery/event-photo-086.jpg",
+      "alt": "Two attendees chat at a conference."
+    },
+    "event-photo-087": {
+      "src": "assets/images/gallery/event-photo-087.jpg",
+      "alt": "Two attendees chat in front of an exhibitor booth."
+    },
+    "event-photo-088": {
+      "src": "assets/images/gallery/event-photo-088.jpg",
+      "alt": "Two attendees talk beside an exhibit booth."
+    },
+    "event-photo-089": {
+      "src": "assets/images/gallery/event-photo-089.jpg",
+      "alt": "Attendees chat in a crowded conference hall."
+    },
+    "event-photo-090": {
+      "src": "assets/images/gallery/event-photo-090.jpg",
+      "alt": "A group poses in an expo hall."
+    },
+    "event-photo-091": {
+      "src": "assets/images/gallery/event-photo-091.jpg",
+      "alt": "A speaker on the HighLevel stage in front of a large audience."
+    },
+    "event-photo-092": {
+      "src": "assets/images/gallery/event-photo-092.jpg",
+      "alt": "Two attendees pose in a conference corridor."
+    },
+    "event-photo-093": {
+      "src": "assets/images/gallery/event-photo-093.jpg",
+      "alt": "Attendees talk in a conference hallway."
+    },
+    "event-photo-094": {
+      "src": "assets/images/gallery/event-photo-094.jpg",
+      "alt": "Two attendees chat beside the HighLevel Manila booth."
+    },
+    "event-photo-095": {
+      "src": "assets/images/gallery/event-photo-095.jpg",
+      "alt": "A crowd at the conference expo booths."
+    },
+    "event-photo-096": {
+      "src": "assets/images/gallery/event-photo-096.jpg",
+      "alt": "A crowded expo hall lined with booths."
+    },
+    "event-photo-097": {
+      "src": "assets/images/gallery/event-photo-097.jpg",
+      "alt": "Three attendees pose at the Digital Growthscale booth."
+    },
+    "event-photo-098": {
+      "src": "assets/images/gallery/event-photo-098.jpg",
+      "alt": "A group poses together at the conference."
+    },
+    "event-photo-099": {
+      "src": "assets/images/gallery/event-photo-099.jpg",
+      "alt": "An attendee poses at the HighLevel Manila sign."
+    },
+    "event-photo-100": {
+      "src": "assets/images/gallery/event-photo-100.jpg",
+      "alt": "Two attendees pose in a conference hall."
+    },
+    "event-photo-101": {
+      "src": "assets/images/gallery/event-photo-101.jpg",
+      "alt": "Two attendees pose together in a conference hall."
+    },
+    "event-photo-102": {
+      "src": "assets/images/gallery/event-photo-102.jpg",
+      "alt": "Two attendees chat at the conference."
+    },
+    "event-photo-103": {
+      "src": "assets/images/gallery/event-photo-103.jpg",
+      "alt": "The HighLevel stage lit in purple above the crowd."
+    },
+    "event-photo-104": {
+      "src": "assets/images/gallery/event-photo-104.jpg",
+      "alt": "A group poses in front of exhibitor banners."
+    },
+    "event-photo-105": {
+      "src": "assets/images/gallery/event-photo-105.jpg",
+      "alt": "Two women at a whiteboard during a workshop session."
+    },
+    "event-photo-106": {
+      "src": "assets/images/gallery/event-photo-106.jpg",
+      "alt": "A coach helps a participant at a laptop."
+    },
+    "event-photo-107": {
+      "src": "assets/images/gallery/event-photo-107.jpg",
+      "alt": "A large group celebrates together after a session."
+    },
+    "event-photo-108": {
+      "src": "assets/images/gallery/event-photo-108.jpg",
+      "alt": "Leaders pose under a Collaborative Governance backdrop."
+    },
+    "event-photo-109": {
+      "src": "assets/images/gallery/event-photo-109.jpg",
+      "alt": "Participants hold up their certificates around a dinner table."
+    },
+    "event-photo-110": {
+      "src": "assets/images/gallery/event-photo-110.jpg",
+      "alt": "Participants at laptops in a hotel workshop."
+    },
+    "event-photo-111": {
+      "src": "assets/images/gallery/event-photo-111.jpg",
+      "alt": "Participants at laptops watching a presentation."
+    },
+    "event-photo-112": {
+      "src": "assets/images/gallery/event-photo-112.jpg",
+      "alt": "Speakers and guests pose under a leadership event banner."
+    },
+    "event-photo-113": {
+      "src": "assets/images/gallery/event-photo-113.jpg",
+      "alt": "A large group photo in a hotel function room."
+    },
+    "event-photo-114": {
+      "src": "assets/images/gallery/event-photo-114.jpg",
+      "alt": "A panel speaks in front of an Elevate creative community screen."
+    },
+    "event-photo-115": {
+      "src": "assets/images/gallery/event-photo-115.jpg",
+      "alt": "A full room of attendees poses for a group photo."
+    },
+    "event-photo-116": {
+      "src": "assets/images/gallery/event-photo-116.jpg",
+      "alt": "Speakers pose in front of the Elevate screen."
+    },
+    "event-photo-117": {
+      "src": "assets/images/gallery/event-photo-117.jpg",
+      "alt": "A speaker presents to a seated audience in a hotel room."
+    },
+    "event-photo-118": {
+      "src": "assets/images/gallery/event-photo-118.jpg",
+      "alt": "A large, cheerful group photo after a session."
+    },
+    "event-photo-119": {
+      "src": "assets/images/gallery/event-photo-119.jpg",
+      "alt": "A wide group photo of attendees in a function room."
+    },
+    "event-photo-120": {
+      "src": "assets/images/gallery/event-photo-120.jpg",
+      "alt": "Three people wave from an exhibit booth."
+    },
+    "event-photo-121": {
+      "src": "assets/images/gallery/event-photo-121.jpg",
+      "alt": "A large group poses under a Two Voices One Mission screen."
+    },
+    "event-photo-122": {
+      "src": "assets/images/gallery/event-photo-122.jpg",
+      "alt": "Participants at tables in a blue-lit event room."
+    },
+    "event-photo-123": {
+      "src": "assets/images/gallery/event-photo-123.jpg",
+      "alt": "A group poses in front of the Two Voices One Mission screen."
+    },
+    "event-photo-124": {
+      "src": "assets/images/gallery/event-photo-124.jpg",
+      "alt": "A conversation on leather sofas in a podcast studio."
+    },
+    "event-photo-125": {
+      "src": "assets/images/gallery/event-photo-125.jpg",
+      "alt": "Speakers pose in front of the Future of Agencies summit backdrop."
+    },
+    "event-photo-126": {
+      "src": "assets/images/gallery/event-photo-126.jpg",
+      "alt": "Speakers pose together at the Future of Agencies summit."
+    },
+    "event-photo-127": {
+      "src": "assets/images/gallery/event-photo-127.jpg",
+      "alt": "A speaker addresses the audience at the Future of Agencies summit."
+    },
+    "event-photo-128": {
+      "src": "assets/images/gallery/event-photo-128.jpg",
+      "alt": "A packed audience poses for a group photo under chandeliers."
+    },
+    "event-photo-129": {
+      "src": "assets/images/gallery/event-photo-129.jpg",
+      "alt": "A ballroom full of guests at round tables watching the stage."
+    },
+    "event-photo-130": {
+      "src": "assets/images/gallery/event-photo-130.jpg",
+      "alt": "A speaker in a purple suit talks with a guest."
+    },
+    "event-photo-131": {
+      "src": "assets/images/gallery/event-photo-131.jpg",
+      "alt": "A speaker on a blue-lit stage, seen from the audience."
+    },
+    "event-photo-132": {
+      "src": "assets/images/gallery/event-photo-132.jpg",
+      "alt": "A large group photo in a ballroom."
+    },
+    "event-photo-133": {
+      "src": "assets/images/gallery/event-photo-133.jpg",
+      "alt": "A speaker at the AI Business Summit podium beside the big screen."
+    },
+    "event-photo-134": {
+      "src": "assets/images/gallery/event-photo-134.jpg",
+      "alt": "A panel discussion on stage at the AI Business Summit."
+    },
+    "event-photo-135": {
+      "src": "assets/images/gallery/event-photo-135.jpg",
+      "alt": "A speaker at the lectern of a ballroom stage."
+    },
+    "event-photo-136": {
+      "src": "assets/images/gallery/event-photo-136.jpg",
+      "alt": "A speaker walks through the audience under blue lights."
+    },
+    "event-photo-137": {
+      "src": "assets/images/gallery/event-photo-137.jpg",
+      "alt": "A speaker on stage in front of a colourful slide."
+    },
+    "event-photo-138": {
+      "src": "assets/images/gallery/event-photo-138.jpg",
+      "alt": "A ballroom audience at round tables facing the stage."
+    },
+    "event-photo-139": {
+      "src": "assets/images/gallery/event-photo-139.jpg",
+      "alt": "Three guests pose in a hotel hallway."
+    },
+    "event-photo-140": {
+      "src": "assets/images/gallery/event-photo-140.jpg",
+      "alt": "A guest takes a photo of a speaker at an event."
+    },
+    "event-photo-141": {
+      "src": "assets/images/gallery/event-photo-141.jpg",
+      "alt": "Two guests talk at a dinner reception."
+    },
+    "event-photo-142": {
+      "src": "assets/images/gallery/event-photo-142.jpg",
+      "alt": "A large crowd poses in a ballroom."
+    },
+    "event-photo-143": {
+      "src": "assets/images/gallery/event-photo-143.jpg",
+      "alt": "Panelists on stage at the AI Business Summit."
+    },
+    "event-photo-144": {
+      "src": "assets/images/gallery/event-photo-144.jpg",
+      "alt": "Families and children at a costume party under balloon decorations."
+    },
+    "event-photo-145": {
+      "src": "assets/images/gallery/event-photo-145.jpg",
+      "alt": "A crowd of families and kids poses at a costume party."
+    },
+    "event-photo-146": {
+      "src": "assets/images/gallery/event-photo-146.jpg",
+      "alt": "Graduates line up on stage at an AI-Powered Entrepreneurs event."
+    },
+    "event-photo-147": {
+      "src": "assets/images/gallery/event-photo-147.jpg",
+      "alt": "A large graduating group on stage at an AI-Powered Entrepreneurs event."
+    },
+    "event-photo-148": {
+      "src": "assets/images/gallery/event-photo-148.jpg",
+      "alt": "A group photo in front of a teal event backdrop."
+    },
+    "event-photo-149": {
+      "src": "assets/images/gallery/event-photo-149.jpg",
+      "alt": "A team holds certificates in front of their event backdrop."
+    },
+    "event-photo-150": {
+      "src": "assets/images/gallery/event-photo-150.jpg",
+      "alt": "A speaker with a microphone on a teal-lit stage."
+    },
+    "event-photo-151": {
+      "src": "assets/images/gallery/event-photo-151.jpg",
+      "alt": "Guests at a networking event."
+    },
+    "event-photo-152": {
+      "src": "assets/images/gallery/event-photo-152.jpg",
+      "alt": "A speaker on stage in an auditorium."
+    },
+    "event-photo-153": {
+      "src": "assets/images/gallery/event-photo-153.jpg",
+      "alt": "A speaker on a blue-lit stage, seen from the auditorium seats."
+    },
+    "event-photo-154": {
+      "src": "assets/images/gallery/event-photo-154.jpg",
+      "alt": "Honorees pose under a Top 40 backdrop."
+    },
+    "event-photo-155": {
+      "src": "assets/images/gallery/event-photo-155.jpg",
+      "alt": "An auditorium audience watching a presentation."
+    },
+    "event-photo-156": {
+      "src": "assets/images/gallery/event-photo-156.jpg",
+      "alt": "Honorees on stage under the Top 40 banner."
+    },
+    "event-photo-157": {
+      "src": "assets/images/gallery/event-photo-157.jpg",
+      "alt": "The Top 40 awards stage, seen from the audience."
+    },
+    "event-photo-158": {
+      "src": "assets/images/gallery/event-photo-158.jpg",
+      "alt": "An audience watching the Top 40 awards."
+    },
+    "event-photo-159": {
+      "src": "assets/images/gallery/event-photo-159.jpg",
+      "alt": "A speaker on the big screen at the Top 40 event."
+    },
+    "event-photo-160": {
+      "src": "assets/images/gallery/event-photo-160.jpg",
+      "alt": "A speaker presents to an audience in a blue-lit hall."
+    },
+    "event-photo-161": {
+      "src": "assets/images/gallery/event-photo-161.jpg",
+      "alt": "Participants in a busy training hall."
+    },
+    "event-photo-162": {
+      "src": "assets/images/gallery/event-photo-162.jpg",
+      "alt": "A group poses at the front of a room with the Faith Works name on screen."
+    },
+    "event-photo-163": {
+      "src": "assets/images/gallery/event-photo-163.jpg",
+      "alt": "Participants at tables in a hotel workshop room."
+    },
+    "event-photo-164": {
+      "src": "assets/images/gallery/event-photo-164.jpg",
+      "alt": "Participants in a dim workshop room watching the screen."
+    },
+    "event-photo-165": {
+      "src": "assets/images/gallery/event-photo-165.jpg",
+      "alt": "An attendee poses in front of the HighLevel Manila stage."
     }
   },
   "pages": {
