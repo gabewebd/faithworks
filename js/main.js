@@ -121,12 +121,129 @@ window.__fwMainLoaded = true;
   }
 
   /* ---- 3. Header + navigation -------------------------------------------- */
+  /* Nav dropdowns: "Learn AI" and "About" gain a small panel of related pages. They're built here, not
+     in each page's markup, so every page (the GHL ones too) gets them from the CDN. Without JS the two
+     parent links still work as plain links. Desktop: opens on hover, or with the chevron button
+     (Enter/Space), Esc closes. Phones: the sub-pages sit indented under their parent in the menu. */
+  var NAV_ICONS = {
+    learn: '<path d="M12 8c-1.9-1.4-4.4-2.1-7.5-2.1v11.7c3.1 0 5.6.7 7.5 2.1 1.9-1.4 4.4-2.1 7.5-2.1V5.9C16.4 5.9 13.9 6.6 12 8z"/><path d="M12 8v11.6"/><circle class="nav-ico__dot" cx="12" cy="3.2" r="2"/>',
+    events: '<rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><circle class="nav-ico__dot" cx="15.5" cy="14.8" r="2.1"/>',
+    community: '<circle cx="6" cy="17" r="2.3"/><circle cx="18" cy="17" r="2.3"/><path d="M7.2 15 10.6 9M16.8 15 13.4 9M8.4 17h7.2"/><circle class="nav-ico__dot" cx="12" cy="6.6" r="2.7"/>',
+    about: '<circle cx="12" cy="9" r="3.3"/><path d="M5.5 19.5c.8-3.5 3.4-5.4 6.5-5.4s5.7 1.9 6.5 5.4"/><circle class="nav-ico__dot" cx="18.6" cy="5" r="2.1"/>',
+    speaking: '<rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.8 11.3a6.2 6.2 0 0 0 12.4 0M12 17.5v3M9 20.5h6"/><circle class="nav-ico__dot" cx="19.6" cy="5" r="2"/>',
+    contact: '<rect x="3.5" y="6" width="15.5" height="12.5" rx="2.5"/><path d="m4.6 7.6 6.65 5.2 6.65-5.2"/><circle class="nav-ico__dot" cx="19.4" cy="6" r="2.4"/>'
+  };
+  var NAV_GROUPS = [
+    { parent: "/learn", id: "learn", label: "Learn AI", also: ["/programs"], items: [
+      ["/learn", "Learn AI", "Programs for practical, everyday skills", "learn"],
+      ["/workshops", "Workshops & events", "Hands-on sessions and masterclasses", "events"],
+      ["/community", "Community", "Keep learning with others", "community"]
+    ] },
+    { parent: "/about", id: "about", label: "About", items: [
+      ["/about", "About Faith Works", "Meet Faith Natividad and her story", "about"],
+      ["/speaking", "Speaking & partnerships", "Book Faith for your event or brand", "speaking"],
+      ["/contact", "Contact", "Tell us what you're looking for", "contact"]
+    ] }
+  ];
+  function navGroups(nav) {
+    if (!nav || $(".nav-group", nav)) return;
+    var clean = function (p) { return p.replace(/\/+$/, "") || "/"; };
+    var path = clean(location.pathname);
+    var desktop = window.matchMedia("(min-width: 1241px)");
+    var built = [], current = null;
+    NAV_GROUPS.forEach(function (g) {
+      var link = $$(":scope > a:not(.btn)", nav).filter(function (a) { return clean(a.pathname) === g.parent; })[0];
+      if (!link) return;
+      var wrap = doc.createElement("div");
+      wrap.className = "nav-group";
+      var btn = doc.createElement("button");
+      btn.type = "button";
+      btn.className = "nav-group__toggle";
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", "nav-panel-" + g.id);
+      btn.setAttribute("aria-label", "More in " + g.label);
+      btn.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+      var panel = doc.createElement("div");
+      panel.className = "nav-panel";
+      panel.id = "nav-panel-" + g.id;
+      var under = function (p) { return path === p || path.indexOf(p + "/") === 0; };
+      var here = (g.also || []).some(under);
+      panel.innerHTML = '<ul class="nav-panel__list" role="list">' + g.items.map(function (it) {
+        var on = under(it[0]);
+        if (on) here = true;
+        return '<li' + (it[0] === g.parent ? ' class="nav-panel__overview"' : "") + '><a class="nav-item" href="' + it[0] + '"' + (on ? ' aria-current="page"' : "") + '>' +
+          '<span class="nav-item__ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + NAV_ICONS[it[3]] + "</svg></span>" +
+          '<span class="nav-item__text"><span class="nav-item__title">' + it[1] + '</span><span class="nav-item__desc">' + it[2] + "</span></span></a></li>";
+      }).join("") + "</ul>";
+      link.parentNode.insertBefore(wrap, link);
+      wrap.append(link, btn, panel);
+      if (here) current = link;
+      built.push({ wrap: wrap, btn: btn, timer: 0 });
+    });
+    if (!built.length) return;
+    // A sub-page lights up its parent (e.g. /speaking under About), not whatever the page itself marked.
+    // The GHL global header marks its own pick on DOMContentLoaded, after this deferred file runs, so mark again then.
+    function markParent() {
+      if (!current) return;
+      $$(":scope > a[aria-current], :scope > .nav-group > a[aria-current]", nav).forEach(function (a) { a.removeAttribute("aria-current"); });
+      current.setAttribute("aria-current", "page");
+    }
+    markParent();
+    if (doc.readyState !== "complete") {
+      doc.addEventListener("DOMContentLoaded", markParent);
+      window.addEventListener("load", markParent);
+    }
+    function set(g, open) {
+      clearTimeout(g.timer);
+      g.wrap.classList.toggle("is-open", open);
+      g.btn.setAttribute("aria-expanded", String(open));
+    }
+    function closeAll(except) { built.forEach(function (g) { if (g !== except) set(g, false); }); }
+    built.forEach(function (g) {
+      g.wrap.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse" || !desktop.matches) return;
+        closeAll(g);
+        set(g, true);
+      });
+      g.wrap.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "mouse" || !desktop.matches) return;
+        clearTimeout(g.timer);
+        // a short grace period, so a diagonal move toward the panel doesn't close it
+        g.timer = setTimeout(function () { set(g, false); }, 160);
+      });
+      g.btn.addEventListener("click", function () {
+        var open = !g.wrap.classList.contains("is-open");
+        closeAll(g);
+        set(g, open);
+      });
+      g.wrap.addEventListener("focusout", function (e) {
+        if (desktop.matches && !g.wrap.contains(e.relatedTarget)) set(g, false);
+      });
+    });
+    doc.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      built.forEach(function (g) {
+        if (!g.wrap.classList.contains("is-open")) return;
+        var inside = g.wrap.contains(doc.activeElement);
+        set(g, false);
+        if (inside) g.btn.focus();
+      });
+    });
+    doc.addEventListener("click", function (e) {
+      built.forEach(function (g) { if (!g.wrap.contains(e.target)) set(g, false); });
+    });
+    var onBp = function () { closeAll(); };
+    if (desktop.addEventListener) desktop.addEventListener("change", onBp); else desktop.addListener(onBp);
+  }
+
   var header = $(".site-header");
   var menu = $(".menu");
   var nav = $("#main-navigation");
+  navGroups(nav);
   if (menu && nav) {
     var setMenu = function (open) {
       nav.classList.toggle("is-open", open);
+      doc.documentElement.classList.toggle("fw-menu-open", open);
       menu.setAttribute("aria-expanded", String(open));
       menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
     };
