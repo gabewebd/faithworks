@@ -2746,8 +2746,8 @@ p.event__date b { font-size: clamp(36px, 3vw, 46px); letter-spacing: -0.03em; }
 @media (min-width: 1241px) and (max-width: 1440px) { .site-header:not(.site-header--campaign) { column-gap: 20px; } }
 
 /* Nav dropdowns (built by main.js §3): "Learn AI" and "About" open a small white panel of related pages.
-   Each row: a brand icon on a Works White tile, a title and one line. Hover or focus turns the tile
-   Faith Pink and the icon's pink lines Charcoal; the page you're on keeps a pink tile. */
+   Each row: a Charcoal icon on a Works White tile, a title and one line. Hover or focus turns the tile
+   Faith Pink; the page you're on keeps a pink tile. */
 .nav-group { position: relative; display: flex; align-items: center; gap: 2px; }
 .nav-group__toggle { display: grid; place-items: center; width: 26px; height: 40px; margin-right: -8px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--ink); cursor: pointer; }
 .nav-group__toggle svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: rotate var(--dur-fast) var(--ease-out); }
@@ -2777,19 +2777,16 @@ p.event__date b { font-size: clamp(36px, 3vw, 46px); letter-spacing: -0.03em; }
 .nav-item:hover, .nav-item:focus-visible { background: var(--stone-2); }
 .nav-item:focus-visible { outline-offset: 0; }
 .nav-item__ico { --tile: var(--paper); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 11px; background: var(--tile); box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
-/* Brand icons, drawn like the Faith Works Community mark: Faith Pink lines, one solid AI Yellow shape, White detail */
+/* Icons, drawn like the Faith Works Community mark (lines, one solid shape, White detail), all in Charcoal */
 .nav-item__ico svg { width: 30px; height: 30px; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: translate var(--dur) var(--ease-out); }
-.nav-item__ico .i-l { stroke: var(--pink); stroke-width: 1.9; transition: stroke var(--dur-fast) var(--ease-out); }
-.nav-item__ico .i-p { fill: var(--pink); stroke: var(--pink); stroke-width: 14; transition: fill var(--dur-fast) var(--ease-out), stroke var(--dur-fast) var(--ease-out); } /* the logo marks, weighted up a touch for icon size */
-.nav-item__ico .i-f { fill: var(--yellow); }
-.nav-item__ico .i-ko { stroke: var(--tile); stroke-width: 1.6; transition: stroke var(--dur-fast) var(--ease-out); } /* a gap where the yellow shape crosses a line */
+.nav-item__ico .i-l { stroke: var(--ink); stroke-width: 1.6; transition: stroke var(--dur-fast) var(--ease-out); }
+.nav-item__ico .i-p { fill: var(--ink); stroke: var(--ink); stroke-width: 6; transition: fill var(--dur-fast) var(--ease-out), stroke var(--dur-fast) var(--ease-out); } /* the logo marks, weighted up a touch for icon size */
+.nav-item__ico .i-f { fill: var(--ink); }
+.nav-item__ico .i-ko { stroke: var(--tile); stroke-width: 1.6; transition: stroke var(--dur-fast) var(--ease-out); } /* a gap where the solid shape crosses a line */
 .nav-item__ico .i-w { stroke: var(--white); stroke-width: 1.5; }
 .nav-item__ico .i-wf { fill: var(--white); }
-.nav-item__ico .i-k { fill: var(--ink); }
-/* Hover, focus and the page you're on: the tile turns Faith Pink and the pink lines turn Charcoal */
+/* Hover, focus and the page you're on: the tile turns Faith Pink */
 .nav-item:hover .nav-item__ico, .nav-item:focus-visible .nav-item__ico, .nav-item[aria-current="page"] .nav-item__ico { --tile: var(--pink); box-shadow: inset 0 0 0 1px var(--pink); }
-.nav-item:hover .i-l, .nav-item:focus-visible .i-l, .nav-item[aria-current="page"] .i-l { stroke: var(--ink); }
-.nav-item:hover .i-p, .nav-item:focus-visible .i-p, .nav-item[aria-current="page"] .i-p { fill: var(--ink); stroke: var(--ink); }
 .nav-item:hover .nav-item__ico svg { translate: 0 -1px; }
 .nav-item__text { display: grid; gap: 2px; min-width: 0; }
 .nav-item__title { font-family: var(--font); font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
