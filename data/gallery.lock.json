@@ -1623,5 +1623,15 @@
       1920
     ],
     "crop": null
+  },
+  "event-photo-166": {
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "crop": null
   }
 }

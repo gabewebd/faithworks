@@ -719,6 +719,11 @@
       "src": "assets/images/gallery/event-photo-165.jpg",
       "alt": "An attendee poses in front of the HighLevel Manila stage."
     }
+ ,
+    "event-photo-166": {
+      "src": "assets/images/gallery/event-photo-166.jpg",
+      "alt": "A large group of Faith Works attendees pose together for a wide photo in a function room after a session."
+    }
   },
   "pages": {
     "home": {
