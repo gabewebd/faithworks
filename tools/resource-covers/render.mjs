@@ -53,6 +53,7 @@ const SCENES = {
   vibe: "vibe-coding-small-business-tools",
   seo: "seo-basics-get-your-business-found-on-google",
   marketing: "plan-a-month-of-social-media-posts-with-ai",
+  devtools: "chrome-devtools-for-beginners",
 };
 const only = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7).split(",").filter(Boolean);
 for (const k of Object.keys(SCENES)) if (only.length && !only.includes(k)) delete SCENES[k];

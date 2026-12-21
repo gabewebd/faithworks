@@ -1,0 +1,143 @@
+<article class="article">
+  <header class="article__head wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/resources/">Resources</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
+    <h1 data-cms-bind="title">Chrome DevTools for Beginners: 5 Checks for Your Website or Landing Page</h1>
+    <p class="article__lead" data-cms-bind="summary">Your browser has a free toolbox built in. Learn to open it, then use it for five quick checks on your website or landing page: how it looks on a phone, what’s missing, why a form does nothing, what slows a page down, and how new wording would look before you change anything.</p>
+    <p class="article__meta" data-cms-component="article-meta"></p>
+  </header>
+  <div class="article__cover wrap" data-cms-component="featured-image"></div>
+  <div class="article__body">
+<p>A customer messages Little Kettle Café: “The booking button doesn’t work.” The owner tries it on their laptop. Nothing happens, and all they can tell the person who built the site is “it’s broken”.</p>
+<p>There’s a better first step, and it’s already on that laptop. Every copy of Google Chrome comes with <strong>DevTools</strong>, a set of panels that show what a web page is doing behind the scenes. You don’t need to write code to get real answers out of it.</p>
+<p>We’ll use Little Kettle Café, the made-up café from our other guides, all the way through. Every screenshot is real Chrome DevTools, opened on a practice version of the café’s site.</p>
+
+<h2 id="open">Open DevTools</h2>
+<p>Go to any website or landing page in Chrome, then use one of these:</p>
+<div class="table-scroll">
+<table class="dt-keys">
+<thead><tr><th scope="col">To open</th><th scope="col">Windows</th><th scope="col">Mac</th></tr></thead>
+<tbody>
+<tr><td>DevTools</td><td><kbd>F12</kbd> or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd></td><td><kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd></td></tr>
+<tr><td>Straight to the Console</td><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>J</kbd></td><td><kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>J</kbd></td></tr>
+<tr><td>The part of the page you’re pointing at</td><td>Right-click › <strong>Inspect</strong></td><td>Right-click › <strong>Inspect</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p>A panel opens beside the page. Hover over a line of code in it and the matching part of the page lights up, with its name and size.</p>
+<figure class="dt-shot">
+<img src="https://files.leadconnectorhq.com/file/6b28ac389e14be218e2b0e69/elements.png" alt="Chrome with DevTools open on the right. The Elements panel lists the page's code, and hovering the line div class hero__copy highlights the café's headline area on the page in blue and green, with a label showing div.hero__copy 520 × 265." width="1600" height="905" loading="lazy" decoding="async">
+<figcaption class="small">DevTools on our practice café site. The highlighted line in the Elements panel lights up the headline area on the page.</figcaption>
+</figure>
+<p>It looks busy, but for everything in this guide you only need three tabs along the top:</p>
+<ul class="dt-panels" aria-label="The three DevTools panels in this guide">
+<li class="dt-panels__item"><strong>Elements</strong>What’s on the page: every heading, image and button.</li>
+<li class="dt-panels__item"><strong>Console</strong>Messages from the page, including what went wrong.</li>
+<li class="dt-panels__item"><strong>Network</strong>Every file the page downloaded: how big, how slow, and which ones are missing.</li>
+</ul>
+<p>Before you start: <strong>nothing you do here changes your real website or landing page.</strong> DevTools only changes the copy of the page on your own screen, and reloading puts it back. Microsoft Edge has the same DevTools and shortcuts; Firefox and Safari have their own versions.</p>
+
+<h2 id="phone">1. See your page on a phone</h2>
+<p>Most customers open your website or landing page on a phone, but you probably check it on a laptop.</p>
+<p>With DevTools open, click the <strong>phone-and-tablet icon</strong> at the top left of the panel (or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>, <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> on a Mac). The page shrinks to phone size. Use the <strong>Dimensions</strong> menu above it to pick a model, such as an iPhone or a Pixel.</p>
+<figure class="dt-shot dt-shot--narrow">
+<img src="https://files.leadconnectorhq.com/file/6b28ac38b5461a1d58f98e4b/device.png" alt="DevTools device mode showing the practice café site at 390 by 844 pixels, the size of an iPhone 12 Pro. The menu cards stack two per row and the third card, Ube cheesecake, shows a broken image." width="1168" height="1208" loading="lazy" decoding="async">
+<figcaption class="small">The same page at phone size (390 × 844). Notice the Ube cheesecake card: its photo is missing on phones too. That’s check 2.</figcaption>
+</figure>
+<p>Scroll through the whole page and look for:</p>
+<ul>
+<li>Text you’d have to zoom in to read.</li>
+<li>Buttons too close together for a thumb.</li>
+<li>Anything cut off at the side, or a menu that doesn’t open.</li>
+</ul>
+<p>Chrome calls this a “first-order approximation”: close, not perfect. Before a big launch, still check on a real phone.</p>
+
+<h2 id="missing">2. Find what’s missing</h2>
+<p>On the café’s menu, the Ube cheesecake shows a little broken-picture icon instead of a photo. To find out why, open the <strong>Network</strong> tab and reload the page (<kbd>Ctrl</kbd> + <kbd>R</kbd>, or <kbd>Cmd</kbd> + <kbd>R</kbd>). The Network tab only records while DevTools is open, so reloading fills it in. Then click <strong>Img</strong> to show only images.</p>
+<figure class="dt-shot">
+<img src="https://files.leadconnectorhq.com/file/6b28ac384654d8717925f487/broken-image.png" alt="The Network panel filtered to Img. Four images are listed; ube-cheesecake.jpg is red with status 404. Beside it, the Ube cheesecake card on the page shows a broken image." width="1296" height="900" loading="lazy" decoding="async">
+<figcaption class="small">Filtered to images. The red row is the missing photo: status 404 means “not found”.</figcaption>
+</figure>
+<p>Anything in red didn’t load. The number in the <strong>Status</strong> column tells you why:</p>
+<ul>
+<li><strong>404:</strong> the file isn’t where the page is looking. Usually it was renamed, moved or deleted, or the name has a typo. Capital letters count too: <code>Ube-Cheesecake.JPG</code> and <code>ube-cheesecake.jpg</code> are different files to a web server.</li>
+<li><strong>500 or above:</strong> a problem on the server’s side. Send this one to whoever hosts your site.</li>
+</ul>
+<p>The fix for our 404 is to upload the photo again with exactly the name the page uses, <code>ube-cheesecake.jpg</code>.</p>
+
+<h2 id="console">3. Find out why a button does nothing</h2>
+<p>Back to the booking form. Open the <strong>Console</strong> tab, then click the button that isn’t working. If something breaks, a red message appears.</p>
+<figure class="dt-shot">
+<img src="https://files.leadconnectorhq.com/file/6b28ac384654d8717925f486/console-error.png" alt="The Console panel showing one red error: Uncaught TypeError: Cannot read properties of null (reading 'value'), at app.js line 10." width="1296" height="450" loading="lazy" decoding="async">
+<figcaption class="small">Clicking “Book my seat” on the practice site. The red line explains why nothing happened.</figcaption>
+</figure>
+<p>You don’t need to understand the message. Two parts matter:</p>
+<ul>
+<li><strong>The message itself:</strong> <code>Cannot read properties of null (reading 'value')</code>. In plain words: the code looked for a box that isn’t there. (On our practice site, someone deleted the “Number of guests” box but left the code that reads it.)</li>
+<li><strong>The blue link on the right:</strong> <code>app.js:10</code>. That’s the file and the line number where it broke. It’s exactly what the person fixing it needs.</li>
+</ul>
+<p>Copy the red text (right-click it › <strong>Copy</strong>, or select it) and send it with a screenshot. If you’d like to understand it first, paste it into ChatGPT or Claude with this prompt (one click selects it):</p>
+<div class="dt-copy" aria-label="Prompt to explain a Console error">
+<p>The [booking form] on my [website / landing page] does nothing when I click the button. Chrome DevTools shows this red error in the Console:</p>
+<p>[paste the red error here, including the file name and line number]</p>
+<p>It is built with [WordPress / Wix / Shopify / GoHighLevel / custom code]. Explain in plain words what is wrong, whether I can fix it myself, and exactly what I should send to the person who manages it.</p>
+</div>
+<p>Some red errors come from browser extensions, not your site, so check again in an Incognito window, where extensions are usually off. Yellow warnings can usually wait: red is what breaks things. Still stuck? Our guide to <a href="/resources/troubleshoot-tech-problems-like-a-developer/">troubleshooting tech problems</a> covers what to try next.</p>
+
+<h2 id="slow">4. See what makes a page slow</h2>
+<p>A slow page loses customers, especially on mobile data. In the <strong>Network</strong> tab, with <strong>All</strong> selected, reload the page and look at two places: the <strong>Size</strong> and <strong>Time</strong> columns, and the summary bar at the bottom.</p>
+<figure class="dt-shot">
+<img src="https://files.leadconnectorhq.com/file/6b28ac382bf66533598b6337/slow-page.png" alt="The Network panel listing seven files. hero-latte-art.jpg is 9,789 kB and took 4.65 seconds, while every other file is under 4 kB and loaded in milliseconds." width="1296" height="705" loading="lazy" decoding="async">
+<figcaption class="small">One photo is almost 10 MB and takes 4.65 seconds. Every other file on the page together is under 15 kB.</figcaption>
+</figure>
+<p>Click the <strong>Size</strong> heading to put the biggest files first. Usually it’s a photo straight from a phone or camera. The café’s main photo is 5,200 pixels wide for a space about 1,200 pixels wide. The fix needs no code:</p>
+<ul>
+<li><strong>Resize it.</strong> A full-width photo rarely needs to be wider than about 2,000 pixels. Smaller pictures need even less.</li>
+<li><strong>Compress it.</strong> Free tools like <a href="https://squoosh.app/" target="_blank" rel="noopener">Squoosh</a> shrink a photo a lot with no difference you’d notice. Aim for a few hundred kB per photo, not several MB.</li>
+<li><strong>Upload it</strong> with the same name and check again.</li>
+</ul>
+<p>To feel what a customer on mobile data feels, change <strong>No throttling</strong> to <strong>Slow 4G</strong> and reload (set it back after). For a full report, try Google’s free <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a>. Speed matters for search too, as our <a href="/resources/seo-basics-get-your-business-found-on-google/">SEO basics guide</a> explains.</p>
+
+<h2 id="wording">5. Try new wording before you change it</h2>
+<p>Thinking of a new headline? Try it on the real page first.</p>
+<ol>
+<li>Right-click the text on the page and choose <strong>Inspect</strong>. The matching line is highlighted in the <strong>Elements</strong> tab.</li>
+<li>Double-click the text inside that line, type your new version and press <kbd>Enter</kbd>.</li>
+<li>Look at it, take a screenshot, then reload to go back.</li>
+</ol>
+<figure class="dt-shot">
+<img src="https://files.leadconnectorhq.com/file/6b28ac380fa10ffa2c1276e7/edit-text.png" alt="The café homepage with the headline changed to Fresh coffee, slow mornings. In the Elements panel, the highlighted h1 line shows the same new text." width="1600" height="494" loading="lazy" decoding="async">
+<figcaption class="small">“Good coffee, made slowly.” changed to “Fresh coffee, slow mornings.”, on this screen only.</figcaption>
+</figure>
+<p>For bigger rewrites, there’s a shortcut that makes the whole page editable like a document. Open the <strong>Console</strong>, type this and press <kbd>Enter</kbd>:</p>
+<div class="dt-copy" aria-label="Console command to make the page editable"><p>document.designMode = "on"</p></div>
+<p>Now click any text and type. Reload to undo.</p>
+<p>One safety rule: <strong>never paste code into the Console because a stranger, a pop-up or a “support agent” told you to.</strong> It’s a known trick for taking over accounts, which is why Chrome may ask you to type <code>allow pasting</code> the first time.</p>
+
+<h2 id="routine">A 10-minute monthly check</h2>
+<p>Put this in your calendar for the first Monday of each month (one click selects it):</p>
+<div class="dt-copy" aria-label="Monthly website check with DevTools">
+<p>☐ Open our homepage and every landing page we’re running ads or posts to, with the phone view on. Scroll to the bottom of each.</p>
+<p>☐ Network tab › reload › Img: any red rows?</p>
+<p>☐ Network tab › Size: any photo over 1 MB?</p>
+<p>☐ Console tab: fill in and send every form on the site. Any red errors?</p>
+<p>☐ Click the main buttons: Book, Contact, Buy, WhatsApp, Call.</p>
+<p>☐ Send anything red to whoever manages the site, with a screenshot.</p>
+</div>
+
+<h2 id="faq">Quick answers</h2>
+<h3>Can I break my website or landing page with DevTools?</h3>
+<p>No. Every change stays in your own browser window and disappears when you reload. The only risk is pasting code someone else sends you into the Console, which is why the rule above matters.</p>
+<h3>Does this work on a GoHighLevel, Wix or WordPress page?</h3>
+<p>Yes. DevTools works on any website or landing page, whatever it was built with, including GoHighLevel funnels.</p>
+
+<p>Start with check 1 today: open your website or main landing page, turn on the phone view and scroll to the bottom. And if a word like hosting or DNS comes up along the way, <a href="/resources/what-is-an-api-web-terms-explained/">our plain-words guide to web tech</a> explains it with drawings.</p>
+
+<p class="sources"><strong>Sources:</strong> Chrome for Developers, <a href="https://developer.chrome.com/docs/devtools/open" target="_blank" rel="noopener">Open Chrome DevTools</a>, <a href="https://developer.chrome.com/docs/devtools/device-mode" target="_blank" rel="noopener">Simulate mobile devices with device mode</a>, <a href="https://developer.chrome.com/docs/devtools/network" target="_blank" rel="noopener">Inspect network activity</a>, <a href="https://developer.chrome.com/docs/devtools/console" target="_blank" rel="noopener">Console overview</a>, <a href="https://developer.chrome.com/docs/devtools/dom" target="_blank" rel="noopener">View and change the DOM</a> and <a href="https://developer.chrome.com/blog/self-xss" target="_blank" rel="noopener">Self-XSS mitigation in the Console</a>.</p>
+
+<aside class="article__cta"><h2>Want help with your website or landing page?</h2><p>Explore Faith Works’ AI learning programs and business solutions.</p><div class="cta__row"><a class="btn" href="/learn/#programs">Explore programs <span class="btn__arrow" aria-hidden="true">↗</span></a><a class="btn btn--light" href="/business/">Business solutions</a></div></aside>
+  </div>
+</article>
+<section class="section wrap" aria-labelledby="related-title">
+  <h2 id="related-title" class="h3">Keep reading</h2>
+  <ul class="more" data-cms-component="related-articles"></ul>
+</section>

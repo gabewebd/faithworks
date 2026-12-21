@@ -1,0 +1,32 @@
+{
+  "slug": "chrome-devtools-for-beginners",
+  "title": "Chrome DevTools for Beginners: 5 Checks for Your Website or Landing Page",
+  "summary": "Your browser has a free toolbox built in. Learn to open it, then use it for five quick checks on your website or landing page: how it looks on a phone, what’s missing, why a form does nothing, what slows a page down, and how new wording would look before you change anything.",
+  "seo_title": "Chrome DevTools for Beginners: 5 Checks for Your Website or Landing Page",
+  "meta_description": "Use Chrome DevTools without coding to check your website or landing page: phone view, broken images, failing forms, slow photos and new wording.",
+  "category": "Tutorials",
+  "resource_type": "guide",
+  "tags": [
+    "ai"
+  ],
+  "byline": "Faith Works",
+  "read_time": "8 min read",
+  "publish_date": "2026-12-21",
+  "featured": false,
+  "cover_image_url": "https://files.leadconnectorhq.com/file/6b28ac11b5461a1d58f9892e/chrome-devtools-for-beginners.png",
+  "cover_image_alt": "The line Your website or landing page, checked in your browser. beside the Chrome DevTools logo on a large white tile.",
+  "doc_version": 2,
+  "page_layout": "site",
+  "body_html_file": "body.html",
+  "body_css_file": "body.css",
+  "primary_keyword": "chrome devtools for beginners",
+  "secondary_keywords": [
+    "check landing page on mobile",
+    "how to use chrome devtools",
+    "check website on mobile chrome",
+    "find broken images on website",
+    "why is my website slow",
+    "inspect element chrome"
+  ],
+  "social_image_url": "https://files.leadconnectorhq.com/file/6b28abfc9e14be218e2b0641/chrome-devtools-for-beginners.jpg"
+}
