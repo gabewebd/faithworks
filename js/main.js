@@ -2507,6 +2507,8 @@ window.__fwMainLoaded = true;
     ".fw-zoom:focus-visible{outline:3px solid #FBC522;outline-offset:3px}" +
     ".fw-lb{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:72px 16px 24px;border:0;background:transparent;color:#FAF8F4;overflow:auto}" +
     ".fw-lb[open]{display:grid;place-items:center}" +
+    // Quick clicks on the controls must not select the photo (the browser tints it blue); captions stay selectable
+    ".fw-lb{-webkit-user-select:none;user-select:none}.fw-lb__cap{-webkit-user-select:text;user-select:text}.fw-lb__img::selection{background:transparent}" +
     ".fw-lb::backdrop{background:rgb(26 26 26 / 0.9);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}" +
     ".fw-lb:not([open]){display:none}" +
     ".fw-lb__fig{display:grid;justify-items:center;gap:14px;margin:0;max-width:min(1400px,100%)}" +
