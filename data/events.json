@@ -1,9 +1,9 @@
 {
   "_readme": "Faith Works Events gallery: photos from past sessions (masterclasses, workshops, talks, community gatherings). Separate from Resources. Each entry names a photo from the registry (src/data/gallery.json: file, alt, crop, focal point) and says how it shows in the gallery: id (stable, never reused), image (registry id), order (lower first), featured (true: also on the homepage; the homepage shows the first 10 featured photos), alt / position (optional overrides for this gallery), caption (optional, a short label shown on hover) and eventId (optional: the CMS event record this photo belongs to, e.g. evt_c0e615cab7). Photos an editor attaches to an event in the CMS (Events > Event images) are the authoritative gallery for that event; the ones marked 'Show in the events gallery' are added to these galleries automatically at the next build. This file holds the archive of earlier sessions that have no CMS event record. Layout: justified rows: every photo keeps its own shape (landscape stays landscape, portrait stays portrait), nothing is cropped, and each row fills the width. Only add photos that stay sharp at about 700px wide; small or soft photos were removed at the user's request. To add a photo: register it in gallery.json, run python tools/images.py, add an entry here, then node tools/build.mjs.",
   "gallery": [
-    { "id": "evg-168", "image": "event-photo-168", "order": 1, "featured": true },
+    { "id": "evg-166", "image": "event-photo-166", "order": 1, "featured": true },
     { "id": "evg-167", "image": "event-photo-167", "order": 2, "featured": true },
-    { "id": "evg-166", "image": "event-photo-166", "order": 3, "featured": true },
+    { "id": "evg-168", "image": "event-photo-168", "order": 3, "featured": true },
     { "id": "evg-32", "image": "event-photo-032", "order": 4, "featured": true },
     { "id": "evg-01", "image": "group-community", "order": 5, "featured": true, "position": "50% 72%", "caption": "Community, in person" },
     { "id": "evg-48", "image": "event-photo-048", "order": 6, "featured": true },
