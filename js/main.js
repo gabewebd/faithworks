@@ -2568,7 +2568,15 @@ window.__fwMainLoaded = true;
   function setOf(img) {
     var box = img.closest(SET), seen = {}, list = [];
     if (!box) return list;
-    [].forEach.call(box.querySelectorAll("img"), function (el) {
+    var imgs = [].slice.call(box.querySelectorAll("img")), rows = box.querySelectorAll(".srows__row");
+    // The homepage deals its photos across the rows in turn: read them back in the gallery's own order
+    if (rows.length > 1) {
+      var lists = [].map.call(rows, function (r) { return [].slice.call(r.querySelectorAll("img")); });
+      var longest = Math.max.apply(null, lists.map(function (l) { return l.length; }));
+      imgs = [];
+      for (var i = 0; i < longest; i++) lists.forEach(function (l) { if (l[i]) imgs.push(l[i]); });
+    }
+    imgs.forEach(function (el) {
       var src = largest(el);
       if (!eligible(el) || seen[src]) return;
       seen[src] = true;
